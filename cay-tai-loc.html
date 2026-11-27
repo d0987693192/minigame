@@ -1,0 +1,1581 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1677F2">
+<title>Vườn Tài Lộc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#1677F2;--brand-2:#3B95FF;--brand-dark:#0B57C9;--navy:#0A2350;--ink:#1B2B48;--muted:#6B7A99;
+  --sky:#EAF3FF;--card:#fff;--line:#E3ECF8;--soft:#F3F8FF;
+  --gold:#F7B500;--gold-2:#FFD25A;--gold-dark:#B87F00;
+  --leaf:#2FB37A;--leaf-2:#5ACF95;--leaf-dark:#1E8C5C;
+  --red:#F0506E;--orange:#FF8A3D;--green:#1FB478;--violet:#7B61FF;
+  --shadow:0 8px 24px rgba(16,72,160,.10);--shadow-2:0 2px 8px rgba(16,72,160,.08);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#DCEBFF;color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  overflow:hidden;user-select:none;-webkit-user-select:none}
+button{font-family:inherit;cursor:pointer}
+.app{position:fixed;inset:0;display:flex;flex-direction:column;max-width:480px;margin:0 auto;background:linear-gradient(180deg,#DCEBFF 0%,#EEF5FF 40%,#F7FAFF 100%)}
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:max(10px,env(safe-area-inset-top)) 14px 8px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;color:var(--brand);font-size:14px;letter-spacing:.4px;min-width:0}
+.brand svg{width:26px;height:26px;flex:none}
+.brand small{display:block;font-size:10px;color:var(--muted);font-weight:600;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chips{display:flex;gap:5px;flex:none}
+.chip{display:flex;align-items:center;gap:4px;background:#fff;border-radius:999px;padding:4px 9px 4px 4px;font-weight:800;font-size:12px;box-shadow:var(--shadow-2);color:var(--navy);border:0}
+.chip i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px}
+.ic-coin{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#6B4500;font-weight:900}
+.ic-fire{background:#FFE7E0}
+.chip.icon{padding:4px;width:28px;justify-content:center}
+/* views */
+.views{flex:1;position:relative;overflow:hidden}
+.view{position:absolute;inset:0;overflow-y:auto;padding:2px 14px 112px;display:none;-webkit-overflow-scrolling:touch}
+.view.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:14px;margin-bottom:12px}
+.h{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.h .n{text-transform:none;letter-spacing:0;font-weight:700;color:var(--brand)}
+.title{font-size:20px;font-weight:900;color:var(--navy);margin:0}
+.sub{color:var(--muted);font-size:12px;margin:0}
+.btn{border:0;border-radius:14px;padding:13px 16px;font-size:15px;font-weight:800;color:#fff;width:100%;background:linear-gradient(180deg,var(--brand-2),var(--brand));
+  box-shadow:0 6px 16px rgba(22,119,242,.32);transition:transform .08s}
+.btn:active{transform:scale(.98)}
+.btn.sm{width:auto;padding:7px 12px;font-size:12px;border-radius:10px;box-shadow:none}
+.btn.gold{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#5A3A00;box-shadow:0 6px 16px rgba(247,181,0,.32)}
+.btn.green{background:linear-gradient(180deg,#45D196,var(--leaf));box-shadow:0 6px 16px rgba(47,179,122,.3)}
+.btn.ghost{background:#EEF5FF;color:var(--brand);box-shadow:none}
+.btn[disabled]{background:#E3EAF5!important;color:#9AA8C2!important;box-shadow:none!important}
+/* garden */
+.garden{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 10px 30px rgba(11,87,201,.18);margin-bottom:12px;aspect-ratio:400/480;touch-action:none;background:#8EC5FF}
+/* dock thao tác — luôn nằm trong vùng ngón cái */
+.dock{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.dk{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:22px;padding:6px 4px;box-shadow:0 8px 24px rgba(10,35,80,.22);pointer-events:auto}
+.dbtn{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px 0;position:relative;font-size:11px;color:var(--navy);min-height:64px;transition:transform .1s}
+.dbtn b{font-weight:800;white-space:nowrap}
+.dbtn:active{transform:scale(.92)}
+.dbtn .ci{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
+.dbtn .ci svg{width:30px;height:30px}
+.c-w{background:linear-gradient(180deg,#E3F0FF,#C6DEFF)}.c-f{background:linear-gradient(180deg,#E4F8EE,#C3EDD7)}.c-b{background:linear-gradient(180deg,#EFEAFF,#D9CFFF)}.c-h{background:linear-gradient(180deg,#FFF6D8,#FFE597)}
+.dbtn .cnt{position:absolute;top:-2px;left:calc(50% + 12px);min-width:20px;height:20px;border-radius:99px;font-size:10.5px;font-weight:800;display:grid;place-items:center;padding:0 5px;color:#fff;border:2px solid #fff}
+#cW{background:var(--brand)}#cF{background:var(--leaf)}#cB{background:var(--violet)}#cH{background:var(--gold);color:#5A3A00}
+.dbtn.need .ci{animation:need 1.2s ease-in-out infinite}
+@keyframes need{0%,100%{box-shadow:0 0 0 0 rgba(240,80,110,.55)}50%{box-shadow:0 0 0 7px rgba(240,80,110,0)}}
+.dbtn.off{opacity:.45}
+.selbar{display:none;align-items:center;gap:8px;background:rgba(10,35,80,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border-radius:16px;padding:7px 8px 7px 12px;font-size:12px;font-weight:700;pointer-events:auto;box-shadow:0 6px 16px rgba(10,35,80,.25)}
+.selbar.on{display:flex}
+.selbar .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.selbar .pill{background:rgba(255,255,255,.14);border-radius:99px;padding:3px 8px;white-space:nowrap}
+.selbar .pill.bad{background:#F0506E}
+.selbar button{border:0;background:#fff;color:var(--navy);border-radius:10px;padding:6px 10px;font-weight:800;font-size:11.5px;flex:none}
+.zback{position:absolute;right:10px;top:10px;border:0;background:rgba(255,255,255,.94);color:var(--navy);font-weight:900;font-size:18px;border-radius:14px;width:44px;height:44px;box-shadow:var(--shadow-2);display:none}
+.visiting .zback{top:64px}
+.zback.on{display:block}
+.tb{transform-box:fill-box;transform-origin:50% 100%}
+.tb.pop{animation:tpop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes tpop{0%{transform:scale(1)}35%{transform:scale(1.08,.94)}70%{transform:scale(.97,1.04)}100%{transform:scale(1)}}
+/* thông báo giải đấu */
+.lg-status{border-radius:18px;padding:12px 14px;margin-bottom:12px;display:flex;gap:12px;align-items:center;font-size:12.5px;font-weight:600}
+.lg-status .i{font-size:28px;flex:none}
+.lg-status b{display:block;font-size:14px;font-weight:900;margin-bottom:2px}
+.lg-status.up{background:linear-gradient(135deg,#E3F8EE,#C9F2DE);color:#14684A}
+.lg-status.safe{background:#EEF5FF;color:#24467F}
+.lg-status.down{background:linear-gradient(135deg,#FFE5EA,#FFD0D9);color:#A3233D;animation:pulse 1.6s ease-in-out infinite}
+.lg-status .btn{width:auto;flex:none}
+.ban{position:fixed;left:50%;top:12px;transform:translate(-50%,-140%);z-index:95;width:calc(100% - 24px);max-width:440px;border-radius:18px;padding:12px 14px;display:flex;gap:10px;align-items:center;
+  box-shadow:0 12px 30px rgba(10,35,80,.3);color:#fff;font-size:13px;font-weight:600;transition:transform .45s cubic-bezier(.2,1.2,.4,1)}
+.ban.on{transform:translate(-50%,0)}
+.ban b{display:block;font-size:14px;font-weight:900}
+.ban .i{font-size:26px}
+.ban.up{background:linear-gradient(135deg,#1FB478,#11895A)}.ban.down{background:linear-gradient(135deg,#F0506E,#C8244A)}.ban.safe{background:linear-gradient(135deg,#3B95FF,#0B57C9)}
+.myframe{display:flex;align-items:center;gap:14px}
+.locked{display:flex;gap:10px;margin-top:12px}
+.locked span{width:44px;height:44px;border-radius:50%;background:repeating-linear-gradient(45deg,#E4EDF9,#E4EDF9 6px,#F3F8FF 6px,#F3F8FF 12px);display:grid;place-items:center;font-weight:900;color:#9AA8C2;font-size:16px;box-shadow:inset 0 0 0 2px #D5DFEE}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:98}
+.garden svg{display:block;width:100%;height:100%}
+.g-top{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;gap:8px}
+.wx{background:rgba(255,255,255,.88);backdrop-filter:blur(6px);border-radius:14px;padding:7px 10px;display:flex;gap:8px;align-items:center;box-shadow:var(--shadow-2);pointer-events:auto}
+.wx .wi{font-size:24px;line-height:1}
+.wx b{display:block;font-size:13px;color:var(--navy);font-weight:800}
+.wx small{font-size:10.5px;color:var(--muted);font-weight:600}
+.owner{background:rgba(10,35,80,.78);color:#fff;border-radius:14px;padding:7px 10px;font-size:12px;font-weight:700;text-align:right;pointer-events:auto}
+.owner small{display:block;font-size:10px;opacity:.8;font-weight:600}
+.zoom{position:absolute;right:10px;bottom:52px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:36px;height:36px;border-radius:12px;border:0;background:rgba(255,255,255,.92);box-shadow:var(--shadow-2);font-size:18px;font-weight:800;color:var(--navy)}
+.alert{position:absolute;left:10px;right:10px;top:64px;background:linear-gradient(90deg,#FF5B6E,#FF8A5B);color:#fff;border-radius:14px;padding:9px 12px;
+  font-size:12.5px;font-weight:700;display:none;align-items:center;gap:8px;box-shadow:0 6px 16px rgba(240,80,110,.35);animation:pulse 1.6s ease-in-out infinite}
+.alert.on{display:flex}
+.alert button{margin-left:auto;border:0;background:#fff;color:var(--red);font-weight:800;border-radius:9px;padding:5px 10px;font-size:12px;flex:none}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.015)}}
+.hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(10,35,80,.65);color:#fff;font-size:11px;padding:5px 10px;border-radius:99px;font-weight:600;white-space:nowrap;pointer-events:none}
+/* svg anims */
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite}
+.windy .sway{animation-duration:1.8s}
+@keyframes sway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+.windy .sway{animation-name:sway2}
+@keyframes sway2{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(2deg)}}
+.fruit{cursor:pointer}.fruit>g{animation:bob 2.4s ease-in-out infinite}
+.fruit:nth-child(2n)>g{animation-delay:-1.2s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.cloud{animation:drift linear infinite}
+@keyframes drift{from{transform:translateX(-160px)}to{transform:translateX(560px)}}
+.rain line{animation:rain .7s linear infinite}
+@keyframes rain{from{transform:translate(0,-60px)}to{transform:translate(-18px,500px)}}
+.twinkle{animation:tw 2.5s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+.firefly{animation:ff 6s ease-in-out infinite}
+@keyframes ff{0%,100%{transform:translate(0,0);opacity:.2}25%{transform:translate(14px,-10px);opacity:1}50%{transform:translate(-6px,-22px);opacity:.4}75%{transform:translate(-16px,-6px);opacity:1}}
+.bfly{animation:bf 14s ease-in-out infinite}
+@keyframes bf{0%{transform:translate(0,0)}25%{transform:translate(90px,-30px)}50%{transform:translate(160px,10px)}75%{transform:translate(60px,30px)}100%{transform:translate(0,0)}}
+.wing{transform-box:fill-box;transform-origin:50% 50%;animation:flap .25s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleX(.3)}}
+.bubble{animation:bub 1.6s ease-in-out infinite}
+@keyframes bub{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.danger circle.bg{animation:dang 1s ease-in-out infinite}
+@keyframes dang{50%{fill:#FFE1E6}}
+.sel-ring{transform-box:fill-box;transform-origin:50% 50%;animation:ring 1.6s ease-in-out infinite}
+@keyframes ring{0%,100%{opacity:.9;transform:scale(1)}50%{opacity:.4;transform:scale(1.12)}}
+.leaf-fall{animation:lf 3.2s ease-in infinite}
+@keyframes lf{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translate(18px,70px) rotate(220deg);opacity:0}}
+.aura{transform-box:fill-box;transform-origin:50% 50%;animation:aura 2s ease-in-out infinite}
+@keyframes aura{0%,100%{opacity:.35;transform:scale(.95)}50%{opacity:.75;transform:scale(1.05)}}
+.spark{animation:spk 1.8s ease-in-out infinite}
+@keyframes spk{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+.can{transform-box:fill-box;transform-origin:80% 80%;animation:can 1.4s ease-in-out forwards}
+@keyframes can{0%{transform:translate(30px,-20px) rotate(0);opacity:0}15%{opacity:1;transform:translate(0,0) rotate(0)}30%,80%{transform:rotate(-35deg)}100%{transform:rotate(0) translate(20px,-10px);opacity:0}}
+.drip{animation:drip .55s linear infinite}
+@keyframes drip{from{transform:translate(0,0);opacity:1}to{transform:translate(-6px,60px);opacity:0}}
+.sack{transform-box:fill-box;transform-origin:50% 100%;animation:sack 1.4s ease-in-out forwards}
+@keyframes sack{0%{opacity:0;transform:translateY(-10px)}15%{opacity:1;transform:none}25%,45%,65%{transform:rotate(-25deg)}35%,55%,75%{transform:rotate(-10deg)}100%{opacity:0}}
+.grain{animation:grain .9s ease-in infinite}
+@keyframes grain{from{transform:translate(0,0);opacity:1}to{transform:translate(4px,55px);opacity:0}}
+.burst{transform-box:fill-box;transform-origin:50% 50%;animation:burst 1.2s ease-out forwards}
+@keyframes burst{from{transform:scale(.2);opacity:1}to{transform:scale(2.4);opacity:0}}
+/* tree panel */
+.tp-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.tp-head .badge{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;flex:none}
+.tp-head .tx{flex:1;min-width:0}
+.tp-head .tx b{display:block;font-size:16px;color:var(--navy);font-weight:900}
+.tp-head .tx small{font-size:12px;color:var(--muted);font-weight:600}
+.status{font-size:11px;font-weight:800;padding:4px 9px;border-radius:99px;white-space:nowrap}
+.st-ok{background:#E3F8EE;color:var(--leaf-dark)}.st-dry{background:#FFF1DC;color:#C26A00}.st-wilt{background:#FFE3E8;color:#D2344F}
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin:4px 0 12px}
+.meter .row{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:5px}
+.meter .row b{color:var(--navy)}
+.bar{height:8px;border-radius:99px;background:#E4EDF9;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.speed{background:var(--soft);border-radius:14px;padding:10px 12px;margin-bottom:12px}
+.speed .top2{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.speed .top2 span{font-size:12px;font-weight:700;color:var(--muted)}
+.speed .top2 b{font-size:18px;font-weight:900;color:var(--brand)}
+.fxs{display:flex;flex-wrap:wrap;gap:6px}
+.fxc{font-size:11px;font-weight:700;padding:4px 8px;border-radius:99px;background:#fff;border:1px solid var(--line);white-space:nowrap}
+.fxc.up{color:var(--leaf-dark);border-color:#BFEBD5;background:#F0FBF5}
+.fxc.dn{color:#D2344F;border-color:#FFCAD3;background:#FFF4F6}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tool{border:0;background:#fff;border-radius:16px;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px;font-weight:800;
+  color:var(--navy);position:relative;box-shadow:inset 0 0 0 1.5px var(--line);transition:transform .08s}
+.tool:active{transform:scale(.95)}
+.tool .ti{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
+.tool .ti svg{width:32px;height:32px}
+.tool .cnt{position:absolute;top:5px;right:7px;min-width:20px;height:20px;border-radius:99px;font-size:10.5px;font-weight:800;display:grid;place-items:center;padding:0 5px;color:#fff}
+.tool[disabled]{opacity:.5}
+.t-water .ti{background:linear-gradient(180deg,#E3F0FF,#C6DEFF)}.t-water .cnt{background:var(--brand)}
+.t-fert .ti{background:linear-gradient(180deg,#E4F8EE,#C3EDD7)}.t-fert .cnt{background:var(--leaf)}
+.t-boost .ti{background:linear-gradient(180deg,#EFEAFF,#D9CFFF)}.t-boost .cnt{background:var(--violet)}
+.t-harv .ti{background:linear-gradient(180deg,#FFF6D8,#FFE597)}.t-harv .cnt{background:var(--gold);color:#5A3A00}
+.trees{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px;scrollbar-width:none}
+.trees::-webkit-scrollbar{display:none}
+.tcard{flex:none;width:112px;border:0;background:var(--soft);border-radius:16px;padding:8px;text-align:left;position:relative}
+.tcard svg{width:100%;height:78px;display:block}
+.tcard b{display:block;font-size:12px;color:var(--navy);font-weight:800;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tcard small{font-size:10.5px;color:var(--muted);font-weight:600}
+.tcard .wb{height:4px;border-radius:9px;background:#DDE7F5;margin-top:5px;overflow:hidden}
+.tcard .wb i{display:block;height:100%}
+.tcard .warn{position:absolute;top:6px;right:6px;font-size:14px}
+.friends{display:flex;gap:12px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
+.friends::-webkit-scrollbar{display:none}
+.fr{flex:none;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;width:62px;font-size:11px;font-weight:700;color:var(--navy);position:relative}
+.fr .nm{width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.fr .tag{position:absolute;top:-2px;right:4px;font-size:12px}
+/* avatars */
+.ava{position:relative;width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:50%}
+.ava .in{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:14px;border:2px solid #fff;position:relative;z-index:1}
+.ava.sm{width:34px;height:34px}.ava.sm .in{width:28px;height:28px;font-size:12px}
+.ava.lg{width:56px;height:56px}.ava.lg .in{width:48px;height:48px;font-size:18px}
+.ava.r-green{background:linear-gradient(135deg,#5ACF95,#1E8C5C)}
+.ava.r-gold{background:linear-gradient(135deg,#FFE18A,#F7B500,#C98A00)}
+.ava.r-dia{background:conic-gradient(from 0deg,#3B95FF,#7B61FF,#FF8FB1,#FFD25A,#5ACF95,#3B95FF);animation:spin 4s linear infinite}
+.ava.r-dia .in{animation:spin 4s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ava.r-wilt{background:#C9C2B0}.ava.r-wilt .in{filter:grayscale(.75) brightness(.95)}
+.ava .crown{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:14px;z-index:2;filter:drop-shadow(0 1px 1px rgba(0,0,0,.2))}
+.ava .bd{position:absolute;right:-4px;bottom:-3px;z-index:2;background:#fff;border-radius:99px;font-size:9.5px;font-weight:900;padding:1px 4px;box-shadow:var(--shadow-2);color:var(--leaf-dark);display:flex;align-items:center;gap:1px}
+.ava .bd.bad{color:#C2410C}
+/* league */
+.league-hero{background:linear-gradient(135deg,var(--brand) 0%,var(--brand-dark) 100%);color:#fff;border-radius:22px;padding:16px;margin-bottom:12px;position:relative;overflow:hidden;box-shadow:0 10px 26px rgba(11,87,201,.35)}
+.league-hero:after{content:"";position:absolute;right:-50px;top:-50px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.08)}
+.league-hero .t{font-size:11px;opacity:.85;font-weight:700;letter-spacing:.5px}
+.league-hero .n{font-size:22px;font-weight:900;margin:2px 0 10px}
+.league-hero .meta{display:flex;gap:18px;font-size:11.5px;opacity:.95}
+.league-hero .meta b{display:block;font-size:17px}
+.tiers{display:flex;justify-content:space-between;margin:0 0 12px;padding:0 4px}
+.tier{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:var(--muted)}
+.tier .gem{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;opacity:.45}
+.tier.on .gem{opacity:1;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--brand)}
+.tier.on{color:var(--navy)}
+.seg{display:flex;background:#E4EEFB;border-radius:12px;padding:4px;margin-bottom:10px;gap:2px}
+.seg button{flex:1;border:0;background:transparent;padding:8px 4px;border-radius:9px;font-weight:700;color:var(--muted);font-size:12px;white-space:nowrap}
+.seg button.on{background:#fff;color:var(--brand);box-shadow:var(--shadow-2)}
+.rank{display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px}
+.rank .no{width:22px;text-align:center;font-weight:900;color:var(--muted);font-size:13px;flex:none}
+.rank .tx{flex:1;min-width:0}
+.rank .tx b{display:block;font-size:13.5px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.rank .tx small{font-size:11px;color:var(--muted);font-weight:600}
+.rank .pt{font-weight:900;color:var(--navy);font-size:14px}
+.rank.me{background:#EAF3FF;box-shadow:inset 0 0 0 1.5px var(--brand)}
+.rank.up .no{color:var(--green)}.rank.down .no{color:var(--red)}
+.zone{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;padding:8px 8px 2px}
+.zone.up{color:var(--green)}.zone.down{color:var(--red)}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.legend div{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);font-weight:600}
+.legend b{color:var(--navy);display:block;font-size:12px}
+/* missions */
+.streak{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:4px 0 12px}
+.day{background:#F1F6FD;border-radius:12px;padding:7px 2px;text-align:center;font-size:10.5px;font-weight:700;color:var(--muted)}
+.day .e{font-size:17px;display:block;margin:2px 0}
+.day.done{background:linear-gradient(180deg,#E6F1FF,#D2E5FF);color:var(--brand)}
+.day.today{box-shadow:inset 0 0 0 2px var(--brand)}
+.day.big{background:linear-gradient(180deg,#FFF5D6,#FFE69B);color:var(--gold-dark)}
+.item{display:flex;align-items:center;gap:11px;padding:10px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0;padding-top:2px}
+.item .av{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:20px;flex:none}
+.item .tx{flex:1;min-width:0}
+.item .tx b{display:block;font-size:13.5px;color:var(--navy);font-weight:700}
+.item .tx small{color:var(--muted);font-size:11.5px}
+.prog{height:5px;border-radius:9px;background:#E4EDF9;margin-top:5px;overflow:hidden;max-width:160px}
+.prog i{display:block;height:100%;background:var(--leaf);border-radius:9px}
+.reward{font-size:11px;font-weight:800;color:var(--gold-dark);background:#FFF6DA;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.quiz-hero{background:linear-gradient(135deg,#7B61FF,#4E8BFF);color:#fff;border-radius:20px;padding:16px;margin-bottom:12px;position:relative;overflow:hidden}
+.quiz-hero .em{position:absolute;right:10px;top:4px;font-size:64px;opacity:.9}
+.quiz-hero h3{margin:0 0 4px;font-size:19px;font-weight:900}
+.quiz-hero p{margin:0 0 12px;font-size:12.5px;opacity:.9;max-width:75%}
+.dots{display:flex;gap:6px;margin-bottom:12px}
+.dots i{width:22px;height:6px;border-radius:9px;background:rgba(255,255,255,.3)}
+.dots i.ok{background:#5AF0A8}.dots i.no{background:#FF8FA0}
+.mcard{display:flex;gap:12px;align-items:center;border:0;background:var(--soft);border-radius:16px;padding:12px;width:100%;text-align:left;margin-bottom:8px}
+.mcard .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;flex:none}
+.mcard .tx{flex:1;min-width:0}
+.mcard .tx b{display:block;color:var(--navy);font-size:13.5px;font-weight:800}
+.mcard .tx small{color:var(--muted);font-size:11.5px}
+/* sheet & modal */
+.sheet-bg{position:fixed;inset:0;background:rgba(10,35,80,.45);z-index:80;display:none;backdrop-filter:blur(2px)}
+.sheet-bg.on{display:block}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;background:#fff;border-radius:26px 26px 0 0;padding:10px 16px max(18px,env(safe-area-inset-bottom));
+  max-height:86%;overflow-y:auto;animation:up .3s cubic-bezier(.2,.9,.3,1)}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.sheet .grab{width:42px;height:5px;border-radius:9px;background:#D5DFEE;margin:0 auto 12px}
+.sheet h3{margin:0 0 4px;font-size:19px;color:var(--navy);font-weight:900}
+.opt{display:block;width:100%;text-align:left;border:0;background:var(--soft);border-radius:14px;padding:13px 14px;margin-bottom:8px;font-size:14px;font-weight:600;color:var(--navy);box-shadow:inset 0 0 0 1.5px transparent}
+.opt.ok{background:#E3F8EE;box-shadow:inset 0 0 0 1.5px var(--leaf);color:var(--leaf-dark)}
+.opt.no{background:#FFE9ED;box-shadow:inset 0 0 0 1.5px var(--red);color:#C2334E}
+.explain{background:#FFF8E1;border-radius:14px;padding:11px 13px;font-size:13px;color:#6B4E00;margin:6px 0 12px;line-height:1.5}
+.read{font-size:14px;line-height:1.6;color:var(--ink)}
+.read li{margin-bottom:6px}
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.sitem{border:0;background:var(--soft);border-radius:16px;padding:10px;text-align:center;position:relative}
+.sitem svg{width:100%;height:84px}
+.sitem b{display:block;font-size:13px;color:var(--navy);margin:4px 0 2px}
+.sitem small{display:block;font-size:11px;color:var(--muted);min-height:28px}
+.sitem .price{display:inline-block;margin-top:6px;font-weight:800;font-size:12px;color:#5A3A00;background:linear-gradient(180deg,var(--gold-2),var(--gold));padding:5px 10px;border-radius:99px}
+.sitem .price.inv{background:linear-gradient(180deg,#8E7BFF,var(--violet));color:#fff}
+.sitem.own .price{background:#E3EAF5;color:#8A98B5}
+.modal{position:fixed;inset:0;background:rgba(10,35,80,.5);display:none;align-items:center;justify-content:center;z-index:90;padding:24px;backdrop-filter:blur(3px)}
+.modal.on{display:flex}
+.mbox{background:#fff;border-radius:26px;padding:22px 18px 18px;width:100%;max-width:350px;text-align:center;animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
+.mbox .big{font-size:60px;line-height:1;margin-bottom:6px}
+.mbox h3{margin:0 0 4px;font-size:21px;color:var(--navy);font-weight:900}
+.mbox p{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+.gift{display:flex;justify-content:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.gift div{background:var(--soft);border-radius:12px;padding:8px 11px;font-weight:800;color:var(--navy);font-size:13px}
+.stars{font-size:34px;letter-spacing:4px;margin-bottom:6px;color:#E3EAF5}
+.stars b{color:var(--gold)}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:600;z-index:99;display:none;box-shadow:var(--shadow);max-width:90%;text-align:center}
+.float{position:fixed;z-index:70;pointer-events:none;font-weight:900;font-size:15px;color:var(--leaf-dark);text-shadow:0 1px 0 #fff,0 0 6px #fff;animation:flt 1.1s ease-out forwards;white-space:nowrap}
+@keyframes flt{to{transform:translateY(-50px);opacity:0}}
+.fly{position:fixed;z-index:75;pointer-events:none;width:24px;height:24px;transition:transform .7s cubic-bezier(.5,-.3,.6,1),opacity .7s}
+/* nav */
+.nav{position:absolute;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));background:#fff;border-radius:22px;box-shadow:0 10px 30px rgba(16,72,160,.18);display:flex;padding:6px;z-index:5}
+.nav button{flex:1;border:0;background:transparent;padding:7px 2px;border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:700;color:#8A98B5;position:relative}
+.nav button svg{width:23px;height:23px}
+.nav button.on{color:var(--brand);background:#EEF5FF}
+.nav .dot{position:absolute;top:5px;right:calc(50% - 17px);width:8px;height:8px;border-radius:50%;background:var(--red);border:2px solid #fff;display:none}
+/* game */
+.game-hero{border-radius:22px;overflow:hidden;position:relative;margin-bottom:12px;box-shadow:var(--shadow);color:#fff;padding:18px;background:linear-gradient(160deg,#1E86FF 0%,#0B57C9 100%)}
+.game-hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.game-hero>*{position:relative}
+.game-hero h2{margin:0;font-size:26px;font-weight:900;letter-spacing:.3px}
+.game-hero p{margin:4px 0 12px;opacity:.92;font-size:12.5px}
+.chal{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.16);border-radius:14px;padding:10px 12px;margin-bottom:12px;backdrop-filter:blur(4px)}
+.chal .ci{font-size:26px}
+.chal b{display:block;font-size:14px}
+.chal small{opacity:.88;font-size:11.5px}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.kv b{display:block;font-size:19px;font-weight:900;color:var(--navy)}
+.kv small{font-size:11px;color:var(--muted);font-weight:600}
+.legend-items{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.li{background:var(--soft);border-radius:12px;padding:8px 4px;text-align:center;font-size:10.5px;font-weight:700;color:var(--muted)}
+.li canvas{width:34px;height:34px;display:block;margin:0 auto 3px}
+.li b{display:block;color:var(--navy);font-size:11.5px}
+#gameWrap{position:fixed;inset:0;display:none;z-index:60;background:#9CCBFF}
+#gameWrap.on{display:block}
+#cv{display:block;width:100%;height:100%;touch-action:none}
+.hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:max(10px,env(safe-area-inset-top)) 12px 0;pointer-events:none}
+.hud .p{background:rgba(255,255,255,.9);border-radius:99px;padding:6px 11px;font-weight:800;color:var(--navy);font-size:13px;box-shadow:var(--shadow-2);backdrop-filter:blur(4px)}
+.hud .mid{text-align:center}
+.hud .sc{font-size:30px;font-weight:900;color:#fff;text-shadow:0 2px 0 var(--brand-dark),0 3px 10px rgba(11,87,201,.5);line-height:1.1}
+.hud .cmb{width:110px;height:6px;border-radius:9px;background:rgba(255,255,255,.5);margin:4px auto 0;overflow:hidden}
+.hud .cmb i{display:block;height:100%;background:linear-gradient(90deg,#FFD25A,#FF8A3D);border-radius:9px;transition:width .15s}
+.hud .cb{font-size:11.5px;color:#fff;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.3);margin-top:3px;min-height:15px}
+.hud button{pointer-events:auto;border:0;width:36px;height:36px;border-radius:99px;background:rgba(255,255,255,.9);font-weight:900;color:var(--navy);box-shadow:var(--shadow-2)}
+.login{position:fixed;inset:0;z-index:100;background:linear-gradient(180deg,#DCEBFF,#F7FAFF);display:none;align-items:center;justify-content:center;padding:24px}
+.login.on{display:flex}
+.login .box{width:100%;max-width:380px;text-align:center}
+.login input{width:100%;padding:14px;border-radius:14px;border:1.5px solid var(--line);font-size:16px;margin-bottom:10px;font-family:inherit;outline:none;background:#fff;color:var(--ink)}
+.login input:focus{border-color:var(--brand)}
+.demo-row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.demo-row button{border:0;background:var(--soft);border-radius:10px;padding:8px 10px;font-weight:700;font-size:12px;color:var(--navy)}
+.demo-row button.on{background:var(--brand);color:#fff}
+input[type=range]{width:100%;accent-color:var(--brand)}
+</style>
+</head>
+<body>
+<svg id="gdefs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"></svg>
+<div class="app">
+  <div class="top">
+    <div class="brand">
+      <svg viewBox="0 0 40 40"><g fill="#1677F2"><path d="M20 4 L35 12 H5 Z"/><rect x="5" y="13" width="30" height="3" rx="1"/><rect x="9" y="18" width="4" height="12" rx="1"/><rect x="18" y="18" width="4" height="12" rx="1"/><rect x="27" y="18" width="4" height="12" rx="1"/><rect x="5" y="32" width="30" height="3" rx="1"/></g></svg>
+      <div>MEEY FINANCE<small id="hello">Vườn Tài Lộc</small></div>
+    </div>
+    <div class="chips">
+      <div class="chip"><i class="ic-fire">🔥</i><span id="cStreak">0</span></div>
+      <div class="chip"><i class="ic-coin">₫</i><span id="cCoins">0</span></div>
+      <button class="chip icon" id="btnShop" title="Cửa hàng">🛒</button>
+      <button class="chip icon" id="btnDemo" title="Điều khiển demo">⚙️</button>
+    </div>
+  </div>
+
+  <div class="views">
+    <!-- ============ VƯỜN ============ -->
+    <section class="view on" id="vGarden">
+      <div class="garden" id="garden">
+        <svg id="gsvg" viewBox="0 0 400 480" preserveAspectRatio="xMidYMid slice"></svg>
+        <div class="g-top">
+          <div class="wx" id="wx"></div>
+          <div class="owner" id="owner" style="display:none"></div>
+        </div>
+        <div class="alert" id="alert"><span>⚠️</span><span id="alertTx"></span><button id="alertBtn">Tưới ngay</button></div>
+        <button class="zback" id="zReset" title="Xem toàn vườn" aria-label="Xem toàn vườn">⤢</button>
+        <div class="dock" id="dock">
+          <div class="selbar" id="selBar"></div>
+          <div class="dk">
+            <button class="dbtn" id="dW"><span class="ci c-w"></span><span class="cnt" id="cW">0</span><b id="lW">Tưới</b></button>
+            <button class="dbtn" id="dF"><span class="ci c-f"></span><span class="cnt" id="cF">0</span><b id="lF">Bón phân</b></button>
+            <button class="dbtn" id="dB"><span class="ci c-b"></span><span class="cnt" id="cB">0</span><b id="lB">Kích thích</b></button>
+            <button class="dbtn" id="dH"><span class="ci c-h"></span><span class="cnt" id="cH">0</span><b id="lH">Hái lộc</b></button>
+          </div>
+        </div>
+      </div>
+      <div id="panel"></div>
+    </section>
+
+    <!-- ============ HỨNG TIỀN ============ -->
+    <section class="view" id="vGame">
+      <div class="game-hero">
+        <canvas id="heroCv"></canvas>
+        <h2>Hứng Tiền</h2>
+        <p>60 giây · Hứng lộc rơi, né bom · Đổi điểm lấy nước tưới & điểm giải đấu</p>
+        <div class="chal"><span class="ci" id="gIcon">⚡</span><div><b id="gName">-</b><small id="gDesc">-</small></div></div>
+        <button class="btn gold" id="btnPlay">▶ Chơi ngay</button>
+      </div>
+      <div class="card"><div class="h">Hôm nay</div>
+        <div class="kv"><div><b id="gBest">0</b><small>Kỷ lục</small></div><div><b id="gPlays">0</b><small>Lượt chơi</small></div><div><b id="gEarn">0</b><small>Nước đã nhận</small></div></div>
+      </div>
+      <div class="card"><div class="h">Vật phẩm</div><div class="legend-items" id="legendItems"></div></div>
+      <div class="card"><div class="h">Quy đổi</div>
+        <div class="item"><div class="av" style="background:#E3F0FF">💧</div><div class="tx"><b>Mỗi 200 điểm → 1 giọt nước</b><small>Tối thiểu 1 giọt mỗi ván</small></div></div>
+        <div class="item"><div class="av" style="background:#EAF3FF">🏆</div><div class="tx"><b>Mỗi 20 điểm → 1 điểm giải đấu</b><small>Cộng vào bảng xếp hạng tuần</small></div></div>
+        <div class="item"><div class="av" style="background:#FFF6DA">⭐</div><div class="tx"><b>3 sao (≥ 2.000 điểm)</b><small>Thưởng thêm 1 thuốc tăng trưởng</small></div></div>
+      </div>
+    </section>
+
+    <!-- ============ XẾP HẠNG ============ -->
+    <section class="view" id="vLeague">
+      <div class="league-hero">
+        <div class="t">GIẢI ĐẤU TUẦN · NHÓM 30 NGƯỜI</div>
+        <div class="n" id="lgTier">Hạng Bạc</div>
+        <div class="meta"><div><b id="lgRank">#–</b>Thứ hạng</div><div><b id="lgPts">0</b>Điểm tuần</div><div><b id="lgEnd">–</b>Còn lại</div></div>
+      </div>
+      <div class="tiers" id="tiers"></div>
+      <div id="lgStatus"></div>
+      <div class="card" style="padding:8px">
+        <div class="seg" style="margin:4px 4px 6px"><button class="on" data-lg="group">Nhóm của bạn</button><button data-lg="garden">Vườn đẹp</button><button data-lg="friends">Bạn bè</button></div>
+        <div id="lgList"></div>
+      </div>
+      <div class="card" id="myFrame"></div>
+    </section>
+
+    <!-- ============ NHIỆM VỤ ============ -->
+    <section class="view" id="vTask">
+      <div class="seg"><button class="on" data-ms="daily">Hằng ngày</button><button data-ms="quiz">Đố vui</button><button data-ms="market">Thị trường</button><button data-ms="meey">Meey</button></div>
+      <div id="mission"></div>
+    </section>
+  </div>
+
+  <nav class="nav">
+    <button class="on" data-v="vGarden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-7"/><path d="M12 15a5.5 5.5 0 1 0-5.2-7.3A4.5 4.5 0 0 0 7.5 16H12zm0 0h4.5a4.5 4.5 0 0 0 .7-8.9"/><path d="M3 22h18"/></svg>Vườn<span class="dot" id="dotG"></span></button>
+    <button data-v="vGame"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="12" rx="4"/><path d="M7 11v4M5 13h4"/><circle cx="16" cy="12" r="1" fill="currentColor"/><circle cx="18" cy="14" r="1" fill="currentColor"/></svg>Hứng Tiền</button>
+    <button data-v="vLeague"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a3 3 0 0 1-3 4M7 5H4a3 3 0 0 0 3 4"/></svg>Xếp hạng<span class="dot" id="dotL"></span></button>
+    <button data-v="vTask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M9 3v3M15 3v3M8 12l2.5 2.5L16 9"/></svg>Nhiệm vụ<span class="dot" id="dotT"></span></button>
+  </nav>
+</div>
+
+<div id="gameWrap">
+  <canvas id="cv"></canvas>
+  <div class="hud">
+    <div class="p" id="hLives">❤️❤️❤️</div>
+    <div class="mid"><div class="sc" id="hScore">0</div><div class="cmb"><i id="hCmb"></i></div><div class="cb" id="hCombo"></div></div>
+    <div style="display:flex;gap:6px;align-items:center"><div class="p" id="hTime">60</div><button id="btnPause">❚❚</button></div>
+  </div>
+</div>
+
+<div class="sheet-bg" id="sheetBg"><div class="sheet" id="sheet"></div></div>
+<div class="modal" id="modal"><div class="mbox"><div class="big" id="mIcon">🎉</div><div class="stars" id="mStars" style="display:none"></div><h3 id="mTitle"></h3><p id="mText"></p><div class="gift" id="mGift"></div><button class="btn" id="mBtn">Tuyệt vời</button></div></div>
+<div class="login" id="login"><div class="box">
+  <svg viewBox="0 0 40 40" width="64" height="64"><g fill="#1677F2"><path d="M20 4 L35 12 H5 Z"/><rect x="5" y="13" width="30" height="3" rx="1"/><rect x="9" y="18" width="4" height="12" rx="1"/><rect x="18" y="18" width="4" height="12" rx="1"/><rect x="27" y="18" width="4" height="12" rx="1"/><rect x="5" y="32" width="30" height="3" rx="1"/></g></svg>
+  <div class="title" style="font-size:28px;margin:6px 0">Vườn Tài Lộc</div>
+  <p class="sub" style="margin-bottom:20px;font-size:13px">Liên kết tài khoản Meey Finance để nhận hạt giống đầu tiên</p>
+  <input id="inPhone" inputmode="tel" placeholder="Số điện thoại">
+  <input id="inName" placeholder="Tên hiển thị" maxlength="18">
+  <button class="btn" id="btnLogin">Liên kết & Nhận hạt giống</button>
+  <p class="sub" style="margin-top:12px;font-size:11px">Bản demo · Bản chính thức tự đăng nhập qua token từ app</p>
+</div></div>
+<div class="toast" id="toast"></div>
+<div class="ban" id="ban"><span class="i" id="banI"></span><div style="flex:1;min-width:0"><b id="banT"></b><span id="banX"></span></div></div>
+<canvas id="confetti"></canvas>
+
+<script>
+(() => {
+"use strict";
+/* =====================================================================
+   TIỆN ÍCH
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem("vtl_" + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("vtl_" + k, JSON.stringify(v)); } catch {} }
+};
+const hashStr = s => { let h = 1779033703 ^ s.length; for (let i = 0; i < s.length; i++) { h = Math.imul(h ^ s.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; } return h >>> 0; };
+const rng = seed => { let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+const fmt = n => Math.round(n).toLocaleString("vi-VN");
+const pad = n => String(n).padStart(2, "0");
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const HOUR = 3600e3, DAY = 864e5, TZ = 7 * HOUR;
+function toast(m) { const t = $("toast"); t.textContent = m; t.style.display = "block"; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = "none", 2400); }
+function vib(p) { try { navigator.vibrate && navigator.vibrate(p); } catch {} }
+function floatAt(x, y, txt, color) { const e = document.createElement("div"); e.className = "float"; e.textContent = txt; e.style.left = (x - 24) + "px"; e.style.top = (y - 12) + "px"; if (color) e.style.color = color; document.body.appendChild(e); setTimeout(() => e.remove(), 1100); }
+
+/* ---------- Giờ Việt Nam (GMT+7) ---------- */
+const VN = (t = Date.now()) => { const d = new Date(t + TZ); return { h: d.getUTCHours(), mi: d.getUTCMinutes(), dow: d.getUTCDay(), mon: d.getUTCMonth() + 1,
+  key: `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}` }; };
+const TODAY = VN().key;
+const vnDayStart = t => Math.floor((t + TZ) / DAY) * DAY - TZ;
+const WEEK_START = vnDayStart(Date.now()) - ((VN().dow + 6) % 7) * DAY;
+const WEEK = VN(WEEK_START).key;
+const daySeed = hashStr("vtl-" + TODAY);
+let DEMO = LS.get("demo", { h: null, w: null });
+const hourOf = t => { if (DEMO.h != null && Math.abs(t - Date.now()) < 2 * HOUR) return DEMO.h + .5; const v = VN(t); return v.h + v.mi / 60; };
+const isNight = h => h < 6 || h >= 18;
+
+/* ---------- Thời tiết ---------- */
+const WX = {
+  sunny: { n: "Nắng đẹp", i: "☀️", ni: "🌙", nn: "Trời quang", g: 1.2, dr: 1, t: 0 },
+  hot: { n: "Nắng nóng", i: "🔆", ni: "🌙", nn: "Oi bức", g: 1.3, dr: 1.8, t: 4 },
+  cloudy: { n: "Nhiều mây", i: "⛅", ni: "☁️", nn: "Nhiều mây", g: 1.0, dr: .8, t: -1 },
+  rain: { n: "Mưa rào", i: "🌧️", ni: "🌧️", nn: "Mưa đêm", g: 1.1, dr: 0, t: -3 },
+  wind: { n: "Gió mát", i: "🍃", ni: "🍃", nn: "Gió nhẹ", g: 1.05, dr: 1.2, t: -1 }
+};
+function weatherAt(t) {
+  if (DEMO.w && Math.abs(t - Date.now()) < 2 * HOUR) return DEMO.w;
+  const blk = Math.floor((t + TZ) / (3 * HOUR)), r = rng(hashStr("wx" + blk))(), m = VN(t).mon, dry = m >= 12 || m <= 4;
+  const T = dry ? [["sunny", .42], ["hot", .16], ["cloudy", .26], ["wind", .11], ["rain", .05]] : [["sunny", .3], ["hot", .1], ["cloudy", .25], ["wind", .08], ["rain", .27]];
+  let a = 0; for (const [k, p] of T) { a += p; if (r < a) return k; } return "sunny";
+}
+const tempAt = t => { const h = hourOf(t); return Math.round(27 + 5 * Math.sin((h - 9) / 24 * 2 * Math.PI) + WX[weatherAt(t)].t); };
+
+/* ---------- Cầu nối app ---------- */
+const Bridge = {
+  post(type, data) {
+    const msg = JSON.stringify({ source: "vuontailoc", type, data });
+    try { window.ReactNativeWebView && window.ReactNativeWebView.postMessage(msg); } catch {}
+    try { window.webkit && window.webkit.messageHandlers.meey && window.webkit.messageHandlers.meey.postMessage(msg); } catch {}
+    try { window.MeeyApp && window.MeeyApp.postMessage && window.MeeyApp.postMessage(msg); } catch {}
+    try { window.parent !== window && window.parent.postMessage(msg, "*"); } catch {}
+  },
+  autoUser() {
+    const q = new URLSearchParams(location.search);
+    if (q.get("token")) return { id: "meey_" + hashStr(q.get("token")), name: q.get("name") || "Khách Meey" };
+    try { const u = window.Telegram.WebApp.initDataUnsafe.user; if (u) { window.Telegram.WebApp.ready(); window.Telegram.WebApp.expand(); return { id: "tg_" + u.id, name: u.first_name }; } } catch {}
+    return null;
+  }
+};
+
+/* =====================================================================
+   DỮ LIỆU CÂY
+   ===================================================================== */
+const SPECIES = {
+  kimtien: { n: "Kim Tiền", ic: "🪙", leaf: ["#8BE6B5", "#2FB37A", "#1A7F52"], dark: "#17704A", fruit: "coin", speed: 1, val: 1, price: 300, d: "Lớn nhanh, ra xu đều đặn" },
+  mai: { n: "Mai Vàng", ic: "🌼", leaf: ["#A8EBA0", "#4DBA5C", "#2A8A3C"], dark: "#257734", flower: "#FFD54A", fc: "#F08A00", fruit: "lixi", speed: .9, val: 1.3, price: 800, d: "Nở hoa rực rỡ, ra lì xì" },
+  dao: { n: "Đào Hồng", ic: "🌸", leaf: ["#B5E8A8", "#5CBF6A", "#38904A"], dark: "#2F7D3E", flower: "#FF9CBD", fc: "#E2477A", fruit: "lixi", speed: .9, val: 1.3, price: 800, d: "Sắc xuân, lì xì may mắn" },
+  tung: { n: "Tùng La Hán", ic: "🌲", leaf: ["#7FD3C0", "#1E9C84", "#0F6B5A"], dark: "#0D5C4D", fruit: "gem", speed: .7, val: 1.8, price: 1500, tiers: true, d: "Chậm mà chắc, ra ngọc quý" },
+  vang: { n: "Cây Vàng Meey", ic: "✨", leaf: ["#FFF0B8", "#F5C431", "#C48A00"], dark: "#A87400", fruit: "gold", speed: 1.15, val: 2.2, invest: true, d: "Chỉ dành cho nhà đầu tư Meey" }
+};
+const LEVELS = [{ xp: 0, n: "Hạt giống" }, { xp: 60, n: "Nảy mầm" }, { xp: 180, n: "Cây non" }, { xp: 360, n: "Cây nhỏ" }, { xp: 600, n: "Trưởng thành" }, { xp: 900, n: "Sai lộc" }, { xp: 1300, n: "Đại thụ Tài Lộc" }];
+const levelOf = xp => { let l = 0; LEVELS.forEach((L, i) => { if (xp >= L.xp) l = i; }); return l; };
+const SCALE = [0, 0, .45, .6, .74, .86, .95];
+const MAXF = lv => lv < 2 ? 0 : Math.min(8, lv + 1);
+const PLOTS = [
+  { x: 92, y: 236, k: .62, price: 600 }, { x: 200, y: 226, k: .62, price: 1200 }, { x: 308, y: 236, k: .62, price: 2000 },
+  { x: 78, y: 336, k: .8, price: 0 }, { x: 200, y: 350, k: .86, price: 0 }, { x: 322, y: 336, k: .8, price: 300 }
+];
+const health = t => t.water >= 35 ? "ok" : t.water >= 12 ? "dry" : "wilt";
+const HEALTH_TX = { ok: ["Khỏe mạnh", "st-ok"], dry: ["Thiếu nước", "st-dry"], wilt: ["Đang héo", "st-wilt"] };
+
+/* ---------- Trạng thái người chơi ---------- */
+function newTree(id, sp, plot, xp, water) { return { id, sp, plot, xp: xp || 0, water: water == null ? 85 : water, nutri: 60, fruits: [], fp: 0, boost: 0, planted: Date.now() }; }
+const DEF = () => ({ coins: 200, inv: { water: 8, fert: 2, boost: 1 }, trees: [newTree(1, "kimtien", 4, 0)], plots: [3, 4], nextId: 2, owned: ["kimtien"],
+  streak: 0, lastCheck: "", weekKey: WEEK, weekPts: 0, lastSim: Date.now(), investor: false, tier: 1, lg: { zone: null, rank: null },
+  day: { key: TODAY, slots: [], watered: 0, harvested: 0, plays: 0, best: 0, earnWater: 0, visits: [], helped: [], quiz: [], read: [], tasks: [], liked: [] } });
+let user = LS.get("user", null) || Bridge.autoUser();
+let S = Object.assign(DEF(), LS.get("state", {}));
+if (!S.day || S.day.key !== TODAY) S.day = DEF().day;
+if (S.tier == null) S.tier = 1;
+if (!S.lg) S.lg = { zone: null, rank: null };
+let weekResult = null;
+if (S.weekKey !== WEEK) { weekResult = S.lg.zone; S.weekKey = WEEK; S.weekPts = 0; S.lg = { zone: null, rank: null }; }
+const save = () => LS.set("state", S);
+
+/* ---------- Tăng trưởng ---------- */
+function factors(t, at) {
+  at = at || Date.now();
+  const sp = SPECIES[t.sp], h = hourOf(at), wk = weatherAt(at), W = WX[wk], L = [];
+  let m = sp.speed; if (sp.speed !== 1) L.push([`${sp.ic} Giống ${sp.speed > 1 ? "+" : ""}${Math.round((sp.speed - 1) * 100)}%`, sp.speed > 1]);
+  if (isNight(h)) { m *= .6; L.push(["🌙 Ban đêm −40%", false]); }
+  else { m *= W.g; L.push([`${W.i} ${W.n} ${W.g >= 1 ? "+" : ""}${Math.round((W.g - 1) * 100)}%`, W.g >= 1]); }
+  const hs = health(t);
+  if (hs === "ok") L.push(["💧 Đủ nước", true]); else if (hs === "dry") { m *= .4; L.push(["💧 Thiếu nước −60%", false]); } else { m *= 0; L.push(["🥀 Héo: ngừng lớn", false]); }
+  if (t.nutri >= 50) { m *= 1.3; L.push(["🌿 Dinh dưỡng +30%", true]); } else if (t.nutri <= 0) { m *= .8; L.push(["🌿 Thiếu dinh dưỡng −20%", false]); }
+  if (t.boost > at) { m *= 2; const mins = Math.ceil((t.boost - at) / 60000); L.push([`⚡ Tăng trưởng x2 (${mins >= 60 ? Math.floor(mins / 60) + "g" : ""}${mins % 60}p)`, true]); }
+  return { m, L };
+}
+function addFruit(t) { const max = MAXF(levelOf(t.xp)); if (t.fruits.length >= max) return; const free = [...Array(8).keys()].filter(i => !t.fruits.includes(i)); t.fruits.push(free[Math.floor(Math.random() * free.length)]); }
+function simulate(t, from, to) {
+  let at = from;
+  while (at < to) {
+    const step = Math.min(HOUR, to - at), dt = step / HOUR, wk = weatherAt(at), W = WX[wk], night = isNight(hourOf(at));
+    if (wk === "rain") t.water = Math.min(100, t.water + 9 * dt); else t.water = Math.max(0, t.water - 3.4 * W.dr * (night ? .55 : 1) * dt);
+    t.nutri = Math.max(0, t.nutri - 1.5 * dt);
+    const lv0 = levelOf(t.xp);
+    t.xp += 4 * factors(t, at).m * dt;
+    if (levelOf(t.xp) > lv0) pendingLevelUps.push(t.id);
+    if (lv0 >= 2 && health(t) === "ok") { t.fp += dt * (t.boost > at ? 2 : 1); while (t.fp >= .5) { t.fp -= .5; addFruit(t); } }
+    at += step;
+  }
+}
+let pendingLevelUps = [];
+function tick() { const now = Date.now(), from = Math.max(S.lastSim, now - 72 * HOUR); S.trees.forEach(t => simulate(t, from, now)); S.lastSim = now; save(); }
+
+/* =====================================================================
+   VẼ CÂY (SVG) — gốc toạ độ (0,0) tại mặt đất
+   ===================================================================== */
+const CANOPY = (() => { const r = rng(7), o = []; for (let i = 0; i < 34; i++) { const a = r() * Math.PI * 2, d = Math.sqrt(r()) * .82; o.push([Math.cos(a) * d * 112, -178 + Math.sin(a) * d * 80, 24 + r() * 16]); } return o.sort((p, q) => p[1] - q[1]); })();
+const TIERS_C = (() => { const o = []; [[-250, 50], [-205, 78], [-160, 100], [-118, 112]].forEach(([y, w], i) => { for (let k = -2; k <= 2; k++) o.push([k * w * .42, y + Math.abs(k) * 6, 26 + i * 3, w]); }); return o; })();
+const ANCHORS = [[-70, -165], [62, -180], [-28, -128], [34, -122], [0, -225], [-92, -200], [88, -150], [-8, -175]];
+const ANCHORS_T = [[-40, -120], [42, -118], [-20, -165], [28, -160], [0, -205], [-60, -112], [62, -116], [10, -245]];
+function defsSVG() {
+  let d = `<linearGradient id="trunk" x1="0" x2="1"><stop offset="0" stop-color="#94623F"/><stop offset="1" stop-color="#6B4129"/></linearGradient>
+  <radialGradient id="coin" cx=".35" cy=".3"><stop offset="0" stop-color="#FFF3BF"/><stop offset=".5" stop-color="#FFD25A"/><stop offset="1" stop-color="#E39E00"/></radialGradient>
+  <linearGradient id="lixi" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FF5A5A"/><stop offset="1" stop-color="#C81E3A"/></linearGradient>
+  <linearGradient id="gem" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#BFE3FF"/><stop offset=".5" stop-color="#3B95FF"/><stop offset="1" stop-color="#7B61FF"/></linearGradient>
+  <linearGradient id="goldbar" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFF0A8"/><stop offset=".5" stop-color="#F7C531"/><stop offset="1" stop-color="#C48A00"/></linearGradient>
+  <radialGradient id="lf-dry" cx=".35" cy=".3"><stop offset="0" stop-color="#E6E08A"/><stop offset=".6" stop-color="#B8B44A"/><stop offset="1" stop-color="#8A8630"/></radialGradient>
+  <radialGradient id="lf-wilt" cx=".35" cy=".3"><stop offset="0" stop-color="#E0C28A"/><stop offset=".6" stop-color="#B89254"/><stop offset="1" stop-color="#8A6A3A"/></radialGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="#B9A8FF" stop-opacity=".9"/><stop offset="1" stop-color="#7B61FF" stop-opacity="0"/></radialGradient>
+  <radialGradient id="sunG"><stop offset="0" stop-color="#FFF7D1"/><stop offset=".55" stop-color="#FFD54A"/><stop offset="1" stop-color="#FFB300"/></radialGradient>
+  <radialGradient id="sunHalo"><stop offset="0" stop-color="#FFE9A0" stop-opacity=".8"/><stop offset="1" stop-color="#FFE9A0" stop-opacity="0"/></radialGradient>
+  <linearGradient id="soil" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9A6B48"/><stop offset="1" stop-color="#6E4A31"/></linearGradient>`;
+  for (const k in SPECIES) { const c = SPECIES[k].leaf; d += `<radialGradient id="lf-${k}" cx=".35" cy=".3"><stop offset="0" stop-color="${c[0]}"/><stop offset=".6" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient>`; }
+  return `<defs>${d}</defs>`;
+}
+function fruitSVG(type) {
+  if (type === "lixi") return `<line x1="0" y1="-15" x2="0" y2="-9" stroke="#2A8A3C" stroke-width="1.6"/><rect x="-7.5" y="-10" width="15" height="19" rx="2.5" fill="url(#lixi)" stroke="#9E1530" stroke-width=".8"/><path d="M-7.5 -6 L0 -1 L7.5 -6" fill="none" stroke="#FFD25A" stroke-width="1.2"/><circle cy="3" r="3" fill="#FFD25A"/>`;
+  if (type === "gem") return `<line x1="0" y1="-15" x2="0" y2="-10" stroke="#0F6B5A" stroke-width="1.6"/><path d="M-9 -4 L-5 -10 H5 L9 -4 L0 9 Z" fill="url(#gem)" stroke="#fff" stroke-width=".8"/><path d="M-9 -4 H9 M-5 -10 L-2 -4 L0 9 M5 -10 L2 -4" stroke="#fff" stroke-width=".6" opacity=".7" fill="none"/>`;
+  if (type === "gold") return `<line x1="0" y1="-14" x2="0" y2="-8" stroke="#A87400" stroke-width="1.6"/><path d="M-11 6 L-7 -6 H7 L11 6 Z" fill="url(#goldbar)" stroke="#A87400" stroke-width=".9"/><path d="M-6 -3 H4" stroke="#fff" stroke-width="1.4" opacity=".7"/><text y="4" text-anchor="middle" font-size="5.5" font-weight="900" fill="#8A5A00" font-family="sans-serif">999</text>`;
+  return `<line x1="0" y1="-16" x2="0" y2="-11" stroke="#1E8C5C" stroke-width="1.6"/><circle r="11" fill="url(#coin)" stroke="#C98A00" stroke-width="1.1"/><circle r="7.5" fill="none" stroke="#FFF3C4" stroke-width="1.1"/><text y="3.8" text-anchor="middle" font-size="10" font-weight="900" fill="#8A5A00" font-family="sans-serif">₫</text>`;
+}
+function treeBody(t, opt) {
+  opt = opt || {};
+  const sp = SPECIES[t.sp], lv = levelOf(t.xp), s = SCALE[lv], hs = opt.forceHealth || health(t), wilt = hs !== "ok", heavy = hs === "wilt";
+  let g = "";
+  // gò đất
+  g += `<ellipse cx="0" cy="2" rx="46" ry="11" fill="url(#soil)"/><ellipse cx="0" cy="-1" rx="38" ry="6.5" fill="#A87A55" opacity=".8"/>`;
+  if (lv === 0) {
+    g += `<ellipse cx="0" cy="-5" rx="9" ry="6.5" fill="#C9935F"/><path d="M0 -10c2-6 6-9 10-10" stroke="${wilt ? "#B8A04A" : "#2FB37A"}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    return g;
+  }
+  if (lv === 1) {
+    const lc = wilt ? "url(#lf-dry)" : `url(#lf-${t.sp})`, droop = heavy ? 35 : wilt ? 18 : 0;
+    g += `<g class="sway"><path d="M0 -2 V-50" stroke="${wilt ? "#9C9A4A" : "#2FB37A"}" stroke-width="5" stroke-linecap="round"/>
+      <g transform="rotate(${-droop} 0 -44)"><path d="M0 -44c-6-22-26-30-44-26 4 20 22 30 44 26z" fill="${lc}"/></g>
+      <g transform="rotate(${droop} 0 -52)"><path d="M0 -52c6-24 28-32 46-27-4 21-24 31-46 27z" fill="${lc}"/></g></g>`;
+    return g;
+  }
+  const top = -150 * s, tw = 9 + 5 * s, sag = heavy ? 14 * s : wilt ? 7 * s : 0;
+  let body = `<path d="M${-tw} 2 C${-tw + 2} ${top + 70 * s} -5 ${top + 30 * s} -4 ${top} L4 ${top} C5 ${top + 30 * s} ${tw - 2} ${top + 70 * s} ${tw} 2 Z" fill="url(#trunk)"/>`;
+  body += `<path d="M-1 ${top + 55 * s} C-20 ${top + 40 * s} -32 ${top + 20 * s} -44 ${top - 5 * s}" stroke="#7A4A30" stroke-width="${6 * s + 1}" fill="none" stroke-linecap="round"/>`;
+  body += `<path d="M1 ${top + 45 * s} C20 ${top + 30 * s} 34 ${top + 10 * s} 46 ${top - 12 * s}" stroke="#7A4A30" stroke-width="${6 * s + 1}" fill="none" stroke-linecap="round"/>`;
+  const fillA = heavy ? "url(#lf-wilt)" : wilt ? "url(#lf-dry)" : `url(#lf-${t.sp})`, shadow = heavy ? "#7A5A2E" : wilt ? "#7E7A2C" : sp.dark;
+  const P = (x, y) => `${(x * s).toFixed(1)} ${(y * s + sag).toFixed(1)}`;
+  let canopy = "";
+  if (sp.tiers) {
+    TIERS_C.forEach(([x, y, r]) => { const [cx, cy] = P(x, y + 6).split(" "); canopy += `<ellipse cx="${cx}" cy="${cy}" rx="${(r * 1.25 * s).toFixed(1)}" ry="${(r * .62 * s).toFixed(1)}" fill="${shadow}"/>`; });
+    TIERS_C.forEach(([x, y, r]) => { const [cx, cy] = P(x, y).split(" "); canopy += `<ellipse cx="${cx}" cy="${cy}" rx="${(r * 1.25 * s).toFixed(1)}" ry="${(r * .62 * s).toFixed(1)}" fill="${fillA}"/>`; });
+  } else {
+    const k = heavy ? .9 : wilt ? .95 : 1;
+    CANOPY.forEach(([x, y, r]) => { const [cx, cy] = P(x, y + 7).split(" "); canopy += `<circle cx="${cx}" cy="${cy}" r="${(r * s * k).toFixed(1)}" fill="${shadow}"/>`; });
+    CANOPY.forEach(([x, y, r]) => { const [cx, cy] = P(x, y).split(" "); canopy += `<circle cx="${cx}" cy="${cy}" r="${(r * s * k).toFixed(1)}" fill="${fillA}"/>`; });
+    if (!wilt) CANOPY.forEach(([x, y, r], i) => { if (i % 3 === 0 && y < -170) { const [cx, cy] = P(x - r * .3, y - r * .35).split(" "); canopy += `<ellipse cx="${cx}" cy="${cy}" rx="${(r * .38 * s).toFixed(1)}" ry="${(r * .22 * s).toFixed(1)}" fill="#fff" opacity=".22"/>`; } });
+  }
+  // hoa
+  if (sp.flower && lv >= 4 && !heavy) {
+    const fr = rng(42 + t.id), n = lv >= 6 ? 22 : lv === 5 ? 14 : 7;
+    for (let i = 0; i < (wilt ? n / 3 : n); i++) {
+      const [x, y, r] = CANOPY[Math.floor(fr() * CANOPY.length)], a = fr() * 6.28, d = fr() * r * .8;
+      const cx = ((x + Math.cos(a) * d) * s).toFixed(1), cy = ((y + Math.sin(a) * d) * s + sag).toFixed(1), z = (.6 + s * .5).toFixed(2);
+      canopy += `<g transform="translate(${cx} ${cy}) scale(${z})">${[0, 72, 144, 216, 288].map(r2 => `<ellipse rx="3.4" ry="5.2" cy="-4.5" transform="rotate(${r2})" fill="${sp.flower}"/>`).join("")}<circle r="2.3" fill="${sp.fc}"/></g>`;
+    }
+  }
+  // lá rụng khi héo
+  if (wilt) for (let i = 0; i < (heavy ? 4 : 2); i++) canopy += `<ellipse class="leaf-fall" style="animation-delay:${i * .8}s" cx="${(-40 + i * 28) * s}" cy="${(-150 + i * 9) * s}" rx="${4 * s + 1}" ry="${2.4 * s + .6}" fill="${heavy ? "#B89254" : "#B8B44A"}"/>`;
+  g += `<g class="sway">${body}${canopy}</g>`;
+  // aura thuốc tăng trưởng
+  if (t.boost > Date.now()) {
+    g = `<ellipse class="aura" cx="0" cy="${-170 * s}" rx="${125 * s}" ry="${110 * s}" fill="url(#glow)"/>` + g;
+    for (let i = 0; i < 5; i++) g += `<g transform="translate(${(-90 + i * 45) * s} ${(-120 - (i % 2) * 90) * s})"><path class="spark" style="animation-delay:${i * .35}s;transform-box:fill-box;transform-origin:50% 50%" d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2 Z" fill="#fff"/></g>`;
+  }
+  // quả
+  if (opt.fruits !== false && t.fruits.length) {
+    const A = sp.tiers ? ANCHORS_T : ANCHORS, fs = (opt.fruitScale || 1).toFixed(2);
+    g += t.fruits.map(i => { const [x, y] = A[i]; return `<g class="fruit" data-fruit="${t.id}:${i}" transform="translate(${(x * s).toFixed(1)} ${(y * s + sag).toFixed(1)}) scale(${fs})"><g>${fruitSVG(sp.fruit)}</g></g>`; }).join("");
+  }
+  return g;
+}
+const treeHeight = t => { const lv = levelOf(t.xp); return lv === 0 ? 20 : lv === 1 ? 70 : (SPECIES[t.sp].tiers ? 280 : 270) * SCALE[lv]; };
+function miniTreeSVG(t, forceHealth) { const h = Math.max(70, treeHeight(t) + 18); return `<svg viewBox="${-130} ${-h} 260 ${h + 16}" preserveAspectRatio="xMidYMax meet">${treeBody(t, { fruits: true, forceHealth })}</svg>`; }
+
+/* =====================================================================
+   KHUNG CẢNH VƯỜN
+   ===================================================================== */
+function skyColors(h, wk) {
+  let c;
+  if (h < 5 || h >= 19.5) c = ["#0B1A3F", "#1C3570", "#2A4C8E"];
+  else if (h < 6.5) c = ["#5B6FB8", "#F7A98B", "#FFD9B8"];
+  else if (h < 16.5) c = ["#3D8EF5", "#7DB8FF", "#CFE6FF"];
+  else if (h < 18) c = ["#4E7FD8", "#FFB27A", "#FFE1B5"];
+  else c = ["#2B2E6E", "#8F5A9E", "#F49A7A"];
+  if (wk === "rain" || wk === "cloudy") c = c.map(x => mix(x, wk === "rain" ? "#7A8699" : "#A9B4C6", wk === "rain" ? .5 : .3));
+  return c;
+}
+function mix(a, b, t) { const p = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)); const A = p(a), B = p(b); return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, "0")).join(""); }
+function sceneSVG(trees, plots, viewer) {
+  const now = Date.now(), h = hourOf(now), wk = weatherAt(now), night = isNight(h) || h >= 18.5, sky = skyColors(h, wk);
+  const dark = night ? .38 : h < 6.5 || h > 17 ? .12 : 0;
+  let g = defsSVG().replace("</defs>", `<linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset=".6" stop-color="${sky[1]}"/><stop offset="1" stop-color="${sky[2]}"/></linearGradient>
+    <linearGradient id="hill1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8FD99A"/><stop offset="1" stop-color="#5DBE74"/></linearGradient>
+    <linearGradient id="hill2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7ACF7F"/><stop offset="1" stop-color="#46A85E"/></linearGradient>
+    <linearGradient id="field" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9BE08E"/><stop offset="1" stop-color="#63C06A"/></linearGradient></defs>`);
+  g += `<rect x="-200" y="-200" width="800" height="840" fill="url(#sky)"/>`;
+  // sao & trăng / mặt trời
+  if (night) {
+    const r = rng(99); for (let i = 0; i < 40; i++) g += `<circle class="twinkle" style="animation-delay:${(r() * 2.5).toFixed(2)}s" cx="${(r() * 400).toFixed(0)}" cy="${(r() * 170).toFixed(0)}" r="${(r() * 1.3 + .4).toFixed(1)}" fill="#fff"/>`;
+    const tt = ((h - 18 + 24) % 24) / 12, mx = 40 + tt * 320, my = 165 - Math.sin(Math.PI * clamp(tt, 0, 1)) * 130;
+    g += `<circle cx="${mx}" cy="${my}" r="34" fill="#FFF8DC" opacity=".12"/><circle cx="${mx}" cy="${my}" r="17" fill="#FFF6D6"/><circle cx="${mx + 7}" cy="${my - 5}" r="15" fill="${sky[0]}"/>`;
+  } else {
+    const tt = clamp((h - 6) / 12, 0, 1), sx = 30 + tt * 340, sy = 175 - Math.sin(Math.PI * tt) * 140, op = wk === "rain" ? .35 : wk === "cloudy" ? .7 : 1;
+    g += `<g opacity="${op}"><circle cx="${sx}" cy="${sy}" r="58" fill="url(#sunHalo)"/>`;
+    if (wk === "sunny" || wk === "hot") { g += `<g transform="translate(${sx} ${sy})"><g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="40s" repeatCount="indefinite"/>`; for (let i = 0; i < 12; i++) g += `<rect x="-2" y="-44" width="4" height="12" rx="2" fill="#FFD54A" opacity=".7" transform="rotate(${i * 30})"/>`; g += `</g></g>`; }
+    g += `<circle cx="${sx}" cy="${sy}" r="${wk === "hot" ? 26 : 22}" fill="url(#sunG)"/></g>`;
+  }
+  // mây
+  const nc = wk === "cloudy" ? 6 : wk === "rain" ? 7 : wk === "wind" ? 4 : 3, cr = rng(5), cc = wk === "rain" ? "#C9D2DF" : night ? "#5A6E9E" : "#fff";
+  for (let i = 0; i < nc; i++) { const y = 30 + cr() * 120, sc = .6 + cr() * .7, dur = (wk === "wind" ? 18 : 45) + cr() * 20, del = -cr() * dur;
+    g += `<g class="cloud" style="animation-duration:${dur.toFixed(0)}s;animation-delay:${del.toFixed(0)}s" opacity="${night ? .55 : .92}"><g transform="translate(0 ${y.toFixed(0)}) scale(${sc.toFixed(2)})"><ellipse cx="0" cy="0" rx="42" ry="14" fill="${cc}"/><ellipse cx="-14" cy="-9" rx="20" ry="14" fill="${cc}"/><ellipse cx="14" cy="-12" rx="24" ry="17" fill="${cc}"/></g></g>`; }
+  // đồi xa, thành phố mờ
+  g += `<g opacity=".55">${[[20, 115], [48, 135], [70, 105], [98, 145], [130, 125], [270, 130], [300, 110], [330, 140], [362, 115], [385, 137]].map(([x, y]) => `<rect x="${x}" y="${y}" width="22" height="${195 - y}" rx="2" fill="${night ? "#2C4A86" : "#A9C9F5"}"/>`).join("")}</g>`;
+  if (night) { const wr = rng(3); for (let i = 0; i < 26; i++) g += `<rect x="${[24, 52, 74, 102, 134, 274, 304, 334, 366][i % 9] + 4 + (wr() > .5 ? 8 : 0)}" y="${(118 + wr() * 66).toFixed(0)}" width="4" height="4" fill="#FFD97A" opacity="${(.4 + wr() * .5).toFixed(2)}"/>`; }
+  g += `<path d="M-20 190 Q60 140 150 175 T320 165 T430 180 V500 H-20 Z" fill="url(#hill1)"/>`;
+  g += `<path d="M-20 203 Q90 170 200 197 T430 193 V500 H-20 Z" fill="url(#hill2)"/>`;
+  g += `<rect x="-20" y="201" width="440" height="300" fill="url(#field)"/>`;
+  g += `<ellipse cx="200" cy="470" rx="260" ry="60" fill="#4FA862" opacity=".35"/>`;
+  // hàng rào
+  let fence = ""; for (let x = -10; x < 420; x += 22) fence += `<rect x="${x}" y="191" width="7" height="22" rx="3" fill="#E8D2B0"/>`;
+  g += `<g>${fence}<rect x="-20" y="196" width="440" height="4" rx="2" fill="#D8BE96"/><rect x="-20" y="206" width="440" height="4" rx="2" fill="#D8BE96"/></g>`;
+  // lối đi
+  g += `<path d="M172 445 C182 380 192 300 200 255 C208 300 218 380 228 445 Z" fill="#E9D9B8" opacity=".75"/>`;
+  // cỏ hoa trang trí
+  const fr = rng(11); for (let i = 0; i < 26; i++) { const x = fr() * 400, y = 215 + fr() * 220; g += `<path d="M${x.toFixed(0)} ${y.toFixed(0)} q2 -8 4 0 q2 -7 4 0" stroke="#3E9B55" stroke-width="1.5" fill="none"/>`; if (i % 4 === 0) g += `<circle cx="${(x + 4).toFixed(0)}" cy="${(y - 6).toFixed(0)}" r="2.2" fill="${["#FFD54A", "#FF9CBD", "#fff"][i % 3]}"/>`; }
+  // biển Meey
+  g += `<g transform="translate(372 262)"><rect x="-2" y="0" width="4" height="34" fill="#8A5A3C"/><rect x="-24" y="-16" width="48" height="20" rx="5" fill="#1677F2"/><text x="0" y="-2" text-anchor="middle" font-size="9" font-weight="900" fill="#fff" font-family="Be Vietnam Pro,sans-serif" letter-spacing="1">MEEY</text></g>`;
+  // ô đất & cây (vẽ hàng sau trước)
+  const order = [0, 1, 2, 3, 4, 5];
+  order.forEach(pi => {
+    const P = PLOTS[pi], t = trees.find(x => x.plot === pi), k = P.k;
+    if (t) {
+      const ts = k * .6, sel = !viewer && selTree === t.id;
+      if (sel) g += `<ellipse class="sel-ring" cx="${P.x}" cy="${P.y + 2}" rx="${54 * k}" ry="${14 * k}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"/>`;
+      const curSel = viewer ? visitSel : selTree, dim = curSel && curSel !== t.id;
+      g += `<g data-tree="${t.id}" transform="translate(${P.x} ${P.y}) scale(${ts.toFixed(3)})" style="cursor:pointer;transition:opacity .3s" opacity="${dim ? .28 : 1}"><g class="tb">${treeBody(t, { fruitScale: 1.25 })}</g></g>`;
+      // bong bóng trạng thái
+      const hs = health(t), by = P.y - treeHeight(t) * ts - 18 * k;
+      let ic = null, cls = "";
+      if (hs !== "ok") { ic = hs === "wilt" ? "🥀" : "💧"; cls = "danger"; }
+      else if (t.boost > now) ic = "⚡"; else if (t.fruits.length >= 3) ic = "✨";
+      if (ic) g += `<g transform="translate(${P.x} ${by.toFixed(0)})"><g class="bubble ${cls}"><g transform="scale(${(k * 1.15).toFixed(2)})"><circle class="bg" r="13" fill="#fff" stroke="${cls ? "#F0506E" : "#D6E4F7"}" stroke-width="1.5"/><path d="M-4 11 L0 18 L4 11" fill="#fff"/><text y="5" text-anchor="middle" font-size="14">${ic}</text></g></g></g>`;
+      // bảng tên
+      g += `<g transform="translate(${P.x} ${P.y + 15 * k})"><rect x="${-36 * k}" y="0" width="${72 * k}" height="${18 * k}" rx="${9 * k}" fill="rgba(10,35,80,.6)"/><text y="${12.6 * k}" text-anchor="middle" font-size="${10.4 * k}" font-weight="800" fill="#fff" font-family="Be Vietnam Pro,sans-serif">${SPECIES[t.sp].n} · ${levelOf(t.xp) + 1}</text></g>`;
+    } else if (!viewer) {
+      const open = plots.includes(pi);
+      g += `<g data-plot="${pi}" transform="translate(${P.x} ${P.y})" style="cursor:pointer"><ellipse rx="${44 * k}" ry="${12 * k}" fill="${open ? "url(#soil)" : "rgba(60,90,60,.25)"}" stroke="${open ? "none" : "#fff"}" stroke-dasharray="5 4" stroke-width="1.5"/>
+        <g transform="translate(0 ${-18 * k}) scale(${k})"><circle r="15" fill="rgba(255,255,255,.92)"/><text y="5" text-anchor="middle" font-size="${open ? 18 : 13}" font-weight="900" fill="#1677F2">${open ? "+" : "🔒"}</text></g>
+        <text y="${-36 * k}" text-anchor="middle" font-size="${9 * k + 1}" font-weight="800" fill="#fff" font-family="Be Vietnam Pro,sans-serif" style="paint-order:stroke" stroke="rgba(10,35,80,.5)" stroke-width="3">${open ? "Trồng cây" : fmt(P.price) + " xu"}</text></g>`;
+    }
+  });
+  // bướm ban ngày, đom đóm ban đêm
+  if (!night && wk !== "rain") for (let i = 0; i < 2; i++) g += `<g class="bfly" style="animation-delay:${-i * 6}s;animation-duration:${14 + i * 4}s"><g transform="translate(${60 + i * 150} ${300 - i * 30})"><ellipse class="wing" cx="-3" cy="0" rx="4" ry="5.5" fill="${i ? "#FF9CBD" : "#FFD54A"}"/><ellipse class="wing" cx="3" cy="0" rx="4" ry="5.5" fill="${i ? "#FF9CBD" : "#FFD54A"}"/><rect x="-.6" y="-4" width="1.2" height="8" fill="#3A2A1A"/></g></g>`;
+  // màn đêm
+  if (dark) g += `<rect x="-20" y="165" width="440" height="340" fill="#0B1A3F" opacity="${dark}" pointer-events="none"/>`;
+  if (night) { const r = rng(21); for (let i = 0; i < 9; i++) g += `<circle class="firefly" style="animation-delay:${(-r() * 6).toFixed(1)}s" cx="${(r() * 400).toFixed(0)}" cy="${(220 + r() * 190).toFixed(0)}" r="2.2" fill="#FFF59A"/>`; }
+  // mưa
+  if (wk === "rain") { const r = rng(8); let rx = 0, rr = `<g class="rain" pointer-events="none">`; for (let i = 0; i < 70; i++) rr += `<line style="animation-delay:${(-r() * .7).toFixed(2)}s;animation-duration:${(.55 + r() * .3).toFixed(2)}s" x1="${(rx = r() * 440).toFixed(0)}" y1="0" x2="${(rx - 4).toFixed(0)}" y2="14" stroke="#E3EEFF" stroke-width="1.3" opacity=".7"/>`; g += rr + `</g>`; }
+  g += `<g id="fxLayer"></g>`;
+  return g;
+}
+
+/* =====================================================================
+   CAMERA (phóng to / thu nhỏ / kéo)
+   ===================================================================== */
+const VW = 400, VH = 480;
+let cam = { x: 200, y: VH / 2, z: 1 }, camT = { x: 200, y: VH / 2, z: 1 }, camRaf = 0;
+function clampCam(c) { c.z = clamp(c.z, 1, 4); const hw = VW / 2 / c.z, hh = VH / 2 / c.z; c.x = clamp(c.x, hw, VW - hw); c.y = clamp(c.y, hh, VH - hh); return c; }
+function applyCam() { const w = VW / cam.z, h = VH / cam.z; $("gsvg").setAttribute("viewBox", `${(cam.x - w / 2).toFixed(2)} ${(cam.y - h / 2).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)}`); $("zReset").classList.toggle("on", !visiting && (!!selTree || cam.z > 1.05)); }
+function animCam() {
+  cancelAnimationFrame(camRaf);
+  const step = () => { cam.x += (camT.x - cam.x) * .18; cam.y += (camT.y - cam.y) * .18; cam.z += (camT.z - cam.z) * .18; applyCam();
+    if (Math.abs(camT.z - cam.z) > .002 || Math.abs(camT.x - cam.x) > .2 || Math.abs(camT.y - cam.y) > .2) camRaf = requestAnimationFrame(step); else { cam = { ...camT }; applyCam(); } };
+  camRaf = requestAnimationFrame(step);
+}
+function setCam(x, y, z, instant) { camT = clampCam({ x, y, z }); if (instant) { cam = { ...camT }; applyCam(); } else animCam(); }
+function focusTree(t) { const P = PLOTS[t.plot], ts = P.k * .6, th = treeHeight(t) * ts; const z = clamp(VH / (th + 110 * P.k) * .62, 1.6, 3.6); setCam(P.x, P.y - th * .45 + 10, z); }
+$("zReset").onclick = () => { selTree = null; setCam(200, VH / 2, 1); renderGarden(); renderPanel(); };
+(() => {
+  const el = $("garden"), pts = new Map(); let start = null, moved = 0, pinch0 = 0, z0 = 1;
+  el.addEventListener("pointerdown", e => { if (e.target.closest("button")) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = 0; start = { x: e.clientX, y: e.clientY, cx: camT.x, cy: camT.y };
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); z0 = camT.z; } });
+  el.addEventListener("pointermove", e => {
+    if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const r = el.getBoundingClientRect();
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); camT.z = z0 * d / pinch0; clampCam(camT); cam = { ...camT }; applyCam(); moved = 99; return; }
+    const dx = e.clientX - start.x, dy = e.clientY - start.y; moved = Math.max(moved, Math.hypot(dx, dy));
+    if (moved > 6 && camT.z > 1.02) { camT.x = start.cx - dx * (VW / camT.z) / r.width; camT.y = start.cy - dy * (VW / camT.z) / r.width; clampCam(camT); cam = { ...camT }; applyCam(); }
+  });
+  const up = e => { const was = pts.has(e.pointerId); pts.delete(e.pointerId); if (!was || moved > 6 || pts.size) return; tapGarden(e); };
+  el.addEventListener("pointerup", up); el.addEventListener("pointercancel", e => pts.delete(e.pointerId));
+  el.addEventListener("wheel", e => { e.preventDefault(); setCam(camT.x, camT.y, camT.z * (e.deltaY < 0 ? 1.15 : 1 / 1.15)); }, { passive: false });
+})();
+function tapGarden(e) {
+  const el = document.elementFromPoint(e.clientX, e.clientY); if (!el) return;
+  const f = el.closest("[data-fruit]"), tr = el.closest("[data-tree]"), pl = el.closest("[data-plot]");
+  if (visiting) { if (tr) { const t = visiting.trees.find(x => x.id === +tr.dataset.tree); if (t) { focusTree(t); visitSel = t.id; renderPanel(); } } return; }
+  if (f) { const [tid, i] = f.dataset.fruit.split(":").map(Number); harvest(tid, i, f); return; }
+  if (tr) { selectTree(+tr.dataset.tree); return; }
+  if (pl) { plotTap(+pl.dataset.plot); return; }
+}
+
+/* =====================================================================
+   RENDER VƯỜN + BẢNG ĐIỀU KHIỂN
+   ===================================================================== */
+let selTree = null, visiting = null, visitSel = null;
+function renderGarden() {
+  const now = Date.now(), wk = weatherAt(now), h = hourOf(now), night = isNight(h);
+  const trees = visiting ? visiting.trees : S.trees;
+  $("gsvg").innerHTML = sceneSVG(trees, S.plots, !!visiting);
+  $("gsvg").classList.toggle("windy", wk === "wind");
+  applyCam();
+  const W = WX[wk], v = VN(), hh = DEMO.h != null ? pad(DEMO.h) + ":30" : pad(v.h) + ":" + pad(v.mi);
+  const eff = night ? "Cây lớn chậm hơn ban đêm" : wk === "rain" ? "Mưa tự tưới cây" : wk === "hot" ? "Đất khô nhanh gấp đôi" : wk === "sunny" ? "Cây lớn nhanh +20%" : wk === "wind" ? "Mát mẻ, đất khô hơi nhanh" : "Thời tiết ôn hoà";
+  $("wx").innerHTML = `<span class="wi">${night ? W.ni : W.i}</span><div><b>${tempAt(now)}°C · ${night ? W.nn : W.n}</b><small>${hh} (GMT+7) · ${eff}</small></div>`;
+  if (visiting) { $("owner").style.display = "block"; $("owner").innerHTML = `Vườn của ${visiting.name}<small>${visiting.trees.length} cây · ${visiting.likes} lượt thích</small>`; }
+  else $("owner").style.display = "none";
+  const bad = visiting ? [] : S.trees.filter(t => health(t) !== "ok");
+  $("alert").classList.toggle("on", bad.length > 0 && !selTree);
+  if (bad.length) { const w = bad.filter(t => health(t) === "wilt").length; $("alertTx").textContent = w ? `${w} cây đang héo! Tưới ngay kẻo mất lộc` : `${bad.length} cây đang thiếu nước`; }
+  renderDock();
+  $("dotG").style.display = bad.length ? "block" : "none";
+}
+$("alertBtn").onclick = () => waterAll();
+function meter(label, val, color, suffix) { return `<div class="meter"><div class="row"><span>${label}</span><b>${suffix || Math.round(val) + "%"}</b></div><div class="bar"><i style="width:${clamp(val, 0, 100)}%;background:${color}"></i></div></div>`; }
+function renderPanel() {
+  const P = $("panel");
+  if (visiting) { renderVisitPanel(); return; }
+  const t = S.trees.find(x => x.id === selTree);
+  if (!t) {
+    const bad = S.trees.filter(x => health(x) !== "ok").length, fruits = S.trees.reduce((a, x) => a + x.fruits.length, 0);
+    P.innerHTML = `<div class="card"><div class="h">Vườn của bạn <span class="n">${S.trees.length}/6 cây</span></div>
+      <div class="trees">${S.trees.map(x => { const hs = health(x), sp = SPECIES[x.sp]; return `<button class="tcard" data-sel="${x.id}">${hs !== "ok" ? `<span class="warn">${hs === "wilt" ? "🥀" : "💧"}</span>` : ""}${miniTreeSVG(x)}<b>${sp.n}</b><small>Cấp ${levelOf(x.xp) + 1} · ${x.fruits.length} lộc</small><div class="wb"><i style="width:${x.water}%;background:${x.water < 35 ? "#F0506E" : "#1677F2"}"></i></div></button>`; }).join("")}
+        ${S.trees.length < 6 ? `<button class="tcard" id="addTree" style="display:grid;place-items:center;color:var(--brand);font-weight:800;font-size:12px;min-height:140px">＋<br>Trồng thêm</button>` : ""}</div>
+</div>
+      <div class="card"><div class="h">Kho đồ <button class="btn sm ghost" id="openShop">🛒 Cửa hàng</button></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center">
+          <div><div class="title">💧 ${S.inv.water}</div><p class="sub">Nước</p></div><div><div class="title">🌿 ${S.inv.fert}</div><p class="sub">Phân bón</p></div><div><div class="title">⚡ ${S.inv.boost}</div><p class="sub">Thuốc tăng trưởng</p></div></div>
+        ${slotHTML()}</div>
+      <div class="card"><div class="h">Thăm vườn bạn bè <span class="n">Tưới hộ · Nhặt lộc rơi</span></div><div class="friends">${FRIENDS.map(f => { const fg = friendGarden(f), done = S.day.visits.includes(f.id); return `<button class="fr" data-visit="${f.id}">${avatarHTML(f.name, f.color, fg, "")}<span class="nm">${f.name.split(" ").pop()}</span>${fg.trees.some(x => health(x) !== "ok") && !S.day.helped.includes(f.id) ? `<span class="tag">💧</span>` : done ? `<span class="tag">✓</span>` : ""}</button>`; }).join("")}</div></div>`;
+    P.querySelectorAll("[data-sel]").forEach(b => b.onclick = () => selectTree(+b.dataset.sel));
+    P.querySelectorAll("[data-visit]").forEach(b => b.onclick = () => visit(+b.dataset.visit));
+    const at = $("addTree"); if (at) at.onclick = () => { const free = S.plots.find(p => !S.trees.some(x => x.plot === p)); if (free != null) plotTap(free); else openShop("plots"); };
+    $("openShop").onclick = () => openShop();
+    bindSlot();
+    return;
+  }
+  const sp = SPECIES[t.sp], lv = levelOf(t.xp), L = LEVELS[lv], N = LEVELS[lv + 1], hs = health(t), F = factors(t);
+  const xpPct = N ? (t.xp - L.xp) / (N.xp - L.xp) * 100 : 100;
+  const eta = N && F.m > 0 ? Math.ceil((N.xp - t.xp) / (4 * F.m)) : null;
+  P.innerHTML = `<div class="card">
+    <div class="tp-head"><div class="badge" style="background:${sp.leaf[0]}55">${sp.ic}</div><div class="tx"><b>${sp.n} · Cấp ${lv + 1}</b><small>${L.n}${N ? ` · còn ${fmt(N.xp - t.xp)} điểm lên cấp` : " · Cấp tối đa"}</small></div>
+      <span class="status ${HEALTH_TX[hs][1]}">${HEALTH_TX[hs][0]}</span></div>
+    <div class="meters">${meter("💧 Độ ẩm đất", t.water, t.water < 35 ? "#F0506E" : "linear-gradient(90deg,#5AA8FF,#1677F2)")}${meter("🌿 Dinh dưỡng", t.nutri, t.nutri < 20 ? "#FF8A3D" : "linear-gradient(90deg,#5ACF95,#2FB37A)")}
+      ${meter("🌱 Phát triển", xpPct, "linear-gradient(90deg,#FFD25A,#F7B500)", N ? Math.round(xpPct) + "%" : "Tối đa")}${meter("🧺 Lộc trên cây", t.fruits.length / Math.max(1, MAXF(lv)) * 100, "linear-gradient(90deg,#FFB86B,#FF8A3D)", `${t.fruits.length}/${MAXF(lv)}`)}</div>
+    <div class="speed"><div class="top2"><span>Tốc độ tăng trưởng hiện tại</span><b>x${F.m.toFixed(2)}</b></div>
+      <div class="fxs">${F.L.map(([l, up]) => `<span class="fxc ${up ? "up" : "dn"}">${l}</span>`).join("")}</div>
+      <p class="sub" style="margin-top:8px">${hs === "wilt" ? "⚠️ Cây đã héo và ngừng phát triển, không ra lộc. Hãy tưới nước ngay!" : eta ? `⏱ Dự kiến lên cấp sau khoảng ${eta >= 24 ? Math.round(eta / 24) + " ngày" : eta + " giờ"} nếu giữ điều kiện này` : lv < 2 ? "Cây ra lộc từ cấp 3" : "Cây đã đạt cấp tối đa 🎉"}</p></div></div>
+    <div class="card"><div class="h">Mẹo chăm cây</div><p class="sub" style="line-height:1.6">• Giữ độ ẩm trên 35% để cây khỏe — cây cạn nước sau khoảng 1 ngày không tưới.<br>• Nắng nóng làm đất khô nhanh gấp đôi; mưa sẽ tự tưới cho cây.<br>• Dinh dưỡng trên 50% giúp cây lớn nhanh hơn 30%.<br>• Thuốc kích thích x2 tốc độ lớn & ra lộc trong 2 giờ — nhận nhiều hơn khi đầu tư cùng Meey.</p></div>`;
+}
+/* ---------- Dock thao tác: 4 nút cố định, theo ngữ cảnh ---------- */
+function renderDock() {
+  const dock = $("dock"); dock.style.display = visiting ? "none" : "flex";
+  $("garden").classList.toggle("visiting", !!visiting);
+  $("zReset").classList.toggle("on", !visiting && (!!selTree || camT.z > 1.05));
+  if (visiting) return;
+  const t = S.trees.find(x => x.id === selTree), bad = S.trees.filter(x => health(x) !== "ok").length, fruits = S.trees.reduce((a, x) => a + x.fruits.length, 0);
+  ["c-w", "c-f", "c-b", "c-h"].forEach((c, i) => { const el = dock.querySelector("." + c); if (!el.innerHTML) el.innerHTML = ICON[["water", "fert", "boost", "harv"][i]]; });
+  $("cW").textContent = S.inv.water; $("cF").textContent = S.inv.fert; $("cB").textContent = S.inv.boost; $("cH").textContent = t ? t.fruits.length : fruits;
+  $("lW").textContent = t ? "Tưới" : "Tưới vườn"; $("lH").textContent = t ? "Hái lộc" : "Hái hết";
+  $("dW").classList.toggle("need", t ? health(t) !== "ok" : bad > 0);
+  $("dH").classList.toggle("off", !(t ? t.fruits.length : fruits));
+  $("dW").classList.toggle("off", !S.inv.water); $("dF").classList.toggle("off", !S.inv.fert); $("dB").classList.toggle("off", !S.inv.boost);
+  const sb = $("selBar");
+  if (t) {
+    const sp = SPECIES[t.sp], hs = health(t);
+    sb.innerHTML = `<span class="nm">${sp.ic} ${sp.n} · Cấp ${levelOf(t.xp) + 1}</span><span class="pill ${t.water < 35 ? "bad" : ""}">💧 ${Math.round(t.water)}%</span><span class="pill">🌿 ${Math.round(t.nutri)}%</span><button id="selMore">Chi tiết</button>`;
+    sb.classList.add("on"); $("selMore").onclick = () => $("panel").scrollIntoView({ behavior: "smooth", block: "start" });
+  } else sb.classList.remove("on");
+}
+function pickTarget(kind) {
+  const c = S.trees.filter(t => kind === "boost" ? health(t) !== "wilt" : true);
+  if (!c.length) return toast("Chưa có cây phù hợp");
+  const best = kind === "fert" ? c.sort((a, b) => a.nutri - b.nutri)[0] : c.sort((a, b) => (a.boost > Date.now()) - (b.boost > Date.now()) || b.xp - a.xp)[0];
+  selectTree(best.id); toast(`Đã chọn ${SPECIES[best.sp].n} — bấm "${kind === "fert" ? "Bón phân" : "Kích thích"}" lần nữa để dùng`);
+}
+$("dW").onclick = () => { const t = S.trees.find(x => x.id === selTree); t ? waterTree(t) : waterAll(); };
+$("dF").onclick = () => { const t = S.trees.find(x => x.id === selTree); t ? fertTree(t) : pickTarget("fert"); };
+$("dB").onclick = () => { const t = S.trees.find(x => x.id === selTree); t ? boostTree(t) : pickTarget("boost"); };
+$("dH").onclick = () => { const t = S.trees.find(x => x.id === selTree); if (!t) return harvestAll(); const i = t.fruits[0]; if (i == null) return toast(levelOf(t.xp) < 2 ? "Cây ra lộc từ cấp 3 🌱" : health(t) !== "ok" ? "Cây thiếu nước nên không ra lộc 💧" : "Lộc đang lớn, quay lại sau ít phút nhé"); harvest(t.id, i, document.querySelector(`[data-fruit="${t.id}:${i}"]`)); };
+const ICON = {
+  water: `<svg viewBox="0 0 40 40"><path d="M8 18h18l-2 14a3 3 0 0 1-3 2.6H13A3 3 0 0 1 10 32z" fill="#1677F2"/><path d="M26 21l8-6" stroke="#1677F2" stroke-width="3.2" stroke-linecap="round"/><path d="M11 18c0-5 3-8 6-8s6 3 6 8" stroke="#0B57C9" stroke-width="2.4" fill="none"/><circle cx="35" cy="20" r="1.6" fill="#5AA8FF"/><circle cx="36" cy="25" r="1.3" fill="#5AA8FF"/><rect x="12" y="22" width="11" height="2.4" rx="1.2" fill="#fff" opacity=".5"/></svg>`,
+  fert: `<svg viewBox="0 0 40 40"><path d="M10 12h20l-2 22a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2z" fill="#C9A06A"/><path d="M10 12l3-5h14l3 5z" fill="#B08452"/><circle cx="20" cy="24" r="6" fill="#2FB37A"/><path d="M20 28v-6m0 2c-2-1-3-3-3-4 2 0 3 1 3 3m0-1c1-2 2-3 4-3 0 2-2 3-4 3" stroke="#fff" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>`,
+  boost: `<svg viewBox="0 0 40 40"><rect x="15" y="5" width="10" height="5" rx="1.5" fill="#5B45D6"/><path d="M14 10h12v4l4 8v10a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V22l4-8z" fill="#fff" stroke="#7B61FF" stroke-width="2"/><path d="M11 24h18v8a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3z" fill="#7B61FF"/><path d="M21 19l-4 7h3l-1 5 4-7h-3z" fill="#FFD25A"/></svg>`,
+  harv: `<svg viewBox="0 0 40 40"><path d="M7 18h26l-3 15a3 3 0 0 1-3 2.4H13a3 3 0 0 1-3-2.4z" fill="#C98A50"/><path d="M9 22h22M10 27h20" stroke="#A86E38" stroke-width="1.5"/><path d="M12 18c0-6 4-10 8-10s8 4 8 10" stroke="#A86E38" stroke-width="2.4" fill="none"/><circle cx="15" cy="16" r="4.5" fill="#F7B500" stroke="#C98A00"/><circle cx="23" cy="14.5" r="4.5" fill="#FFD25A" stroke="#C98A00"/></svg>`
+};
+function slotHTML() {
+  const SL = [["🌅 Sáng", 6, 12], ["☀️ Trưa", 12, 18], ["🌙 Tối", 18, 24]], h = Math.floor(hourOf(Date.now()));
+  return `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px">${SL.map(([n, f, to], i) => {
+    const got = S.day.slots.includes(i), cur = h >= f && h < to;
+    return `<button class="btn sm ${cur && !got ? "" : "ghost"}" data-slot="${i}" ${cur && !got ? "" : "disabled"} style="width:100%;padding:9px 4px;line-height:1.3">${n}<br><span style="font-weight:600;font-size:10.5px">${got ? "Đã nhận ✓" : cur ? "Nhận 💧5" : pad(f) + ":00–" + pad(to % 24) + ":00"}</span></button>`; }).join("")}</div>`;
+}
+function bindSlot() { document.querySelectorAll("[data-slot]").forEach(b => b.onclick = () => { const i = +b.dataset.slot; if (S.day.slots.includes(i)) return; S.day.slots.push(i); S.inv.water += 5; save(); toast("Đã nhận 5 giọt nước 💧"); renderPanel(); }); }
+function selectTree(id) {
+  selTree = id; const t = S.trees.find(x => x.id === id); renderGarden(); renderPanel(); if (t) focusTree(t);
+  const g = document.querySelector(`[data-tree="${id}"] > .tb`); if (g) { g.classList.remove("pop"); void g.getBBox; g.classList.add("pop"); } vib(10);
+}
+function refresh() { renderHeader(); renderGarden(); renderPanel(); }
+
+/* =====================================================================
+   HÀNH ĐỘNG CHĂM CÂY + HIỆU ỨNG
+   ===================================================================== */
+function treePos(t) { const P = PLOTS[t.plot], ts = P.k * .6; return { x: P.x, y: P.y, ts, top: P.y - treeHeight(t) * ts }; }
+function fx(svg) { const l = document.getElementById("fxLayer"); if (!l) return; const g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.innerHTML = svg; l.appendChild(g); setTimeout(() => g.remove(), 1600); }
+function screenOf(x, y) { const r = $("gsvg").getBoundingClientRect(), w = VW / cam.z, h = VH / cam.z, s = Math.max(r.width / w, r.height / h); return { x: r.left + r.width / 2 + (x - cam.x) * s, y: r.top + r.height / 2 + (y - cam.y) * s }; }
+function animWater(t) {
+  const p = treePos(t), k = PLOTS[t.plot].k, cx = p.x + 26 * k, cy = Math.min(p.top, p.y - 40 * k) - 6 * k;
+  let d = ""; for (let i = 0; i < 8; i++) d += `<ellipse class="drip" style="animation-delay:${(i * .07).toFixed(2)}s" cx="${(cx - 30 * k + (i % 4) * 3 * k).toFixed(1)}" cy="${(cy + 12 * k).toFixed(1)}" rx="${1.6 * k}" ry="${2.6 * k}" fill="#5AA8FF"/>`;
+  fx(`<g transform="translate(${cx} ${cy}) scale(${k * .9})"><g class="can"><path d="M-14 -4h22l-2 16a3 3 0 0 1-3 2.6H-9a3 3 0 0 1-3-2.6z" fill="#1677F2"/><path d="M-14 0l-16 -9" stroke="#1677F2" stroke-width="4" stroke-linecap="round"/><path d="M-10 -4c0-6 4-9 8-9s8 3 8 9" stroke="#0B57C9" stroke-width="3" fill="none"/></g></g><g style="animation-delay:.35s">${d}</g>`);
+}
+function animFert(t) { const p = treePos(t), k = PLOTS[t.plot].k, cx = p.x + 22 * k, cy = p.y - 70 * k; let d = ""; for (let i = 0; i < 10; i++) d += `<circle class="grain" style="animation-delay:${(.3 + i * .08).toFixed(2)}s" cx="${(cx - 14 * k + (i % 5) * 3 * k).toFixed(1)}" cy="${(cy + 6 * k).toFixed(1)}" r="${1.4 * k}" fill="${i % 2 ? "#2FB37A" : "#8A5A3C"}"/>`;
+  fx(`<g transform="translate(${cx} ${cy}) scale(${k})"><g class="sack"><path d="M-10 -14h20l-2 20a2 2 0 0 1-2 2H-6a2 2 0 0 1-2-2z" fill="#C9A06A"/><circle cy="-2" r="5" fill="#2FB37A"/></g></g>${d}`); }
+function animBoost(t) { const p = treePos(t), k = PLOTS[t.plot].k, cy = (p.top + p.y) / 2; fx(`<circle class="burst" cx="${p.x}" cy="${cy}" r="${40 * k}" fill="none" stroke="#7B61FF" stroke-width="4"/><circle class="burst" style="animation-delay:.2s" cx="${p.x}" cy="${cy}" r="${30 * k}" fill="url(#glow)"/>`); }
+function after(ms, f) { setTimeout(f, ms); }
+function addXP(t, n, pts) { const lv0 = levelOf(t.xp); t.xp += n; S.weekPts += pts || 0; if (levelOf(t.xp) > lv0) after(900, () => levelUp(t)); }
+function waterTree(t, silent) {
+  if (S.inv.water <= 0) { if (!silent) noRes("water"); return false; }
+  if (t.water >= 98) { if (!silent) toast("Đất đã đủ ẩm, không cần tưới thêm 💧"); return false; }
+  S.inv.water--; t.water = Math.min(100, t.water + 40); S.day.watered++; addXP(t, 6, 5); save();
+  animWater(t); vib(15); if (!silent) { const p = treePos(t), s = screenOf(p.x, p.top); floatAt(s.x, s.y, "+40% độ ẩm", "#0B57C9"); after(1300, refresh); }
+  return true;
+}
+function waterAll() {
+  const need = S.trees.filter(t => t.water < 70).sort((a, b) => a.water - b.water);
+  if (!need.length) return toast("Cả vườn đều đủ nước 👍");
+  if (S.inv.water <= 0) return noRes("water");
+  let n = 0; need.forEach(t => { if (waterTree(t, true)) n++; });
+  toast(`Đã tưới ${n} cây 💧${n < need.length ? " · hết nước cho số còn lại" : ""}`); after(1300, refresh);
+}
+function fertTree(t) {
+  if (S.inv.fert <= 0) return noRes("fert");
+  if (t.nutri >= 95) return toast("Cây đã đủ dinh dưỡng 🌿");
+  S.inv.fert--; t.nutri = Math.min(100, t.nutri + 50); addXP(t, 25, 15); save(); animFert(t); vib(20);
+  const p = treePos(t), s = screenOf(p.x, p.top); floatAt(s.x, s.y, "+50% dinh dưỡng", "#1E8C5C"); after(1300, refresh);
+}
+function boostTree(t) {
+  if (S.inv.boost <= 0) return noRes("boost");
+  if (health(t) === "wilt") return toast("Cây đang héo, hãy tưới nước trước khi dùng thuốc ⚠️");
+  S.inv.boost--; t.boost = Math.max(Date.now(), t.boost) + 2 * HOUR; addXP(t, 50, 20); save(); animBoost(t); vib([20, 30, 20]);
+  const p = treePos(t), s = screenOf(p.x, p.top); floatAt(s.x, s.y, "⚡ x2 trong 2 giờ", "#5B45D6"); after(1000, refresh);
+}
+function noRes(k) {
+  const m = { water: ["Hết nước tưới 💧", "Nhận nước theo khung giờ, chơi Hứng Tiền, làm nhiệm vụ hoặc mua trong cửa hàng."], fert: ["Hết phân bón 🌿", "Hoàn thành nhiệm vụ Meey, đố vui tài chính hoặc mua trong cửa hàng."], boost: ["Hết thuốc tăng trưởng ⚡", "Đầu tư/tích lũy cùng Meey Finance để nhận nhiều thuốc hơn, hoặc mua trong cửa hàng."] }[k];
+  modal(k === "water" ? "💧" : k === "fert" ? "🌿" : "⚡", m[0], m[1], [], k === "boost" ? "Xem nhiệm vụ Meey" : "Đi kiếm thêm", () => { if (k === "boost") { go("vTask"); setMs("meey"); } else go("vTask"); });
+}
+function harvest(tid, i, el) {
+  const t = S.trees.find(x => x.id === tid); if (!t || !t.fruits.includes(i)) return;
+  const sp = SPECIES[t.sp], lv = levelOf(t.xp), val = Math.round((8 + Math.random() * 22) * (1 + lv * .25) * sp.val);
+  t.fruits = t.fruits.filter(x => x !== i); S.coins += val; S.weekPts += 3; S.day.harvested++;
+  if (el) { const r = el.getBoundingClientRect(); flyCoin(r.left + r.width / 2, r.top + r.height / 2); floatAt(r.left, r.top, `+${val} xu`, "#B87F00"); }
+  vib(15); save(); renderGarden(); renderPanel(); after(720, renderHeader);
+}
+function harvestAll() {
+  let tot = 0, n = 0; S.trees.forEach(t => { const lv = levelOf(t.xp); t.fruits.forEach(() => { tot += Math.round((8 + Math.random() * 22) * (1 + lv * .25) * SPECIES[t.sp].val); n++; }); t.fruits = []; });
+  if (!n) return; S.coins += tot; S.weekPts += 3 * n; S.day.harvested += n; save();
+  const r = $("garden").getBoundingClientRect(); for (let i = 0; i < Math.min(n, 8); i++) after(i * 70, () => flyCoin(r.left + r.width * (.2 + Math.random() * .6), r.top + r.height * (.45 + Math.random() * .3)));
+  toast(`Đã hái ${n} lộc · +${fmt(tot)} xu 🧺`); refresh(); after(900, renderHeader);
+}
+function flyCoin(x, y) {
+  const tg = document.querySelector(".ic-coin").getBoundingClientRect(), c = document.createElement("div"); c.className = "fly";
+  c.innerHTML = `<svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="11" fill="#F7B500" stroke="#C98A00"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="900" fill="#7A4E00">₫</text></svg>`;
+  c.style.left = (x - 12) + "px"; c.style.top = (y - 12) + "px"; document.body.appendChild(c);
+  requestAnimationFrame(() => requestAnimationFrame(() => { c.style.transform = `translate(${tg.left - x + 10}px,${tg.top - y + 10}px) scale(.6)`; c.style.opacity = ".4"; }));
+  setTimeout(() => c.remove(), 750);
+}
+function levelUp(t) {
+  const lv = levelOf(t.xp), sp = SPECIES[t.sp], gift = { coins: Math.round(80 * lv * sp.val), water: 2 + lv, fert: lv >= 3 ? 1 : 0, boost: lv === 6 ? 1 : 0 };
+  S.coins += gift.coins; S.inv.water += gift.water; S.inv.fert += gift.fert; S.inv.boost += gift.boost; save();
+  modal(lv === 6 ? "🏆" : "🌳", `${sp.n} lên cấp ${lv + 1}!`, lv === 6 ? "Cây đã thành Đại thụ Tài Lộc — phần quà đặc biệt từ Meey Finance!" : `Cây của bạn đã thành "${LEVELS[lv].n}"${lv === 2 ? " và bắt đầu ra lộc" : ""}`,
+    [`🪙 ${gift.coins}`, `💧 ${gift.water}`].concat(gift.fert ? [`🌿 ${gift.fert}`] : []).concat(gift.boost ? [`⚡ ${gift.boost}`] : []));
+  Bridge.post("level_up", { userId: user && user.id, tree: t.sp, level: lv + 1 }); refresh(); confetti();
+}
+
+/* ---------- Trồng cây / mở ô đất / cửa hàng ---------- */
+function plotTap(pi) {
+  if (!S.plots.includes(pi)) {
+    const P = PLOTS[pi];
+    return modal("🔒", "Mở rộng vườn", `Mở ô đất mới với ${fmt(P.price)} xu để trồng thêm cây và nhận nhiều lộc hơn.`, [], S.coins >= P.price ? `Mở ô đất (${fmt(P.price)} xu)` : "Chưa đủ xu", () => {
+      if (S.coins < P.price) return toast("Bạn cần thêm " + fmt(P.price - S.coins) + " xu"); S.coins -= P.price; S.plots.push(pi); save(); toast("Đã mở ô đất mới 🎉"); refresh(); plotTap(pi); });
+  }
+  openShop("seeds", pi);
+}
+function seedCard(k, pi) {
+  const sp = SPECIES[k], own = S.owned.includes(k), fake = { id: 0, sp: k, xp: 700, water: 90, nutri: 80, fruits: [0, 1, 3], boost: 0 };
+  const label = sp.invest && !S.investor ? `<span class="price inv">Nhà đầu tư Meey</span>` : `<span class="price">${own && !sp.invest ? "Gieo lại: " + fmt(Math.round(sp.price / 3)) : sp.invest ? "Miễn phí" : fmt(sp.price)} xu</span>`;
+  return `<button class="sitem" data-seed="${k}" data-pi="${pi == null ? "" : pi}">${miniTreeSVG(fake).replace("<svg", '<svg style="height:84px"')}<b>${sp.n}</b><small>${sp.d} · tốc độ x${sp.speed} · giá trị lộc x${sp.val}</small>${label}</button>`;
+}
+function openShop(tab, pi) {
+  tab = tab || "items";
+  const freePlot = pi != null ? pi : S.plots.find(p => !S.trees.some(x => x.plot === p));
+  const body = tab === "seeds" ? `<p class="sub">Chọn giống cây để trồng${freePlot == null ? " (cần mở thêm ô đất)" : ""}</p><div class="shop">${Object.keys(SPECIES).map(k => seedCard(k, freePlot)).join("")}</div>`
+    : tab === "plots" ? `<p class="sub">Mở rộng vườn để trồng nhiều cây hơn</p><div class="shop">${PLOTS.map((P, i) => S.plots.includes(i) ? "" : `<button class="sitem" data-plotbuy="${i}"><div style="font-size:44px;padding:16px 0">🟫</div><b>Ô đất số ${i + 1}</b><small>${i < 3 ? "Hàng sau" : "Hàng trước"}</small><span class="price">${fmt(P.price)} xu</span></button>`).join("") || `<p class="sub">Bạn đã mở toàn bộ ô đất 🎉</p>`}</div>`
+    : `<div class="shop">${[["water", "💧", "5 giọt nước", "Tưới 5 lần", 100], ["fert", "🌿", "Phân bón", "+50% dinh dưỡng", 150], ["boost", "⚡", "Thuốc tăng trưởng", "x2 tốc độ trong 2 giờ", 400]].map(([k, ic, n, d, p]) => `<button class="sitem" data-buy="${k}" data-p="${p}"><div style="font-size:46px;padding:14px 0">${ic}</div><b>${n}</b><small>${d}</small><span class="price">${p} xu</span></button>`).join("")}
+       <button class="sitem" id="toInvest" style="background:linear-gradient(160deg,#EFEAFF,#DCD2FF)"><div style="font-size:46px;padding:14px 0">📈</div><b>Đầu tư cùng Meey</b><small>Nhận 3 thuốc tăng trưởng + mở khoá Cây Vàng</small><span class="price inv">Xem ngay</span></button></div>`;
+  openSheet(`<h3>Cửa hàng vườn</h3><p class="sub" style="margin-bottom:10px">Số dư: <b style="color:var(--gold-dark)">${fmt(S.coins)} xu</b></p>
+    <div class="seg"><button data-st="items" class="${tab === "items" ? "on" : ""}">Vật phẩm</button><button data-st="seeds" class="${tab === "seeds" ? "on" : ""}">Hạt giống</button><button data-st="plots" class="${tab === "plots" ? "on" : ""}">Ô đất</button></div>${body}`);
+  const sh = $("sheet");
+  sh.querySelectorAll("[data-st]").forEach(b => b.onclick = () => openShop(b.dataset.st, pi));
+  sh.querySelectorAll("[data-buy]").forEach(b => b.onclick = () => { const p = +b.dataset.p, k = b.dataset.buy; if (S.coins < p) return toast("Chưa đủ xu — hái lộc hoặc chơi Hứng Tiền nhé"); S.coins -= p; S.inv[k] += k === "water" ? 5 : 1; save(); toast("Mua thành công ✓"); renderHeader(); renderPanel(); openShop(tab, pi); });
+  sh.querySelectorAll("[data-plotbuy]").forEach(b => b.onclick = () => { const i = +b.dataset.plotbuy, p = PLOTS[i].price; if (S.coins < p) return toast("Chưa đủ xu"); S.coins -= p; S.plots.push(i); save(); toast("Đã mở ô đất mới 🎉"); refresh(); openShop("seeds", i); });
+  sh.querySelectorAll("[data-seed]").forEach(b => b.onclick = () => {
+    const k = b.dataset.seed, sp = SPECIES[k], at = b.dataset.pi === "" ? null : +b.dataset.pi;
+    if (sp.invest && !S.investor) { closeSheet(); go("vTask"); setMs("meey"); return toast("Hoàn thành nhiệm vụ đầu tư để mở khoá Cây Vàng ✨"); }
+    if (at == null || S.trees.some(x => x.plot === at)) return toast("Không còn ô đất trống — hãy mở thêm ô đất");
+    const price = sp.invest ? 0 : S.owned.includes(k) ? Math.round(sp.price / 3) : sp.price;
+    if (S.coins < price) return toast("Chưa đủ xu");
+    S.coins -= price; if (!S.owned.includes(k)) S.owned.push(k);
+    const t = newTree(S.nextId++, k, at, 0, 90); S.trees.push(t); save(); closeSheet(); toast(`Đã gieo hạt ${sp.n} 🌱`); selectTree(t.id);
+  });
+  const ti = $("toInvest"); if (ti) ti.onclick = () => { closeSheet(); go("vTask"); setMs("meey"); };
+}
+$("btnShop").onclick = () => openShop();
+
+/* =====================================================================
+   BẠN BÈ & THĂM VƯỜN
+   ===================================================================== */
+const COLORS = ["#1677F2", "#2FB37A", "#F7B500", "#7B61FF", "#F0506E", "#0A2350", "#14B8C4", "#FF8A3D"];
+const NAMES = ["Minh Anh", "Tuấn Kiệt", "Thảo Vy", "Quốc Bảo", "Ngọc Hân", "Gia Huy", "Bảo Trâm", "Đức Thắng", "Khánh Linh", "Phương Nam", "Hải Yến", "Hoàng Long",
+  "Mai Chi", "Thanh Tùng", "Lan Anh", "Việt Hoàng", "Thu Trang", "Minh Khôi", "Ngọc Ánh", "Trung Kiên", "Hồng Nhung", "Đăng Khoa", "Thùy Linh", "Anh Tuấn", "Bích Ngọc", "Quang Huy", "Yến Nhi", "Tiến Đạt", "Phương Thảo"];
+const FRIENDS = NAMES.slice(0, 7).map((n, i) => ({ id: i, name: n, color: COLORS[i % COLORS.length] }));
+const gardenCache = {};
+function friendGarden(f) {
+  if (gardenCache[f.name]) return gardenCache[f.name];
+  const r = rng(hashStr("g" + f.name)), rd = rng(hashStr("gd" + f.name + TODAY)), n = 1 + Math.floor(r() * 6), sps = ["kimtien", "mai", "dao", "tung", "vang"], plots = [4, 3, 5, 1, 0, 2];
+  const trees = []; for (let i = 0; i < n; i++) { const sp = sps[Math.floor(r() * (r() > .8 ? 5 : 4))]; const t = newTree(100 + i, sp, plots[i], 150 + r() * 1300, rd() < .22 ? 5 + rd() * 20 : 40 + rd() * 60); t.nutri = 30 + r() * 70; const lv = levelOf(t.xp); for (let k = 0; k < Math.floor(rd() * MAXF(lv)); k++) addFruit(t); trees.push(t); }
+  return (gardenCache[f.name] = { name: f.name, trees, likes: 3 + Math.floor(r() * 90) });
+}
+function gardenStats(trees) { const n = trees.length, ok = trees.filter(t => health(t) === "ok").length, hp = n ? Math.round(trees.reduce((a, t) => a + Math.min(100, t.water + 30), 0) / n) : 0, lv = trees.reduce((a, t) => a + levelOf(t.xp) + 1, 0); return { n, ok, hp, lv, score: lv * 10 + ok * 15 + hp }; }
+function avatarHTML(name, color, g, size) {
+  const ring = frameOf(g.trees), crown = ring === "r-dia" ? `<span class="crown">👑</span>` : "";
+  return `<span class="ava ${size || ""} ${ring}">${crown}<span class="in" style="background:${color}">${name.trim()[0]}</span></span>`;
+}
+function visit(fid) { visitF(FRIENDS.find(x => x.id === fid)); }
+function visitF(f) {
+  go("vGarden"); visiting = friendGarden(f); visiting.f = f; visitSel = null;
+  if (!S.day.visits.includes(f.id)) { S.day.visits.push(f.id); save(); }
+  setCam(200, VH / 2, 1, true); renderGarden(); renderPanel(); document.querySelector("#vGarden").scrollTo({ top: 0, behavior: "smooth" });
+}
+function renderVisitPanel() {
+  const v = visiting, f = v.f, st = gardenStats(v.trees), wilted = v.trees.filter(t => health(t) !== "ok"), helped = S.day.helped.includes(f.id), picked = S.day.tasks.includes("pick" + f.id), liked = S.day.liked.includes(f.id);
+  const sel = v.trees.find(t => t.id === visitSel);
+  $("panel").innerHTML = `<div class="card"><div class="tp-head">${avatarHTML(f.name, f.color, v, "lg")}<div class="tx" style="margin-left:4px"><b>Vườn của ${f.name}</b><small>${st.n} cây · tổng cấp ${st.lv} · sức khỏe ${st.hp}%</small></div>
+      <button class="btn sm ghost" id="back">← Về vườn</button></div>
+    ${sel ? `<div class="speed"><div class="top2"><span>${SPECIES[sel.sp].ic} ${SPECIES[sel.sp].n} · Cấp ${levelOf(sel.xp) + 1}</span><span class="status ${HEALTH_TX[health(sel)][1]}">${HEALTH_TX[health(sel)][0]}</span></div>
+      <div class="meters" style="margin:0">${meter("💧 Độ ẩm", sel.water, sel.water < 35 ? "#F0506E" : "#1677F2")}${meter("🌿 Dinh dưỡng", sel.nutri, "#2FB37A")}</div></div>` : ""}
+    <div class="tools" style="grid-template-columns:repeat(3,1fr)">
+      <button class="tool t-water" id="vHelp" ${helped || !wilted.length ? "disabled" : ""}><span class="ti">${ICON.water}</span>${helped ? "Đã tưới hộ" : wilted.length ? `Tưới hộ (${wilted.length})` : "Vườn đủ nước"}</button>
+      <button class="tool t-harv" id="vPick" ${picked ? "disabled" : ""}><span class="ti">${ICON.harv}</span>${picked ? "Đã nhặt" : "Nhặt lộc rơi"}</button>
+      <button class="tool" id="vLike" ${liked ? "disabled" : ""}><span class="ti" style="background:linear-gradient(180deg,#FFE9EE,#FFCCD8);font-size:26px">❤️</span>${liked ? "Đã thích" : "Thả tim"}</button>
+    </div><p class="sub" style="margin-top:10px">Tưới hộ cây đang héo của bạn bè: +15 xu & +3 điểm giải đấu. Mỗi ngày nhặt lộc rơi 1 lần tại mỗi vườn.</p></div>
+    <div class="card"><div class="h">Bạn bè khác</div><div class="friends">${FRIENDS.filter(x => x.id !== f.id).map(x => `<button class="fr" data-visit="${x.id}">${avatarHTML(x.name, x.color, friendGarden(x), "")}<span class="nm">${x.name.split(" ").pop()}</span></button>`).join("")}</div></div>`;
+  $("back").onclick = () => { visiting = null; setCam(200, VH / 2, 1, true); refresh(); };
+  $("vHelp").onclick = () => { if (helped || !wilted.length) return; wilted.forEach(t => { t.water = Math.min(100, t.water + 45); }); S.day.helped.push(f.id); S.coins += 15; S.weekPts += 3; save(); toast(`Đã tưới hộ ${wilted.length} cây cho ${f.name} 💧 +15 xu`); Bridge.post("help_friend", { friend: f.name }); refresh(); };
+  $("vPick").onclick = () => { if (picked) return; const v2 = 10 + Math.floor(Math.random() * 25); S.coins += v2; S.day.tasks.push("pick" + f.id); save(); const r = $("vPick").getBoundingClientRect(); flyCoin(r.left + 30, r.top + 20); floatAt(r.left + 10, r.top, `+${v2} xu`, "#B87F00"); renderPanel(); after(700, renderHeader); };
+  $("vLike").onclick = () => { if (liked) return; S.day.liked.push(f.id); v.likes++; save(); toast("Đã thả tim cho vườn của " + f.name + " ❤️"); renderGarden(); renderPanel(); };
+  document.querySelectorAll("#panel [data-visit]").forEach(b => b.onclick = () => visit(+b.dataset.visit));
+}
+
+/* =====================================================================
+   XẾP HẠNG
+   ===================================================================== */
+const TIERS = [{ n: "Đồng", c: "#C98A5A" }, { n: "Bạc", c: "#9AA8C2" }, { n: "Vàng", c: "#F7B500" }, { n: "Bạch Kim", c: "#14B8C4" }, { n: "Kim Cương", c: "#1677F2" }];
+let lgKind = "group";
+function leagueData(kind) {
+  const r = rng(hashStr("lg" + WEEK + kind)), p = Math.min(1, (Date.now() - WEEK_START) / (7 * DAY));
+  const src = kind === "friends" ? FRIENDS : NAMES.map((n, i) => ({ id: 100 + i, name: n, color: COLORS[i % COLORS.length] }));
+  const list = src.map(f => ({ f, name: f.name, color: f.color, g: friendGarden(f), pts: Math.round((150 + r() * 1100) * (.15 + p * .85)) }));
+  const me = { name: (user ? user.name : "Bạn") + " (bạn)", color: "#1677F2", g: { trees: S.trees }, pts: S.weekPts, me: true };
+  list.push(me);
+  if (kind === "garden") list.forEach(e => e.pts = gardenStats(e.g.trees).score);
+  list.sort((a, b) => b.pts - a.pts);
+  return { list, me, my: list.indexOf(me) + 1 };
+}
+const zoneOf = (rank, total) => rank <= 5 ? "up" : rank > total - 5 ? "down" : "safe";
+function zoneInfo() {
+  const { list, me, my } = leagueData("group"), z = zoneOf(my, list.length);
+  const toUp = Math.max(0, list.filter(e => !e.me)[4].pts - me.pts + 1), toSafe = Math.max(0, list.filter(e => !e.me)[list.length - 6].pts - me.pts + 1);
+  return { z, my, n: list.length, toUp, toSafe };
+}
+const nextTier = () => TIERS[Math.min(4, S.tier + 1)].n, prevTier = () => TIERS[Math.max(0, S.tier - 1)].n;
+function statusHTML(Z) {
+  const dl = WEEK_START + 7 * DAY - Date.now(), left = dl > DAY ? Math.floor(dl / DAY) + " ngày" : Math.max(1, Math.floor(dl / HOUR)) + " giờ";
+  if (Z.z === "up") return `<div class="lg-status up"><span class="i">🚀</span><div style="flex:1"><b>Bạn đang trong khu thăng hạng!</b>Giữ vững top 5 thêm ${left} để lên Hạng ${nextTier()}.</div></div>`;
+  if (Z.z === "down") return `<div class="lg-status down"><span class="i">⚠️</span><div style="flex:1"><b>Khu nguy hiểm — có thể bị xuống hạng</b>Cần thêm ${fmt(Z.toSafe)} điểm để an toàn · còn ${left}.</div><button class="btn sm" id="lgGo" style="background:#F0506E">Kiếm điểm</button></div>`;
+  return `<div class="lg-status safe"><span class="i">🎯</span><div style="flex:1"><b>Bạn đang ở khu an toàn</b>Cần thêm ${fmt(Z.toUp)} điểm để vào top 5 thăng hạng.</div></div>`;
+}
+function renderLeague() {
+  const { list, me, my } = leagueData(lgKind), grp = lgKind === "group", Z = zoneInfo();
+  $("lgTier").textContent = "Hạng " + TIERS[S.tier].n; $("lgPts").textContent = fmt(S.weekPts); $("lgRank").textContent = "#" + Z.my;
+  const ms = WEEK_START + 7 * DAY - Date.now(); $("lgEnd").textContent = Math.floor(ms / DAY) + "n " + Math.floor(ms % DAY / HOUR) + "g";
+  $("tiers").innerHTML = TIERS.map((t, i) => `<div class="tier ${i === S.tier ? "on" : ""}"><div class="gem" style="background:${t.c}"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 3h12l4 6-10 12L2 9z" fill="#fff" opacity=".92"/><path d="M2 9h20M9 3l3 18 3-18" stroke="${t.c}" stroke-width="1.2" fill="none"/></svg></div>${t.n}</div>`).join("");
+  $("lgStatus").innerHTML = statusHTML(Z); const lg = $("lgGo"); if (lg) lg.onclick = () => go("vGame");
+  let html = "";
+  list.forEach((e, i) => {
+    const n = i + 1;
+    if (grp && n === 1) html += `<div class="zone up">▲ Khu thăng hạng · lên Hạng ${nextTier()}</div>`;
+    if (grp && n === 6) html += `<div class="zone" style="color:var(--muted)">Khu an toàn</div>`;
+    if (grp && n === list.length - 4) html += `<div class="zone down">▼ Khu xuống hạng · về Hạng ${prevTier()}</div>`;
+    const cls = [e.me ? "me" : "", grp && n <= 5 ? "up" : "", grp && n > list.length - 5 ? "down" : ""].join(" ");
+    html += `<div class="rank ${cls}" data-peek="${i}"><span class="no">${n <= 3 ? ["🥇", "🥈", "🥉"][n - 1] : n}</span>${avatarHTML(e.name, e.color, e.g, "")}<div class="tx"><b>${e.name}</b></div><span class="pt">${fmt(e.pts)}</span></div>`;
+  });
+  $("lgList").innerHTML = html;
+  $("lgList").querySelectorAll("[data-peek]").forEach(row => row.onclick = () => peek(list[+row.dataset.peek]));
+  renderMyFrame();
+}
+/* khung avatar: không công khai điều kiện — người chơi tự khám phá */
+const FRAME_NAMES = { "r-green": "Chồi Xanh", "r-gold": "Hoàng Kim", "r-dia": "Kim Cương" };
+function frameOf(trees) { const st = gardenStats(trees), w = trees.filter(t => health(t) !== "ok").length; return w >= Math.ceil(st.n / 2) && w > 0 ? "r-wilt" : st.n >= 6 && st.hp >= 85 && st.lv >= 30 ? "r-dia" : st.ok >= 4 && st.lv >= 20 ? "r-gold" : st.ok >= 3 ? "r-green" : ""; }
+function renderMyFrame() {
+  const f = frameOf(S.trees), owned = ["r-green", "r-gold", "r-dia"].filter((k, i) => ["r-green", "r-gold", "r-dia"].indexOf(f) >= i).length;
+  $("myFrame").innerHTML = `<div class="h">Khung avatar của bạn <span class="n">${owned}/3 khung hiếm</span></div>
+    <div class="myframe">${avatarHTML(user ? user.name : "B", "#1677F2", { trees: S.trees }, "lg")}<div><b style="color:var(--navy);font-size:15px">${f === "r-wilt" ? "Khung đang héo úa 🥀" : FRAME_NAMES[f] || "Chưa có khung"}</b>
+    <p class="sub" style="margin-top:3px">${f === "r-wilt" ? "Vườn đang thiếu chăm sóc nên khung bị mờ. Tưới cây để khôi phục." : "Có những khung hiếm chỉ dành cho người chăm vườn giỏi nhất. Bí quyết? Tự khám phá nhé 😉"}</p></div></div>
+    <div class="locked">${["r-green", "r-gold", "r-dia"].map((k, i) => i < owned ? `<span class="ava sm ${k}" title="${FRAME_NAMES[k]}"><span class="in" style="background:#1677F2">✓</span></span>` : `<span>?</span>`).join("")}</div>`;
+}
+function peek(e) {
+  if (e.me) { go("vGarden"); return; }
+  const st = gardenStats(e.g.trees);
+  openSheet(`<div style="text-align:center">${avatarHTML(e.name, e.color, e.g, "lg").replace('class="ava', 'style="margin:6px auto 10px" class="ava')}<h3>${e.name}</h3><p class="sub">${fmt(e.pts)} điểm tuần này</p></div>
+    <div class="kv" style="margin:14px 0"><div><b>${st.n}</b><small>Cây</small></div><div><b>${st.lv}</b><small>Tổng cấp</small></div><div><b>${e.g.likes || 0}</b><small>Lượt thích</small></div></div>
+    <button class="btn" id="pkVisit">👀 Thăm vườn</button>`);
+  $("pkVisit").onclick = () => { closeSheet(); const f = FRIENDS.find(x => x.name === e.name) || { id: e.f ? e.f.id : 999, name: e.name, color: e.color }; visitF(f); };
+}
+/* ---------- Thông báo thăng/xuống hạng & khu nguy hiểm ---------- */
+function banner(kind, title, text) {
+  const b = $("ban"); b.className = "ban " + kind; $("banI").textContent = kind === "up" ? "🚀" : kind === "down" ? "⚠️" : "📈"; $("banT").textContent = title; $("banX").textContent = text;
+  requestAnimationFrame(() => b.classList.add("on")); clearTimeout(b._h); b._h = setTimeout(() => b.classList.remove("on"), 4200); vib(kind === "down" ? [60, 40, 60] : 30);
+}
+$("ban").onclick = () => { $("ban").classList.remove("on"); go("vLeague"); };
+function checkLeague() {
+  const Z = zoneInfo(), prev = S.lg.zone;
+  $("dotL").style.display = Z.z === "down" ? "block" : "none";
+  if (Z.z === prev) { S.lg.rank = Z.my; return; }
+  S.lg = { zone: Z.z, rank: Z.my }; save();
+  if (prev == null) return; // lần đầu: chỉ ghi nhận
+  Bridge.post("league_alert", { zone: Z.z, prev, rank: Z.my });
+  if (Z.z === "up") { banner("up", "Bạn đã vào khu thăng hạng!", `Hạng #${Z.my} · giữ top 5 đến Chủ nhật để lên Hạng ${nextTier()}`); confetti(); }
+  else if (Z.z === "down") modal("⚠️", "Bạn đang ở khu nguy hiểm!", `Bạn đã tụt xuống hạng #${Z.my}/${Z.n}. Nếu tuần kết thúc lúc này, bạn sẽ bị xuống Hạng ${prevTier()}. Cần thêm ${fmt(Z.toSafe)} điểm để an toàn.`, [], "🎮 Kiếm điểm ngay", () => go("vGame"));
+  else if (prev === "up") banner("down", "Bạn vừa bị vượt mặt!", `Rơi khỏi top 5 — cần thêm ${fmt(Z.toUp)} điểm để quay lại khu thăng hạng`);
+  else banner("safe", "Phù! Đã thoát khu nguy hiểm 👏", `Bạn đang hạng #${Z.my} · cố lên để vào top 5`);
+}
+function showWeekResult(z) {
+  if (z === "up" && S.tier < 4) { S.tier++; S.coins += 500; S.inv.boost += 2; save(); modal("🏆", `Thăng hạng ${TIERS[S.tier].n}!`, `Chúc mừng! Bạn đã kết thúc tuần trong top 5 và được thăng lên Hạng ${TIERS[S.tier].n}. Nhóm mới, đối thủ mạnh hơn, phần thưởng lớn hơn!`, ["🪙 500", "⚡ 2"], "Vào giải đấu mới", () => go("vLeague")); confetti(); }
+  else if (z === "down" && S.tier > 0) { S.tier--; S.inv.water += 5; save(); modal("📉", `Xuống Hạng ${TIERS[S.tier].n}`, "Tuần trước bạn kết thúc trong khu xuống hạng. Đừng nản — chăm vườn và chơi Hứng Tiền đều đặn để lấy lại vị trí nhé! Tặng bạn chút nước để bắt đầu lại.", ["💧 5"], "Bắt đầu tuần mới", () => go("vLeague")); }
+  else if (z) { S.coins += 150; save(); modal("🛡️", `Trụ hạng ${TIERS[S.tier].n}`, "Bạn đã giữ vững hạng đấu tuần trước. Tuần này hãy bứt phá vào top 5 để thăng hạng!", ["🪙 150"], "Tiếp tục"); }
+  Bridge.post("league_week_end", { result: z, tier: S.tier });
+}
+/* ---------- Pháo giấy ---------- */
+function confetti() {
+  const c = $("confetti"), x = c.getContext("2d"); c.width = innerWidth; c.height = innerHeight;
+  const cols = ["#1677F2", "#3B95FF", "#F7B500", "#FFD25A", "#2FB37A", "#FF8FB1", "#7B61FF"];
+  const P = Array.from({ length: 140 }, () => ({ x: innerWidth / 2 + (Math.random() - .5) * 80, y: innerHeight * .35, vx: (Math.random() - .5) * 900, vy: -300 - Math.random() * 600, r: Math.random() * 6.28, vr: (Math.random() - .5) * 12, w: 6 + Math.random() * 6, h: 3 + Math.random() * 5, c: cols[Math.floor(Math.random() * cols.length)] }));
+  let t0 = performance.now(), lt = t0; cancelAnimationFrame(c._r);
+  const f = t => { const dt = Math.min(.04, (t - lt) / 1000); lt = t; x.clearRect(0, 0, c.width, c.height);
+    P.forEach(p => { p.vy += 900 * dt; p.vx *= .99; p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.vr * dt; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore(); });
+    if (t - t0 < 2600) c._r = requestAnimationFrame(f); else x.clearRect(0, 0, c.width, c.height); };
+  c._r = requestAnimationFrame(f);
+}
+document.querySelectorAll("[data-lg]").forEach(b => b.onclick = () => { lgKind = b.dataset.lg; document.querySelectorAll("[data-lg]").forEach(x => x.classList.toggle("on", x === b)); renderLeague(); });
+
+/* =====================================================================
+   NHIỆM VỤ: hằng ngày · đố vui · thị trường · Meey
+   ===================================================================== */
+const QUIZ = [
+  ["Lãi kép là gì?", ["Lãi chỉ tính trên tiền gốc", "Lãi tính trên cả gốc và lãi đã tích lũy", "Lãi suất gấp đôi thông thường", "Phí phạt khi trả nợ trễ"], 1, "Lãi kép: tiền lãi được nhập vào gốc để tiếp tục sinh lãi — càng để lâu, tiền càng tăng nhanh."],
+  ["Theo 'quy tắc 72', với lợi suất 6%/năm, số tiền đầu tư tăng gấp đôi sau khoảng bao lâu?", ["6 năm", "8 năm", "12 năm", "20 năm"], 2, "Lấy 72 chia cho lợi suất (%/năm): 72 / 6 = 12 năm."],
+  ["Quỹ dự phòng khẩn cấp thường được khuyến nghị bằng bao nhiêu?", ["1 tuần chi tiêu", "3–6 tháng chi tiêu", "5 năm thu nhập", "Không cần thiết"], 1, "3–6 tháng chi phí sinh hoạt giúp bạn vượt qua mất việc, ốm đau… mà không phải vay nóng."],
+  ["Lãi tiết kiệm 3%/năm, lạm phát 4%/năm. Sức mua thực của khoản tiết kiệm thay đổi thế nào?", ["Tăng khoảng 7%", "Tăng khoảng 1%", "Giảm khoảng 1%/năm", "Không đổi"], 2, "Lãi suất thực ≈ lãi danh nghĩa − lạm phát = 3% − 4% = −1%/năm."],
+  ["Mục đích chính của đa dạng hóa danh mục đầu tư là gì?", ["Chắc chắn có lãi", "Giảm rủi ro tổng thể", "Tránh phải nộp thuế", "Tăng phí giao dịch"], 1, "Phân bổ vào nhiều loại tài sản giúp một khoản lỗ không kéo sập toàn bộ danh mục."],
+  ["Trong quy tắc ngân sách 50/30/20, phần 20% dành cho việc gì?", ["Ăn uống", "Giải trí", "Tiết kiệm & đầu tư", "Tiền nhà"], 2, "50% nhu cầu thiết yếu, 30% mong muốn cá nhân, 20% tiết kiệm/đầu tư."],
+  ["Theo phân loại nợ của ngân hàng tại Việt Nam, 'nợ xấu' gồm các nhóm nào?", ["Nhóm 1–2", "Nhóm 2–3", "Nhóm 3–5", "Chỉ nhóm 5"], 2, "Nợ nhóm 3 (dưới tiêu chuẩn), 4 (nghi ngờ), 5 (có khả năng mất vốn) được xem là nợ xấu."],
+  ["Tỷ lệ LTV khi vay mua nhà thể hiện điều gì?", ["Lãi suất vay", "Tỷ lệ khoản vay so với giá trị tài sản bảo đảm", "Thời hạn vay", "Thu nhập của người vay"], 1, "LTV (Loan-to-Value) = khoản vay / giá trị tài sản. LTV càng cao, rủi ro với ngân hàng càng lớn."],
+  ["Khi vay mua nhà, tổng tiền trả nợ hằng tháng nhiều chuyên gia khuyên không nên vượt quá bao nhiêu phần trăm thu nhập?", ["Khoảng 10%", "Khoảng 30–40%", "Khoảng 70%", "100% cũng được"], 1, "Giữ tỷ lệ nợ/thu nhập (DTI) khoảng 30–40% để còn dư địa chi tiêu và dự phòng."],
+  ["'Lãi suất thả nổi' trong hợp đồng vay có nghĩa là gì?", ["Cố định suốt kỳ hạn", "Điều chỉnh theo lãi suất tham chiếu cộng biên độ", "Do người vay tự chọn mỗi tháng", "Luôn bằng 0%"], 1, "Sau thời gian ưu đãi, lãi suất thường = lãi suất tham chiếu + biên độ, nên có thể tăng hoặc giảm."],
+  ["Cổ tức là gì?", ["Khoản vay của công ty", "Phần lợi nhuận công ty chia cho cổ đông", "Phí môi giới chứng khoán", "Thuế thu nhập doanh nghiệp"], 1, "Cổ tức có thể trả bằng tiền mặt hoặc cổ phiếu, tùy quyết định của đại hội cổ đông."],
+  ["'Tính thanh khoản' của tài sản là gì?", ["Mức độ sinh lời", "Khả năng chuyển thành tiền mặt nhanh, ít bị mất giá", "Độ bền vật lý", "Mức thuế phải nộp"], 1, "Tiền gửi không kỳ hạn thanh khoản cao; bất động sản thường thanh khoản thấp hơn."],
+  ["Người mua trái phiếu doanh nghiệp đóng vai trò gì?", ["Chủ sở hữu công ty", "Chủ nợ của doanh nghiệp phát hành", "Nhân viên công ty", "Người bảo lãnh"], 1, "Trái phiếu là công cụ nợ: bạn cho doanh nghiệp vay và nhận lãi (coupon) theo kỳ hạn."],
+  ["Dấu hiệu nào thường gặp ở các mời chào đầu tư lừa đảo?", ["Công bố rõ rủi ro", "Cam kết lợi nhuận rất cao, 'không có rủi ro'", "Có giấy phép hoạt động", "Cho phép rút vốn minh bạch"], 1, "Lợi nhuận cao luôn đi kèm rủi ro cao. Lời hứa 'lãi cao, không rủi ro' là dấu hiệu cảnh báo."],
+  ["Lãi suất danh nghĩa 8%/năm, lạm phát 3%/năm. Lãi suất thực xấp xỉ bao nhiêu?", ["11%", "8%", "5%", "3%"], 2, "Lãi suất thực ≈ 8% − 3% = 5%."],
+  ["Khi lãi suất cho vay tăng, điều gì thường xảy ra với người đang vay lãi suất thả nổi?", ["Tiền trả hằng tháng có thể tăng", "Khoản vay tự giảm", "Không ảnh hưởng gì", "Được miễn lãi"], 0, "Khoản vay thả nổi được điều chỉnh theo lãi suất thị trường, nên chi phí trả nợ có thể tăng."],
+  ["Chứng chỉ quỹ mở phù hợp với ai?", ["Người muốn đầu tư qua đội ngũ quản lý chuyên nghiệp, đa dạng hóa", "Người cần lợi nhuận cam kết cố định", "Người không muốn rủi ro nào", "Chỉ doanh nghiệp lớn"], 0, "Quỹ mở gom vốn nhiều nhà đầu tư, do công ty quản lý quỹ phân bổ vào nhiều tài sản."],
+  ["Trước khi xuống tiền mua bất động sản, việc nào nên kiểm tra ĐẦU TIÊN?", ["Màu sơn nhà", "Tình trạng pháp lý (giấy chứng nhận, quy hoạch, tranh chấp)", "Số tầng", "Hướng ban công"], 1, "Pháp lý rõ ràng là nền tảng: kiểm tra giấy chứng nhận, quy hoạch, thế chấp, tranh chấp."]
+];
+const MARKET = [
+  { ic: "🏦", c: "#E3F0FF", t: "Lãi suất & tiền gửi tiết kiệm", s: "Hiểu lãi suất để chọn kỳ hạn hợp lý",
+    b: ["Lãi suất tiết kiệm thường cao hơn khi kỳ hạn dài hơn, nhưng rút trước hạn có thể chỉ được hưởng lãi không kỳ hạn.", "Khi lãi suất điều hành tăng, lãi tiền gửi và lãi vay thường có xu hướng tăng theo, và ngược lại.", "Chia khoản tiết kiệm thành nhiều sổ với kỳ hạn khác nhau (kỹ thuật 'bậc thang') giúp vừa có lãi tốt vừa linh hoạt khi cần tiền."],
+    q: ["Rút sổ tiết kiệm trước hạn thường dẫn đến điều gì?", ["Được thưởng thêm lãi", "Có thể chỉ hưởng lãi suất không kỳ hạn", "Được hoàn phí"], 1], r: ["water", 3] },
+  { ic: "📉", c: "#FFF1DC", t: "Lạm phát 'ăn mòn' tiền nhàn rỗi", s: "Vì sao để tiền một chỗ không phải là an toàn",
+    b: ["Lạm phát làm giá hàng hóa tăng, nên cùng một số tiền mua được ít hơn theo thời gian.", "Nếu lợi suất thấp hơn lạm phát, giá trị thực của tài sản đang giảm.", "Tích lũy đều đặn vào các kênh có lợi suất vượt lạm phát (phù hợp khẩu vị rủi ro) giúp bảo toàn sức mua."],
+    q: ["Lợi suất 2%/năm, lạm phát 4%/năm thì giá trị thực…", ["Tăng 6%", "Giảm khoảng 2%", "Không đổi"], 1], r: ["fert", 1] },
+  { ic: "🏘️", c: "#E5F8EE", t: "Bất động sản: pháp lý là trên hết", s: "Checklist trước khi đặt cọc",
+    b: ["Kiểm tra giấy chứng nhận quyền sử dụng đất/sở hữu nhà, thông tin chủ sở hữu và tình trạng thế chấp.", "Tra cứu quy hoạch tại cơ quan có thẩm quyền để tránh đất nằm trong diện thu hồi.", "Đặt cọc qua hợp đồng rõ ràng, có công chứng khi cần; tránh chuyển tiền mặt không chứng từ."],
+    q: ["Bước nào quan trọng nhất trước khi đặt cọc mua nhà đất?", ["Kiểm tra pháp lý & quy hoạch", "Chọn màu nội thất", "Hỏi hàng xóm giá thuê"], 0], r: ["boost", 1] },
+  { ic: "🥇", c: "#FFF6D8", t: "Vàng — kênh trú ẩn", s: "Ưu, nhược điểm khi tích trữ vàng",
+    b: ["Vàng thường được xem là tài sản trú ẩn khi thị trường bất ổn, nhưng giá vàng vẫn biến động.", "Chênh lệch giá mua – bán có thể lớn, mua bán ngắn hạn dễ bị lỗ phí chênh lệch.", "Vàng không tạo dòng tiền (không có lãi/cổ tức) — nên là một phần của danh mục, không phải tất cả."],
+    q: ["Nhược điểm của việc lướt sóng vàng ngắn hạn là gì?", ["Chênh lệch mua – bán lớn", "Vàng trả cổ tức thấp", "Không thể bán lại"], 0], r: ["water", 3] },
+  { ic: "🏠", c: "#EFEAFF", t: "Vay mua nhà thông minh", s: "Tính toán trước khi vay",
+    b: ["Ước tính tổng chi phí: lãi suất ưu đãi ban đầu và lãi suất sau ưu đãi (thả nổi).", "Giữ tổng nghĩa vụ trả nợ khoảng 30–40% thu nhập để không bị căng thẳng tài chính.", "Đọc kỹ điều khoản phí trả nợ trước hạn và cách tính biên độ lãi suất."],
+    q: ["Yếu tố nào hay bị bỏ quên khi vay mua nhà?", ["Lãi suất sau thời gian ưu đãi", "Màu sắc căn nhà", "Tên ngân hàng"], 0], r: ["fert", 1] },
+  { ic: "📊", c: "#E3F0FF", t: "Chứng khoán cho người mới", s: "Những điều cần biết trước khi mở tài khoản",
+    b: ["Cổ phiếu là quyền sở hữu một phần doanh nghiệp; giá biến động theo kết quả kinh doanh và tâm lý thị trường.", "Chỉ đầu tư bằng tiền nhàn rỗi, tránh vay mượn để mua cổ phiếu khi chưa có kinh nghiệm.", "Đầu tư định kỳ và dài hạn giúp giảm tác động của biến động ngắn hạn."],
+    q: ["Nguồn vốn nào phù hợp để đầu tư cổ phiếu cho người mới?", ["Tiền nhàn rỗi", "Tiền vay nóng", "Quỹ khẩn cấp"], 0], r: ["boost", 1] }
+];
+let msTab = "daily";
+function setMs(k) { msTab = k; document.querySelectorAll("[data-ms]").forEach(b => b.classList.toggle("on", b.dataset.ms === k)); renderMission(); }
+document.querySelectorAll("[data-ms]").forEach(b => b.onclick = () => setMs(b.dataset.ms));
+const giveR = ([k, n]) => { if (k === "coins") S.coins += n; else S.inv[k] += n; };
+const rTx = ([k, n]) => ({ water: "💧", fert: "🌿", boost: "⚡", coins: "🪙" }[k] + " " + n);
+const todaysQuiz = () => { const r = rng(daySeed + 3); return QUIZ.map((q, i) => [r(), i]).sort((a, b) => a[0] - b[0]).slice(0, 5).map(x => x[1]); };
+const todaysMarket = () => { const r = rng(daySeed + 9); return MARKET.map((m, i) => [r(), i]).sort((a, b) => a[0] - b[0]).slice(0, 3).map(x => x[1]); };
+const STREAK_G = [["water", 3], ["coins", 50], ["water", 5], ["fert", 1], ["coins", 100], ["boost", 1], null];
+function renderMission() {
+  const M = $("mission");
+  if (msTab === "daily") {
+    const checked = S.lastCheck === TODAY, pos = checked ? (S.streak - 1) % 7 : S.streak % 7;
+    const T = [
+      { id: "d1", ic: "💧", t: "Tưới cây 3 lần", v: S.day.watered, n: 3, r: ["coins", 30] },
+      { id: "d2", ic: "🧺", t: "Hái 5 quả lộc", v: S.day.harvested, n: 5, r: ["water", 3] },
+      { id: "d3", ic: "🎮", t: "Chơi Hứng Tiền 1 ván", v: S.day.plays, n: 1, r: ["fert", 1] },
+      { id: "d4", ic: "👀", t: "Thăm vườn 2 người bạn", v: S.day.visits.length, n: 2, r: ["coins", 40] },
+      { id: "d5", ic: "🤝", t: "Tưới hộ 1 vườn bạn bè", v: S.day.helped.length, n: 1, r: ["water", 2] },
+      { id: "d6", ic: "🧠", t: "Trả lời đúng 3 câu đố tài chính", v: S.day.quiz.filter(x => x.ok).length, n: 3, r: ["boost", 1] }
+    ];
+    M.innerHTML = `<div class="card"><div class="h">Điểm danh 7 ngày <span class="n">${S.streak ? `Chuỗi ${S.streak} ngày 🔥` : ""}</span></div>
+      <div class="streak">${STREAK_G.map((g, i) => { const done = i < pos || (checked && i === pos); return `<div class="day ${done ? "done" : ""} ${i === pos ? "today" : ""} ${i === 6 && !done ? "big" : ""}">N${i + 1}<span class="e">${done ? "✅" : g ? rTx(g).split(" ")[0] : "🎁"}</span>${g ? g[1] : "Rương"}</div>`; }).join("")}</div>
+      <button class="btn" id="btnCheck" ${checked ? "disabled" : ""}>${checked ? "Đã điểm danh hôm nay ✓" : "Điểm danh hôm nay"}</button></div>
+      <div class="card"><div class="h">Nhiệm vụ hôm nay <span class="n">${S.day.tasks.filter(x => /^d\d$/.test(x)).length}/${T.length}</span></div>${T.map(t => { const done = S.day.tasks.includes(t.id), can = t.v >= t.n && !done;
+        return `<div class="item"><div class="av" style="background:var(--soft)">${t.ic}</div><div class="tx"><b>${t.t}</b><div class="prog"><i style="width:${Math.min(1, t.v / t.n) * 100}%"></i></div></div><span class="reward">${rTx(t.r)}</span><button class="btn sm ${done ? "ghost" : ""}" data-t="${t.id}" ${can ? "" : "disabled"}>${done ? "✓" : can ? "Nhận" : `${Math.min(t.v, t.n)}/${t.n}`}</button></div>`; }).join("")}</div>`;
+    $("btnCheck").onclick = checkIn;
+    M.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { const t = T.find(x => x.id === b.dataset.t); S.day.tasks.push(t.id); giveR(t.r); save(); toast("Đã nhận " + rTx(t.r)); renderHeader(); renderMission(); });
+  } else if (msTab === "quiz") {
+    const ids = todaysQuiz(), ans = S.day.quiz, ok = ans.filter(x => x.ok).length, doneAll = ans.length >= ids.length;
+    M.innerHTML = `<div class="quiz-hero"><div class="em">🧠</div><h3>Đố vui tài chính</h3><p>5 câu mỗi ngày · Mỗi câu đúng +20 xu & 💧1 · Đúng cả 5 câu nhận thêm ⚡1</p>
+      <div class="dots">${ids.map((_, i) => `<i class="${ans[i] ? (ans[i].ok ? "ok" : "no") : ""}"></i>`).join("")}</div>
+      <button class="btn gold" id="qStart" ${doneAll ? "disabled" : ""}>${doneAll ? `Hoàn thành hôm nay · đúng ${ok}/5` : ans.length ? `Tiếp tục (câu ${ans.length + 1}/5)` : "Bắt đầu"}</button></div>
+      <div class="card"><div class="h">Câu hỏi đã trả lời</div>${ans.length ? ans.map((a, i) => `<div class="item"><div class="av" style="background:${a.ok ? "#E3F8EE" : "#FFE9ED"}">${a.ok ? "✅" : "❌"}</div><div class="tx"><b style="font-weight:600">${QUIZ[ids[i]][0]}</b><small>Đáp án: ${QUIZ[ids[i]][1][QUIZ[ids[i]][2]]}</small></div></div>`).join("") : `<p class="sub">Chưa có câu nào. Bắt đầu thôi!</p>`}</div>
+      <p class="sub" style="text-align:center;margin-bottom:10px">Nội dung mang tính giáo dục tài chính, không phải lời khuyên đầu tư.</p>`;
+    $("qStart").onclick = askQuiz;
+  } else if (msTab === "market") {
+    const ids = todaysMarket();
+    M.innerHTML = `<div class="card"><div class="h">Tìm hiểu thị trường <span class="n">${ids.filter(i => S.day.read.includes(i)).length}/3 hôm nay</span></div>
+      <p class="sub" style="margin-bottom:10px">Đọc bài ngắn 1 phút, trả lời câu hỏi để nhận thưởng. Bài mới mỗi ngày.</p>
+      ${ids.map(i => { const m = MARKET[i], done = S.day.read.includes(i); return `<button class="mcard" data-mk="${i}"><span class="ic" style="background:${m.c}">${m.ic}</span><span class="tx"><b>${m.t}</b><small>${m.s}</small></span>${done ? `<span class="reward" style="background:#E3F8EE;color:var(--leaf-dark)">✓ Đã học</span>` : `<span class="reward">${rTx(m.r)}</span>`}</button>`; }).join("")}</div>
+      <div class="card"><div class="h">Thư viện kiến thức</div>${MARKET.filter((_, i) => !ids.includes(i)).map(m => `<div class="item"><div class="av" style="background:${m.c}">${m.ic}</div><div class="tx"><b>${m.t}</b><small>Mở vào ngày khác</small></div></div>`).join("")}</div>
+      <p class="sub" style="text-align:center;margin-bottom:10px">Nội dung mang tính giáo dục tài chính, không phải lời khuyên đầu tư.</p>`;
+    M.querySelectorAll("[data-mk]").forEach(b => b.onclick = () => readMarket(+b.dataset.mk));
+  } else {
+    const B = [
+      { id: "m1", ic: "📈", c: "#EFEAFF", t: "Đầu tư / tích lũy cùng Meey", s: "Nhận 3 thuốc tăng trưởng + mở khoá Cây Vàng Meey", r: ["boost", 3], fn: () => { S.investor = true; } },
+      { id: "m2", ic: "💳", c: "#E3F0FF", t: "Thanh toán hóa đơn qua Meey", s: "Điện, nước, internet…", r: ["fert", 2] },
+      { id: "m3", ic: "🏡", c: "#E5F8EE", t: "Định giá nhà đất trên Meey", s: "Thử công cụ tra cứu giá BĐS", r: ["water", 5] },
+      { id: "m4", ic: "🪪", c: "#FFF6D8", t: "Hoàn thiện hồ sơ eKYC", s: "Bảo mật tài khoản của bạn", r: ["coins", 150] },
+      { id: "m5", ic: "👥", c: "#FFE9EE", t: "Mời bạn mới tham gia", s: "Bạn bè nhận hạt giống Mai Vàng", r: ["boost", 1] }
+    ];
+    M.innerHTML = `<div class="card" style="background:linear-gradient(135deg,#7B61FF,#4E8BFF);color:#fff"><div style="display:flex;gap:12px;align-items:center"><div style="font-size:40px">⚡</div><div><b style="font-size:15px">Đầu tư nhiều — cây lớn nhanh</b><p style="margin:4px 0 0;font-size:12px;opacity:.92">Thuốc tăng trưởng giúp cây lớn & ra lộc nhanh gấp đôi. Nhà đầu tư Meey nhận nhiều thuốc hơn và mở khoá Cây Vàng giá trị lộc x2.2.</p></div></div></div>
+      <div class="card"><div class="h">Nhiệm vụ cùng Meey Finance</div>${B.map(t => { const done = S.day.tasks.includes(t.id) || (t.id === "m1" && S.investor); return `<div class="item"><div class="av" style="background:${t.c}">${t.ic}</div><div class="tx"><b>${t.t}</b><small>${t.s}</small></div><span class="reward">${rTx(t.r)}</span><button class="btn sm ${done ? "ghost" : ""}" data-b="${t.id}" ${done ? "disabled" : ""}>${done ? "✓" : "Làm"}</button></div>`; }).join("")}</div>
+      <p class="sub" style="text-align:center;margin-bottom:10px">Bản demo: bấm "Làm" sẽ mở tính năng tương ứng trong app Meey (giả lập hoàn thành).</p>`;
+    M.querySelectorAll("[data-b]").forEach(b => b.onclick = () => { const t = B.find(x => x.id === b.dataset.b); Bridge.post("open_feature", { task: t.id }); S.day.tasks.push(t.id); giveR(t.r); if (t.fn) t.fn(); save();
+      if (t.id === "m1") modal("✨", "Chào mừng nhà đầu tư Meey!", "Bạn nhận 3 thuốc tăng trưởng và mở khoá giống Cây Vàng Meey — lộc giá trị gấp 2.2 lần.", ["⚡ 3", "✨ Cây Vàng"], "Trồng Cây Vàng", () => { go("vGarden"); openShop("seeds"); });
+      else toast("Hoàn thành · nhận " + rTx(t.r)); renderHeader(); renderMission(); });
+  }
+  $("dotT").style.display = S.lastCheck === TODAY ? "none" : "block";
+}
+function checkIn() {
+  if (S.lastCheck === TODAY) return;
+  const y = VN(Date.now() - DAY).key; S.streak = S.lastCheck === y ? S.streak + 1 : 1; S.lastCheck = TODAY;
+  const i = (S.streak - 1) % 7, g = STREAK_G[i];
+  if (!g) { S.coins += 300; S.inv.water += 10; S.inv.fert += 3; S.inv.boost += 1; modal("🎁", "Rương 7 ngày!", "Cảm ơn bạn đã chăm vườn đều đặn cùng Meey Finance", ["🪙 300", "💧 10", "🌿 3", "⚡ 1"]); confetti(); }
+  else { giveR(g); toast(`Điểm danh ngày ${i + 1}: nhận ${rTx(g)}`); }
+  save(); renderHeader(); renderMission();
+}
+function askQuiz() {
+  const ids = todaysQuiz(), n = S.day.quiz.length; if (n >= ids.length) return closeSheet();
+  const [q, opts, ans, ex] = QUIZ[ids[n]];
+  openSheet(`<p class="sub" style="font-weight:700;color:var(--violet)">CÂU ${n + 1}/5 · ĐỐ VUI TÀI CHÍNH</p><h3 style="margin:6px 0 14px;font-size:17px;line-height:1.4">${q}</h3>${opts.map((o, i) => `<button class="opt" data-o="${i}">${String.fromCharCode(65 + i)}. ${o}</button>`).join("")}<div id="qEx"></div>`);
+  document.querySelectorAll("#sheet [data-o]").forEach(b => b.onclick = () => {
+    if (S.day.quiz.length > n) return; const pick = +b.dataset.o, ok = pick === ans;
+    S.day.quiz.push({ q: ids[n], ok }); if (ok) { S.coins += 20; S.inv.water += 1; S.weekPts += 5; }
+    const all = S.day.quiz.length === 5 && S.day.quiz.every(x => x.ok); if (all) { S.inv.boost += 1; confetti(); } save();
+    document.querySelectorAll("#sheet [data-o]").forEach(x => { const i = +x.dataset.o; if (i === ans) x.classList.add("ok"); else if (i === pick) x.classList.add("no"); });
+    $("qEx").innerHTML = `<div class="explain"><b>${ok ? "✅ Chính xác! +20 xu, 💧1" : "❌ Chưa đúng"}</b><br>${ex}</div><button class="btn" id="qNext">${n + 1 < 5 ? "Câu tiếp theo →" : all ? "Hoàn thành · nhận thêm ⚡1 🎉" : "Hoàn thành"}</button>`;
+    vib(ok ? 20 : [40, 30, 40]); $("qNext").onclick = () => { if (n + 1 < 5) askQuiz(); else closeSheet(); renderHeader(); renderMission(); };
+  });
+}
+function readMarket(i) {
+  const m = MARKET[i], done = S.day.read.includes(i);
+  openSheet(`<div style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><span style="width:52px;height:52px;border-radius:16px;background:${m.c};display:grid;place-items:center;font-size:28px">${m.ic}</span><div><h3>${m.t}</h3><p class="sub">Đọc 1 phút · Thưởng ${rTx(m.r)}</p></div></div>
+    <ul class="read">${m.b.map(x => `<li>${x}</li>`).join("")}</ul>
+    <div class="speed"><p style="margin:0 0 10px;font-weight:800;color:var(--navy);font-size:14px">❓ ${m.q[0]}</p>${m.q[1].map((o, k) => `<button class="opt" data-mo="${k}" style="background:#fff">${o}</button>`).join("")}<div id="mEx"></div></div>
+    <p class="sub" style="font-size:11px">Nội dung mang tính giáo dục, không phải lời khuyên đầu tư.</p>`);
+  document.querySelectorAll("#sheet [data-mo]").forEach(b => b.onclick = () => {
+    const k = +b.dataset.mo, ok = k === m.q[2];
+    document.querySelectorAll("#sheet [data-mo]").forEach(x => { const j = +x.dataset.mo; if (j === m.q[2]) x.classList.add("ok"); else if (j === k) x.classList.add("no"); });
+    if (ok && !done && !S.day.read.includes(i)) { S.day.read.push(i); giveR(m.r); S.weekPts += 5; save(); $("mEx").innerHTML = `<div class="explain">✅ Chính xác! Bạn nhận ${rTx(m.r)}</div>`; renderHeader(); renderMission(); }
+    else if (!ok) $("mEx").innerHTML = `<div class="explain">Chưa đúng, đọc lại bài và thử lại nhé!</div>`;
+    else $("mEx").innerHTML = `<div class="explain">Bạn đã nhận thưởng bài này hôm nay ✓</div>`;
+  });
+}
+
+/* =====================================================================
+   SHEET / MODAL / ĐIỀU HƯỚNG / HEADER
+   ===================================================================== */
+function openSheet(html) { $("sheet").innerHTML = `<div class="grab"></div>` + html; $("sheetBg").classList.add("on"); $("sheet").scrollTop = 0; }
+function closeSheet() { $("sheetBg").classList.remove("on"); }
+$("sheetBg").addEventListener("click", e => { if (e.target === $("sheetBg")) closeSheet(); });
+let modalCb = null; const modalQ = [];
+function modal(...a) { if ($("modal").classList.contains("on")) { modalQ.push(a); return; } showModal(...a); }
+function nextModal() { if (modalQ.length) setTimeout(() => showModal(...modalQ.shift()), 250); }
+function showModal(icon, title, text, gifts, btn, cb, stars) {
+  $("mIcon").textContent = icon; $("mTitle").textContent = title; $("mText").textContent = text;
+  $("mGift").innerHTML = (gifts || []).map(g => `<div>${g}</div>`).join(""); $("mBtn").textContent = btn || "Tuyệt vời"; modalCb = cb || null;
+  $("mStars").style.display = stars == null ? "none" : "block"; if (stars != null) $("mStars").innerHTML = [0, 1, 2].map(i => i < stars ? "<b>★</b>" : "★").join("");
+  $("modal").classList.add("on"); vib([30, 40, 30]);
+}
+$("mBtn").onclick = () => { $("modal").classList.remove("on"); const c = modalCb; modalCb = null; if (c) c(); nextModal(); };
+$("modal").addEventListener("click", e => { if (e.target === $("modal")) { $("modal").classList.remove("on"); modalCb = null; nextModal(); } });
+function renderHeader() { $("cCoins").textContent = fmt(S.coins); $("cStreak").textContent = S.streak; $("hello").textContent = user ? "Vườn của " + user.name : "Vườn Tài Lộc"; $("dotT").style.display = S.lastCheck === TODAY ? "none" : "block"; if (booted) checkLeague(); }
+let booted = false;
+function go(v) {
+  document.querySelectorAll(".view").forEach(x => x.classList.toggle("on", x.id === v));
+  document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  if (v === "vLeague") renderLeague(); if (v === "vTask") renderMission(); if (v === "vGame") renderGameTab(); if (v === "vGarden") refresh();
+}
+document.querySelectorAll(".nav button").forEach(b => b.onclick = () => go(b.dataset.v));
+
+/* ---------- Bảng điều khiển demo ---------- */
+$("btnDemo").onclick = () => {
+  const wks = Object.keys(WX);
+  openSheet(`<h3>Điều khiển demo</h3><p class="sub" style="margin-bottom:12px">Dùng khi trình bày: đổi giờ, thời tiết, làm héo cây… (chỉ có trong bản demo)</p>
+    <p class="sub" style="font-weight:700">Giờ trong ngày: <b id="dHv">${DEMO.h == null ? "Thực tế (GMT+7)" : pad(DEMO.h) + ":30"}</b></p>
+    <input type="range" min="-1" max="23" value="${DEMO.h == null ? -1 : DEMO.h}" id="dH">
+    <p class="sub" style="font-weight:700;margin-top:10px">Thời tiết</p>
+    <div class="demo-row"><button data-dw="" class="${!DEMO.w ? "on" : ""}">Thực tế</button>${wks.map(k => `<button data-dw="${k}" class="${DEMO.w === k ? "on" : ""}">${WX[k].i} ${WX[k].n}</button>`).join("")}</div>
+    <p class="sub" style="font-weight:700">Tình huống</p>
+    <div class="demo-row"><button id="dWilt">🥀 Làm héo cây</button><button id="dSample">🌳 Vườn mẫu đầy đủ</button><button id="dRich">💰 +5.000 xu & vật phẩm</button><button id="dSkip">⏩ Tua nhanh 6 giờ</button><button id="dReset" style="color:var(--red)">↺ Chơi lại từ đầu</button></div>
+    <p class="sub" style="font-weight:700">Giải đấu</p>
+    <div class="demo-row"><button id="dLgUp">🚀 Vào khu thăng hạng</button><button id="dLgSafe">🎯 Về khu an toàn</button><button id="dLgDown">⚠️ Rơi vào khu nguy hiểm</button><button id="dWkUp">🏆 Hết tuần: thăng hạng</button><button id="dWkDown">📉 Hết tuần: xuống hạng</button></div>`);
+  $("dLgUp").onclick = () => { closeSheet(); demoLeague("up"); };
+  $("dLgSafe").onclick = () => { closeSheet(); demoLeague("safe"); };
+  $("dLgDown").onclick = () => { closeSheet(); demoLeague("down"); };
+  $("dWkUp").onclick = () => { closeSheet(); showWeekResult("up"); };
+  $("dWkDown").onclick = () => { closeSheet(); showWeekResult("down"); };
+  $("dH").oninput = e => { const v = +e.target.value; DEMO.h = v < 0 ? null : v; $("dHv").textContent = v < 0 ? "Thực tế (GMT+7)" : pad(v) + ":30"; LS.set("demo", DEMO); renderGarden(); renderPanel(); };
+  document.querySelectorAll("[data-dw]").forEach(b => b.onclick = () => { DEMO.w = b.dataset.dw || null; LS.set("demo", DEMO); document.querySelectorAll("[data-dw]").forEach(x => x.classList.toggle("on", x === b)); refresh(); });
+  $("dWilt").onclick = () => { S.trees.forEach((t, i) => t.water = i % 2 ? 22 : 6); save(); closeSheet(); refresh(); toast("Đã giả lập 1 ngày không tưới 🥀"); };
+  $("dSample").onclick = () => { sampleGarden(); closeSheet(); refresh(); toast("Đã tạo vườn mẫu 🌳"); };
+  $("dRich").onclick = () => { S.coins += 5000; S.inv.water += 20; S.inv.fert += 5; S.inv.boost += 3; save(); renderHeader(); renderPanel(); toast("Đã thêm tài nguyên"); };
+  $("dSkip").onclick = () => { const now = Date.now(); S.trees.forEach(t => simulate(t, now - 6 * HOUR, now)); save(); closeSheet(); refresh(); flushLevelUps(); toast("Đã tua nhanh 6 giờ ⏩"); };
+  $("dReset").onclick = () => { if (!confirm("Xoá toàn bộ tiến trình demo?")) return; S = DEF(); DEMO = { h: null, w: null }; LS.set("demo", DEMO); save(); selTree = null; visiting = null; closeSheet(); setCam(200, VH / 2, 1, true); refresh(); };
+};
+function sampleGarden() {
+  S.plots = [0, 1, 2, 3, 4, 5]; S.owned = Object.keys(SPECIES); S.investor = true;
+  S.trees = [newTree(1, "kimtien", 4, 1350, 88), newTree(2, "mai", 3, 950, 70), newTree(3, "dao", 5, 700, 26), newTree(4, "tung", 1, 520, 80), newTree(5, "vang", 0, 380, 9)];
+  S.trees.forEach(t => { const m = MAXF(levelOf(t.xp)); for (let i = 0; i < Math.ceil(m * .7); i++) addFruit(t); t.nutri = 55 + Math.random() * 40; });
+  S.trees[0].boost = Date.now() + 90 * 60000; S.nextId = 6; S.lastSim = Date.now(); save();
+}
+function flushLevelUps() { const ids = [...new Set(pendingLevelUps)]; pendingLevelUps = []; if (ids.length) { const t = S.trees.find(x => x.id === ids[ids.length - 1]); if (t) levelUp(t); } }
+
+/* =====================================================================
+   HỨNG TIỀN — đồ họa canvas
+   ===================================================================== */
+const CH = [
+  { icon: "🧧", name: "Mưa Lì Xì", desc: "Lì xì rơi gấp 3 lần", lixi: 3 }, { icon: "🥇", name: "Săn Vàng", desc: "Thỏi vàng x3 điểm", gold: true },
+  { icon: "⚡", name: "Tốc Độ", desc: "Mọi thứ rơi nhanh gấp đôi", speed: 1.8 }, { icon: "💣", name: "Bãi Mìn", desc: "Chỉ 1 mạng, bom dày đặc", lives: 1, bomb: 2.2 },
+  { icon: "🔥", name: "Combo Master", desc: "Hệ số combo tối đa x5", comboX: true }, { icon: "🌪️", name: "Gió Lốc", desc: "Tiền bay ngang khó đoán", wind: true },
+  { icon: "🐘", name: "Khổng Lồ", desc: "Vật phẩm to, rơi rất nhanh", size: 1.6, speed: 1.4 }
+];
+const chal = CH[VN().dow];
+const IT = { coin: { p: 10, w: 34, good: 1, n: "Xu", d: "+10" }, bill: { p: 20, w: 26, good: 1, n: "Tiền giấy", d: "+20" }, bag: { p: 50, w: 10, good: 1, n: "Thỏi vàng", d: "+50" }, lixi: { p: 0, w: 8, good: 1, rnd: 1, n: "Lì xì", d: "+10~80" },
+  bomb: { w: 12, bad: "bomb", n: "Bom", d: "−1 mạng" }, fake: { p: -20, w: 8, bad: "fake", n: "Hóa đơn", d: "−20" }, magnet: { w: 1.2, pw: "magnet", n: "Nam châm", d: "Hút tiền" }, x2: { w: 1.2, pw: "x2", n: "Nhân đôi", d: "x2 điểm" }, shield: { w: 1, pw: "shield", n: "Khiên", d: "Đỡ 1 bom" } };
+function sprite(kind, S0) {
+  const c = document.createElement("canvas"), d = 2; c.width = c.height = S0 * d; const x = c.getContext("2d"); x.scale(d, d); x.translate(S0 / 2, S0 / 2); const r = S0 * .4;
+  const rr = (X, Y, W, H, R) => { x.beginPath(); x.moveTo(X + R, Y); x.arcTo(X + W, Y, X + W, Y + H, R); x.arcTo(X + W, Y + H, X, Y + H, R); x.arcTo(X, Y + H, X, Y, R); x.arcTo(X, Y, X + W, Y, R); x.closePath(); };
+  x.shadowColor = "rgba(10,35,80,.25)"; x.shadowBlur = 4; x.shadowOffsetY = 2;
+  if (kind === "coin") { let g = x.createRadialGradient(-r * .35, -r * .35, 1, 0, 0, r); g.addColorStop(0, "#FFF3BF"); g.addColorStop(.5, "#FFD25A"); g.addColorStop(1, "#E39E00"); x.fillStyle = g; x.beginPath(); x.arc(0, 0, r, 0, 7); x.fill(); x.shadowColor = "transparent"; x.strokeStyle = "#C98A00"; x.lineWidth = 1.5; x.stroke(); x.strokeStyle = "#FFF3C4"; x.beginPath(); x.arc(0, 0, r * .7, 0, 7); x.stroke(); x.fillStyle = "#8A5A00"; x.font = `900 ${r}px sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("₫", 0, 1); }
+  if (kind === "bill") { x.rotate(-.15); let g = x.createLinearGradient(0, -r, 0, r); g.addColorStop(0, "#5AD1C4"); g.addColorStop(1, "#1E9C84"); x.fillStyle = g; rr(-r * 1.1, -r * .6, r * 2.2, r * 1.2, 4); x.fill(); x.shadowColor = "transparent"; x.strokeStyle = "rgba(255,255,255,.6)"; x.lineWidth = 1.2; rr(-r * .95, -r * .45, r * 1.9, r * .9, 3); x.stroke(); x.fillStyle = "rgba(255,255,255,.85)"; x.beginPath(); x.arc(0, 0, r * .3, 0, 7); x.fill(); x.fillStyle = "#0F6B5A"; x.font = `900 ${r * .4}px sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("₫", 0, 1); x.fillStyle = "#fff"; x.font = `800 ${r * .28}px sans-serif`; x.fillText("500K", -r * .65, -r * .25); }
+  if (kind === "bag") { let g = x.createLinearGradient(0, -r * .5, 0, r * .6); g.addColorStop(0, "#FFF0A8"); g.addColorStop(.5, "#F7C531"); g.addColorStop(1, "#C48A00"); x.fillStyle = g; x.beginPath(); x.moveTo(-r * 1.05, r * .5); x.lineTo(-r * .65, -r * .5); x.lineTo(r * .65, -r * .5); x.lineTo(r * 1.05, r * .5); x.closePath(); x.fill(); x.shadowColor = "transparent"; x.strokeStyle = "#A87400"; x.lineWidth = 1.3; x.stroke(); x.fillStyle = "rgba(255,255,255,.7)"; x.fillRect(-r * .5, -r * .38, r * .7, r * .1); x.fillStyle = "#8A5A00"; x.font = `900 ${r * .42}px sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("999.9", 0, r * .12); }
+  if (kind === "lixi") { let g = x.createLinearGradient(0, -r, 0, r); g.addColorStop(0, "#FF5A5A"); g.addColorStop(1, "#C81E3A"); x.fillStyle = g; rr(-r * .7, -r * .95, r * 1.4, r * 1.9, 4); x.fill(); x.shadowColor = "transparent"; x.strokeStyle = "#FFD25A"; x.lineWidth = 1.6; x.beginPath(); x.moveTo(-r * .7, -r * .5); x.lineTo(0, -r * .05); x.lineTo(r * .7, -r * .5); x.stroke(); x.fillStyle = "#FFD25A"; x.beginPath(); x.arc(0, r * .35, r * .3, 0, 7); x.fill(); x.fillStyle = "#C81E3A"; x.font = `900 ${r * .35}px sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("₫", 0, r * .37); }
+  if (kind === "bomb") { let g = x.createRadialGradient(-r * .3, -r * .3, 1, 0, 0, r); g.addColorStop(0, "#5A6A8A"); g.addColorStop(1, "#141E35"); x.fillStyle = g; x.beginPath(); x.arc(0, r * .1, r * .85, 0, 7); x.fill(); x.shadowColor = "transparent"; x.fillStyle = "#2A3550"; x.fillRect(-r * .2, -r * .9, r * .4, r * .3); x.strokeStyle = "#8A6A3A"; x.lineWidth = 2; x.beginPath(); x.moveTo(0, -r * .9); x.quadraticCurveTo(r * .3, -r * 1.2, r * .5, -r * 1.05); x.stroke(); x.fillStyle = "#FF8A3D"; x.beginPath(); x.arc(r * .55, -r * 1.05, r * .17, 0, 7); x.fill(); x.fillStyle = "#FFE08A"; x.beginPath(); x.arc(r * .55, -r * 1.05, r * .08, 0, 7); x.fill(); x.fillStyle = "rgba(255,255,255,.35)"; x.beginPath(); x.ellipse(-r * .35, -r * .15, r * .18, r * .1, -.6, 0, 7); x.fill(); }
+  if (kind === "fake") { x.rotate(.2); x.fillStyle = "#E9EDF3"; rr(-r * .8, -r, r * 1.6, r * 2, 3); x.fill(); x.shadowColor = "transparent"; x.strokeStyle = "#B8C2D3"; x.lineWidth = 1; for (let i = 0; i < 4; i++) { x.beginPath(); x.moveTo(-r * .55, -r * .55 + i * r * .35); x.lineTo(r * .55, -r * .55 + i * r * .35); x.stroke(); } x.strokeStyle = "#F0506E"; x.lineWidth = 3; x.beginPath(); x.moveTo(-r * .5, -r * .5); x.lineTo(r * .5, r * .5); x.moveTo(r * .5, -r * .5); x.lineTo(-r * .5, r * .5); x.stroke(); }
+  if (kind === "magnet") { x.lineWidth = r * .55; x.lineCap = "butt"; x.strokeStyle = "#F0506E"; x.beginPath(); x.arc(0, -r * .05, r * .6, Math.PI, 0); x.stroke(); x.shadowColor = "transparent"; x.fillStyle = "#F0506E"; x.fillRect(-r * .88, -r * .1, r * .55, r * .55); x.fillRect(r * .33, -r * .1, r * .55, r * .55); x.fillStyle = "#DDE5F0"; x.fillRect(-r * .88, r * .45, r * .55, r * .35); x.fillRect(r * .33, r * .45, r * .55, r * .35); }
+  if (kind === "x2") { let g = x.createLinearGradient(0, -r, 0, r); g.addColorStop(0, "#8E7BFF"); g.addColorStop(1, "#5B45D6"); x.fillStyle = g; x.beginPath(); x.arc(0, 0, r, 0, 7); x.fill(); x.shadowColor = "transparent"; x.fillStyle = "#FFD25A"; x.beginPath(); x.moveTo(r * .1, -r * .7); x.lineTo(-r * .4, r * .1); x.lineTo(-r * .02, r * .1); x.lineTo(-r * .15, r * .7); x.lineTo(r * .4, -r * .12); x.lineTo(r * .02, -r * .12); x.closePath(); x.fill(); }
+  if (kind === "shield") { let g = x.createLinearGradient(0, -r, 0, r); g.addColorStop(0, "#5ACF95"); g.addColorStop(1, "#1E8C5C"); x.fillStyle = g; x.beginPath(); x.moveTo(0, -r); x.lineTo(r * .85, -r * .6); x.quadraticCurveTo(r * .8, r * .55, 0, r); x.quadraticCurveTo(-r * .8, r * .55, -r * .85, -r * .6); x.closePath(); x.fill(); x.shadowColor = "transparent"; x.strokeStyle = "#fff"; x.lineWidth = r * .18; x.lineCap = "round"; x.beginPath(); x.moveTo(-r * .35, 0); x.lineTo(-r * .05, r * .3); x.lineTo(r * .4, -r * .25); x.stroke(); }
+  return c;
+}
+const SZ = 46 * (chal.size || 1), SPR = {}; Object.keys(IT).forEach(k => SPR[k] = sprite(k, SZ));
+$("legendItems").innerHTML = Object.keys(IT).map(k => `<div class="li"><canvas data-spr="${k}" width="68" height="68"></canvas><b>${IT[k].n}</b>${IT[k].d}</div>`).join("");
+document.querySelectorAll("[data-spr]").forEach(c => { const s2 = sprite(c.dataset.spr, 34); c.getContext("2d").drawImage(s2, 0, 0, 68, 68); });
+function renderGameTab() { $("gIcon").textContent = chal.icon; $("gName").textContent = "Thử thách hôm nay: " + chal.name; $("gDesc").textContent = chal.desc + " · cùng một màn cho mọi người"; $("gBest").textContent = fmt(S.day.best); $("gPlays").textContent = S.day.plays; $("gEarn").textContent = S.day.earnWater; heroAnim(); }
+let heroRaf = 0; function heroAnim() { const c = $("heroCv"), x = c.getContext("2d"); const r = c.getBoundingClientRect(); c.width = r.width; c.height = r.height; const it = Array.from({ length: 14 }, (_, i) => ({ k: ["coin", "bill", "bag", "lixi"][i % 4], x: Math.random() * r.width, y: Math.random() * r.height, v: 20 + Math.random() * 30, a: Math.random() * 6 }));
+  cancelAnimationFrame(heroRaf); let lt = performance.now(); const f = t => { const dt = Math.min(.05, (t - lt) / 1000); lt = t; x.clearRect(0, 0, c.width, c.height); it.forEach(o => { o.y += o.v * dt; o.a += dt; if (o.y > c.height + 30) { o.y = -30; o.x = Math.random() * c.width; } x.save(); x.translate(o.x, o.y); x.rotate(Math.sin(o.a) * .4); x.drawImage(SPR[o.k], -15, -15, 30, 30); x.restore(); }); if (document.querySelector("#vGame.on")) heroRaf = requestAnimationFrame(f); }; heroRaf = requestAnimationFrame(f); }
+
+const cv = $("cv"), ctx = cv.getContext("2d"); let W = 0, H = 0, G = null, raf = 0, lastT = 0, BG = null;
+function resize() { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); BG = null; if (G && !G.over) draw(); }
+addEventListener("resize", resize); resize();
+function buildBG() {
+  const h = hourOf(Date.now()), wk = weatherAt(Date.now()), sky = skyColors(h, wk), night = isNight(h) || h >= 18.5;
+  const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, sky[0]); g.addColorStop(.55, sky[1]); g.addColorStop(1, sky[2]); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  if (night) { const r = rng(4); x.fillStyle = "#fff"; for (let i = 0; i < 60; i++) { x.globalAlpha = .3 + r() * .7; x.fillRect(r() * W, r() * H * .6, 1.6, 1.6); } x.globalAlpha = 1; x.fillStyle = "#FFF6D6"; x.beginPath(); x.arc(W * .8, H * .14, 22, 0, 7); x.fill(); x.fillStyle = sky[0]; x.beginPath(); x.arc(W * .8 + 9, H * .14 - 6, 20, 0, 7); x.fill(); }
+  else { const rg = x.createRadialGradient(W * .82, H * .12, 5, W * .82, H * .12, 90); rg.addColorStop(0, "rgba(255,240,180,.95)"); rg.addColorStop(1, "rgba(255,240,180,0)"); x.fillStyle = rg; x.fillRect(0, 0, W, H * .4); x.fillStyle = "#FFD54A"; x.beginPath(); x.arc(W * .82, H * .12, 26, 0, 7); x.fill(); }
+  const r = rng(12), base = H - 58;
+  [[.55, night ? "#2A4680" : "#A9C9F5", 110, 230], [.85, night ? "#1C3366" : "#6FA6EC", 70, 170]].forEach(([al, col, mn, mx], li) => {
+    let px = -10; while (px < W) { const bw = 26 + r() * 34, bh = mn + r() * (mx - mn); x.globalAlpha = al; x.fillStyle = col; x.fillRect(px, base - bh, bw, bh);
+      if (li === 1) { x.globalAlpha = night ? .85 : .35; x.fillStyle = night ? "#FFD97A" : "#fff"; for (let wy = base - bh + 10; wy < base - 10; wy += 14) for (let wx = px + 6; wx < px + bw - 8; wx += 10) if (r() > (night ? .45 : .3)) x.fillRect(wx, wy, 5, 7); }
+      px += bw + 4; }
+  });
+  x.globalAlpha = 1; const gg = x.createLinearGradient(0, base, 0, H); gg.addColorStop(0, "#7FD08A"); gg.addColorStop(1, "#3E9B55"); x.fillStyle = gg; x.fillRect(0, base, W, 58);
+  x.fillStyle = "rgba(255,255,255,.18)"; x.fillRect(0, base, W, 3);
+  if (night) { x.fillStyle = "rgba(11,26,63,.25)"; x.fillRect(0, 0, W, H); }
+  return c;
+}
+function startGame() {
+  const w = {}; for (const k in IT) w[k] = IT[k].w; if (chal.lixi) w.lixi *= 3; if (chal.bomb) w.bomb *= chal.bomb; if (chal.gold) w.bag *= 2.5;
+  const lives = chal.lives || 3; BG = buildBG();
+  G = { r: rng(daySeed), w, t: 60, sc: 0, cb: 0, mcb: 0, lives, ml: lives, items: [], fx: [], pt: [], sp: .6, el: 0, px: W / 2, tx: W / 2, mag: 0, x2: 0, sh: 0, shake: 0, flash: 0, sq: 0, pause: false, over: false, cd: 3.2, caught: 0, clouds: Array.from({ length: 4 }, (_, i) => ({ x: Math.random() * W, y: 60 + i * 70, s: .6 + Math.random() * .6, v: 8 + Math.random() * 12 })) };
+  $("gameWrap").classList.add("on"); lastT = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+}
+function pick() { let s = 0; for (const k in G.w) s += G.w[k]; let x = G.r() * s; for (const k in G.w) { x -= G.w[k]; if (x <= 0) return k; } return "coin"; }
+function bk() { const bw = Math.min(130, W * .3); return { x: G.px - bw / 2, y: H - 126, w: bw, h: 62 }; }
+const mult = () => Math.min(chal.comboX ? 5 : 3, 1 + Math.floor(G.cb / 5) * (chal.comboX ? 1 : .5));
+function gfx(x, y, t, c) { G.fx.push({ x, y, t, c, l: 1 }); }
+function burst(x, y, col, n) { for (let i = 0; i < (n || 10); i++) { const a = Math.random() * 6.28, v = 60 + Math.random() * 140; G.pt.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, l: .7 + Math.random() * .4, c: col, s: 2 + Math.random() * 3 }); } }
+function hit(it) {
+  const t = it.t; G.sq = .15;
+  if (t.pw) { if (t.pw === "magnet") G.mag = 6; if (t.pw === "x2") G.x2 = 7; if (t.pw === "shield") G.sh = 1; gfx(it.x, it.y, { magnet: "Nam châm!", x2: "x2 điểm!", shield: "Khiên!" }[t.pw], "#5B45D6"); burst(it.x, it.y, "#B9A8FF", 14); return; }
+  if (t.bad === "bomb") { if (G.sh) { G.sh = 0; gfx(it.x, it.y, "Khiên đỡ!", "#1FB478"); burst(it.x, it.y, "#5ACF95", 14); return; } G.lives--; G.cb = 0; G.shake = .4; G.flash = .35; vib([50, 30, 50]); gfx(it.x, it.y, "−1 ❤️", "#F0506E"); burst(it.x, it.y, "#FF8A3D", 22); if (G.lives <= 0) end(); return; }
+  if (t.bad === "fake") { G.sc = Math.max(0, G.sc - 20); G.cb = 0; gfx(it.x, it.y, "−20", "#F0506E"); burst(it.x, it.y, "#B8C2D3", 8); return; }
+  let p = t.rnd ? 10 + Math.floor(G.r() * 8) * 10 : t.p; if (chal.gold) p = it.k === "bag" ? p * 3 : it.k === "lixi" ? p : Math.round(p / 2);
+  if (p > 0) { G.cb++; G.mcb = Math.max(G.mcb, G.cb); G.caught++; }
+  p = Math.round(p * mult() * (G.x2 > 0 ? 2 : 1)); G.sc += p; gfx(it.x, it.y, "+" + p, p >= 50 ? "#F7B500" : "#fff"); burst(it.x, it.y, it.k === "lixi" ? "#FF5A5A" : it.k === "bill" ? "#5AD1C4" : "#FFD25A", 10);
+}
+function update(dt) {
+  G.clouds.forEach(c => { c.x += c.v * dt; if (c.x > W + 80) c.x = -80; });
+  if (G.cd > 0) { G.cd -= dt; return; }
+  G.el += dt; G.t -= dt; if (G.t <= 0) { G.t = 0; return end(); }
+  G.mag = Math.max(0, G.mag - dt); G.x2 = Math.max(0, G.x2 - dt); G.shake = Math.max(0, G.shake - dt); G.flash = Math.max(0, G.flash - dt); G.sq = Math.max(0, G.sq - dt);
+  G.px += (G.tx - G.px) * Math.min(1, dt * 18); G.sp -= dt;
+  if (G.sp <= 0) { const k = pick(); G.items.push({ k, t: IT[k], x: 30 + G.r() * (W - 60), y: -SZ, vy: (150 + G.el * 4 + G.r() * 90) * (chal.speed || 1), vx: 0, a: G.r() * 6, ph: G.r() * 6 }); G.sp = Math.max(.22, .62 - G.el * .006) / Math.sqrt(chal.speed || 1); }
+  const b = bk(), bc = b.x + b.w / 2;
+  for (let i = G.items.length - 1; i >= 0; i--) {
+    const it = G.items[i];
+    if (chal.wind) it.vx = Math.sin(G.el * 1.3 + it.ph) * 140;
+    if (G.mag > 0 && it.t.good && it.y > H * .25) it.vx = (bc - it.x) * 4;
+    it.x = clamp(it.x + it.vx * dt, 16, W - 16); it.y += it.vy * dt; it.a += dt;
+    const hh = SZ * .4;
+    if (it.y + hh > b.y && it.y - hh < b.y + b.h * .6 && it.x > b.x - hh * .5 && it.x < b.x + b.w + hh * .5) { G.items.splice(i, 1); hit(it); if (G.over) return; continue; }
+    if (it.y - SZ > H) { if (it.t.good && !it.t.pw) G.cb = 0; G.items.splice(i, 1); }
+  }
+  for (let i = G.fx.length - 1; i >= 0; i--) { const f = G.fx[i]; f.l -= dt * 1.3; f.y -= 50 * dt; if (f.l <= 0) G.fx.splice(i, 1); }
+  for (let i = G.pt.length - 1; i >= 0; i--) { const p = G.pt[i]; p.l -= dt; p.vy += 300 * dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.l <= 0) G.pt.splice(i, 1); }
+}
+function draw() {
+  if (!BG) BG = buildBG();
+  ctx.save(); if (G.shake > 0) ctx.translate((Math.random() - .5) * 16 * G.shake, (Math.random() - .5) * 16 * G.shake);
+  ctx.drawImage(BG, 0, 0, W, H);
+  ctx.fillStyle = "rgba(255,255,255,.85)"; G.clouds.forEach(c => { ctx.save(); ctx.translate(c.x, c.y); ctx.scale(c.s, c.s); ctx.beginPath(); ctx.ellipse(0, 0, 46, 15, 0, 0, 7); ctx.ellipse(-16, -9, 22, 15, 0, 0, 7); ctx.ellipse(16, -12, 26, 18, 0, 0, 7); ctx.fill(); ctx.restore(); });
+  for (const it of G.items) { ctx.save(); ctx.translate(it.x, it.y); ctx.rotate(Math.sin(it.a * 2) * .3); ctx.drawImage(SPR[it.k], -SZ / 2, -SZ / 2, SZ, SZ); ctx.restore(); }
+  const b = bk(), cx = b.x + b.w / 2;
+  if (G.mag > 0) { ctx.strokeStyle = "rgba(240,80,110,.5)"; ctx.lineWidth = 3; for (let i = 0; i < 2; i++) { ctx.beginPath(); ctx.arc(cx, b.y + 20, 70 + i * 22 + Math.sin(G.el * 8 + i) * 6, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke(); } }
+  if (G.sh) { ctx.strokeStyle = "rgba(31,180,120,.85)"; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(cx, b.y + 28, b.w / 2 + 14, 48, 0, 0, 7); ctx.stroke(); ctx.fillStyle = "rgba(90,207,149,.12)"; ctx.fill(); }
+  // ví Meey
+  const sq = G.sq > 0 ? 1 + Math.sin(G.sq / .15 * Math.PI) * .08 : 1;
+  ctx.save(); ctx.translate(cx, b.y + b.h); ctx.scale(sq, 2 - sq); ctx.translate(-cx, -(b.y + b.h));
+  ctx.fillStyle = "rgba(11,40,90,.22)"; ctx.beginPath(); ctx.ellipse(cx, b.y + b.h + 8, b.w / 2, 7, 0, 0, 7); ctx.fill();
+  const bg = ctx.createLinearGradient(0, b.y, 0, b.y + b.h); bg.addColorStop(0, "#4BA0FF"); bg.addColorStop(1, "#0B57C9"); ctx.fillStyle = bg;
+  ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.lineTo(b.x + b.w, b.y); ctx.quadraticCurveTo(b.x + b.w - 4, b.y + b.h, b.x + b.w - 16, b.y + b.h); ctx.lineTo(b.x + 16, b.y + b.h); ctx.quadraticCurveTo(b.x + 4, b.y + b.h, b.x, b.y); ctx.fill();
+  ctx.fillStyle = "#0A2350"; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(b.x - 6, b.y - 8, b.w + 12, 13, 7); else ctx.rect(b.x - 6, b.y - 8, b.w + 12, 13); ctx.fill();
+  ctx.fillStyle = "rgba(255,255,255,.3)"; ctx.fillRect(b.x + 14, b.y + 10, b.w - 28, 3);
+  ctx.fillStyle = "#fff"; ctx.save(); ctx.translate(cx - 26, b.y + 22); ctx.scale(.42, .42); ctx.beginPath(); ctx.moveTo(20, 4); ctx.lineTo(35, 12); ctx.lineTo(5, 12); ctx.fill(); [[5, 13, 30, 3], [9, 18, 4, 12], [18, 18, 4, 12], [27, 18, 4, 12], [5, 32, 30, 3]].forEach(a => ctx.fillRect(...a)); ctx.restore();
+  ctx.font = "900 14px 'Be Vietnam Pro',system-ui"; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText("MEEY", cx - 6, b.y + 30);
+  ctx.restore();
+  for (const p of G.pt) { ctx.globalAlpha = Math.max(0, p.l); ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, 7); ctx.fill(); }
+  ctx.globalAlpha = 1; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  for (const f of G.fx) { ctx.globalAlpha = Math.max(0, f.l); ctx.font = "900 24px 'Be Vietnam Pro',system-ui"; ctx.lineWidth = 5; ctx.strokeStyle = "rgba(10,35,80,.55)"; ctx.strokeText(f.t, f.x, f.y); ctx.fillStyle = f.c; ctx.fillText(f.t, f.x, f.y); }
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = "rgba(255,255,255,.35)"; ctx.fillRect(0, H - 6, W, 6); const tg = ctx.createLinearGradient(0, 0, W, 0); tg.addColorStop(0, G.t < 10 ? "#F0506E" : "#3B95FF"); tg.addColorStop(1, G.t < 10 ? "#FF8A3D" : "#7B61FF"); ctx.fillStyle = tg; ctx.fillRect(0, H - 6, W * G.t / 60, 6);
+  if (G.flash > 0) { ctx.fillStyle = `rgba(240,80,110,${G.flash * .8})`; ctx.fillRect(0, 0, W, H); }
+  if (G.cd > 0) { const n = Math.ceil(G.cd - .2), txt = n > 0 ? String(n) : "Bắt đầu!", ph = G.cd % 1; ctx.fillStyle = "rgba(10,35,80,.35)"; ctx.fillRect(0, 0, W, H); ctx.save(); ctx.translate(W / 2, H / 2); const s = 1 + ph * .5; ctx.scale(s, s); ctx.font = `900 ${n > 0 ? 84 : 48}px 'Be Vietnam Pro',system-ui`; ctx.lineWidth = 8; ctx.strokeStyle = "#0B57C9"; ctx.strokeText(txt, 0, 0); ctx.fillStyle = "#fff"; ctx.fillText(txt, 0, 0); ctx.restore(); ctx.font = "700 15px 'Be Vietnam Pro',system-ui"; ctx.fillStyle = "#fff"; ctx.fillText(`${chal.icon} ${chal.name} — ${chal.desc}`, W / 2, H / 2 + 80); ctx.fillText("Kéo ngón tay để di chuyển ví", W / 2, H / 2 + 104); }
+  if (G.pause) { ctx.fillStyle = "rgba(10,35,80,.6)"; ctx.fillRect(0, 0, W, H); ctx.fillStyle = "#fff"; ctx.font = "900 32px 'Be Vietnam Pro',system-ui"; ctx.fillText("Tạm dừng", W / 2, H / 2 - 10); ctx.font = "600 15px 'Be Vietnam Pro',system-ui"; ctx.fillText("Chạm để tiếp tục", W / 2, H / 2 + 26); }
+  ctx.restore();
+}
+function hud() {
+  $("hScore").textContent = fmt(G.sc); $("hTime").textContent = "⏱ " + Math.ceil(G.t);
+  $("hLives").textContent = "❤️".repeat(Math.max(0, G.lives)) + "🤍".repeat(Math.max(0, G.ml - G.lives)) + (G.sh ? " 🛡️" : "");
+  const m = mult(); $("hCmb").style.width = ((G.cb % 5) / 5 * 100) + "%";
+  $("hCombo").textContent = (G.cb >= 3 ? `🔥 Combo ${G.cb}${m > 1 ? " · x" + m : ""}` : "") + (G.x2 > 0 ? "  ⚡x2" : "");
+}
+function loop(t) { const dt = Math.min(.05, (t - lastT) / 1000); lastT = t; if (!G.pause && !G.over) update(dt); if (!G.over) { draw(); hud(); raf = requestAnimationFrame(loop); } }
+function end() {
+  if (G.over) return; G.over = true; cancelAnimationFrame(raf);
+  const water = Math.floor(G.sc / 200) + 1, pts = Math.floor(G.sc / 20), rec = G.sc > S.day.best, stars = G.sc >= 2000 ? 3 : G.sc >= 1000 ? 2 : G.sc >= 400 ? 1 : 0;
+  S.inv.water += water; S.weekPts += pts; S.day.plays++; S.day.earnWater += water; S.day.best = Math.max(S.day.best, G.sc); if (stars === 3) S.inv.boost++; save();
+  Bridge.post("game_over", { userId: user && user.id, score: G.sc, leaguePts: pts, date: TODAY });
+  setTimeout(() => { $("gameWrap").classList.remove("on"); modal(rec ? "🏆" : "💰", rec ? "Kỷ lục mới!" : "Hết lượt!", `${fmt(G.sc)} điểm · hứng ${G.caught} vật phẩm · combo cao nhất ${G.mcb}`, [`💧 +${water}`, `🏆 +${pts} điểm tuần`].concat(stars === 3 ? ["⚡ +1"] : []), "Về tưới cây", () => go("vGarden"), stars); renderHeader(); renderGameTab(); }, 450);
+}
+$("btnPlay").onclick = startGame;
+const setT = x => { if (G) G.tx = clamp(x, 40, W - 40); };
+cv.addEventListener("pointerdown", e => { if (G && G.pause) { G.pause = false; lastT = performance.now(); return; } setT(e.clientX); });
+cv.addEventListener("pointermove", e => { if (e.pointerType === "mouse" || e.buttons) setT(e.clientX); });
+$("btnPause").addEventListener("pointerdown", e => { e.stopPropagation(); if (G) { G.pause = !G.pause; lastT = performance.now(); } });
+addEventListener("keydown", e => { if (!G || G.over) return; if (e.key === "ArrowLeft") setT(G.tx - 60); if (e.key === "ArrowRight") setT(G.tx + 60); if (e.key === " ") G.pause = !G.pause; });
+document.addEventListener("visibilitychange", () => { if (document.hidden && G && !G.over && G.cd <= 0) G.pause = true; });
+
+/* =====================================================================
+   KHỞI ĐỘNG
+   ===================================================================== */
+$("btnLogin").onclick = () => {
+  const p = $("inPhone").value.replace(/\D/g, ""), n = $("inName").value.trim();
+  if (p.length < 9) return toast("Vui lòng nhập số điện thoại hợp lệ"); if (!n) return toast("Vui lòng nhập tên hiển thị");
+  user = { id: "meey_" + hashStr(p), name: n }; LS.set("user", user); $("login").classList.remove("on"); start();
+};
+function start() {
+  LS.set("user", user); $("gdefs").innerHTML = defsSVG();
+  const q = new URLSearchParams(location.search);
+  if (q.get("sample") === "1" && !LS.get("sampled", false)) { sampleGarden(); LS.set("sampled", true); }
+  if (q.get("h") != null) DEMO.h = +q.get("h"); if (q.get("w")) DEMO.w = q.get("w");
+  if (q.get("wilt") === "1") S.trees.forEach((t, i) => t.water = i % 2 ? 22 : 6);
+  const before = S.trees.map(t => health(t));
+  tick(); refresh();
+  const nowBad = S.trees.filter(t => health(t) === "wilt");
+  if (q.get("nomodal") === "1") {}
+  else if (!LS.get("welcomed", false)) { LS.set("welcomed", true); modal("🌱", "Chào mừng " + user.name + "!", "Meey Finance tặng bạn hạt giống Kim Tiền, 8 giọt nước và quà khởi đầu. Tưới cây mỗi ngày để cây lớn và ra lộc nhé!", ["💧 8", "🌿 2", "⚡ 1", "🪙 200"], "Bắt đầu trồng"); }
+  else if (nowBad.length) { modal("🥀", "Vườn đang cần bạn!", `${nowBad.length} cây đã héo vì thiếu nước. Cây héo sẽ ngừng lớn và không ra lộc — tưới ngay để hồi phục nhé.`, [], "💧 Tưới cả vườn", waterAll); Bridge.post("wilt_alert", { count: nowBad.length }); }
+  else flushLevelUps();
+  if (weekResult) showWeekResult(weekResult);
+  if (q.get("week")) showWeekResult(q.get("week"));
+  if (q.get("lg")) { S.lg.zone = "safe"; demoLeague(q.get("lg"), true); }
+  booted = true; checkLeague();
+  if (q.get("tab")) go(q.get("tab"));
+  if (q.get("tree")) selectTree(+q.get("tree"));
+  if (q.get("visit") != null) visit(+q.get("visit"));
+  if (q.get("ms")) setMs(q.get("ms"));
+  if (q.get("play") === "1") startGame();
+}
+// Chỉ vẽ lại khi trạng thái nhìn thấy thay đổi → animation (mây, lá…) không bị giật/khởi động lại
+const sceneSig = () => JSON.stringify([Math.floor(hourOf(Date.now()) * 2), weatherAt(Date.now()), DEMO, selTree, visiting && visiting.name, (visiting ? visiting.trees : S.trees).map(t => [t.id, health(t), t.fruits.length, levelOf(t.xp), t.boost > Date.now()])]);
+let lastSig = "";
+setInterval(() => {
+  if ($("gameWrap").classList.contains("on")) return; tick();
+  if (document.querySelector("#vGarden.on") && !$("sheetBg").classList.contains("on")) { const s = sceneSig(); if (s !== lastSig) { lastSig = s; renderGarden(); } else renderDock(); if (!selTree || visiting) renderPanel(); }
+  flushLevelUps(); checkLeague();
+}, 20000);
+function demoLeague(kind, silent) {
+  const { list } = leagueData("group"), others = list.filter(e => !e.me);
+  if (kind === "up") S.weekPts = others[3].pts + 25;
+  if (kind === "down") S.weekPts = Math.max(0, others[others.length - 1].pts - 15);
+  if (kind === "safe") S.weekPts = others[12].pts + 5;
+  save(); if (!silent) { renderHeader(); if (document.querySelector("#vLeague.on")) renderLeague(); }
+}
+if (user) start(); else $("login").classList.add("on");
+})();
+</script>
+</body>
+</html>

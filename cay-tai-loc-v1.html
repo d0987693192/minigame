@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1677F2">
+<title>Cây Tài Lộc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#1677F2; --brand-2:#3B95FF; --brand-dark:#0B57C9; --navy:#0A2350; --ink:#1B2B48; --muted:#6B7A99;
+  --sky:#EAF3FF; --sky-2:#D6E8FF; --card:#FFFFFF; --line:#E3ECF8;
+  --gold:#F7B500; --gold-2:#FFD25A; --gold-dark:#C98A00;
+  --leaf:#2FB37A; --leaf-2:#5ACF95; --leaf-dark:#1E8C5C;
+  --red:#F0506E; --green:#1FB478;
+  --shadow:0 6px 20px rgba(16,72,160,.10); --shadow-2:0 2px 6px rgba(16,72,160,.08);
+  --r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--sky);color:var(--ink);
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;
+  user-select:none;-webkit-user-select:none}
+button{font-family:inherit;cursor:pointer}
+.app{position:fixed;inset:0;display:flex;flex-direction:column;max-width:480px;margin:0 auto;
+  background:linear-gradient(180deg,#DCEBFF 0%,#EEF5FF 38%,#F7FAFF 100%)}
+/* ---------- Header ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:max(12px,env(safe-area-inset-top)) 16px 8px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;letter-spacing:.4px;color:var(--brand);font-size:15px}
+.brand svg{width:26px;height:26px}
+.brand small{display:block;font-size:10px;color:var(--muted);font-weight:600;letter-spacing:.2px}
+.chips{display:flex;gap:6px}
+.chip{display:flex;align-items:center;gap:5px;background:#fff;border-radius:999px;padding:5px 10px 5px 6px;
+  font-weight:800;font-size:13px;box-shadow:var(--shadow-2);color:var(--navy)}
+.chip i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px}
+.chip .ic-coin{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#7A4E00}
+.chip .ic-fire{background:#FFE7E0}
+/* ---------- Views ---------- */
+.views{flex:1;position:relative;overflow:hidden}
+.view{position:absolute;inset:0;overflow-y:auto;padding:4px 16px 110px;display:none;-webkit-overflow-scrolling:touch}
+.view.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
+.h{font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin:0 0 10px;
+  display:flex;align-items:center;justify-content:space-between}
+.title{font-size:22px;font-weight:900;color:var(--navy);margin:6px 0 2px}
+.sub{color:var(--muted);font-size:13px;margin:0}
+/* ---------- Tree scene ---------- */
+.scene{position:relative;border-radius:24px;overflow:hidden;margin-bottom:14px;
+  background:radial-gradient(120% 90% at 50% 10%,#FFFFFF 0%,#E4F0FF 55%,#CFE3FF 100%);box-shadow:var(--shadow)}
+.scene .lvl{position:absolute;left:14px;top:14px;z-index:2}
+.lvl b{display:block;font-size:18px;font-weight:900;color:var(--navy)}
+.lvl span{font-size:12px;color:var(--brand);font-weight:700;background:#fff;padding:3px 8px;border-radius:999px;box-shadow:var(--shadow-2)}
+.scene .slot{position:absolute;right:14px;top:14px;z-index:2;text-align:right;font-size:12px;color:var(--muted);font-weight:600}
+.scene .slot b{display:block;color:var(--navy);font-size:13px}
+#tree{display:block;width:100%;height:auto}
+.sway{transform-origin:180px 300px;animation:sway 5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg)}}
+.fruit{cursor:pointer}
+.fruit>g{animation:bob 2.4s ease-in-out infinite}
+.fruit:nth-child(2n)>g{animation-delay:-1.2s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.cloud{animation:drift 30s linear infinite;opacity:.9}
+@keyframes drift{from{transform:translateX(-120px)}to{transform:translateX(420px)}}
+.xpbar{padding:0 16px 16px}
+.xpbar .row{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.bar{height:10px;border-radius:99px;background:#DCE8F8;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--leaf),var(--leaf-2));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+/* ---------- Action buttons ---------- */
+.actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.act{border:0;background:#fff;border-radius:18px;padding:12px 6px 10px;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  align-items:center;gap:4px;color:var(--navy);font-weight:800;font-size:13px;position:relative;transition:transform .08s}
+.act:active{transform:scale(.96)}
+.act .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center}
+.act .ico svg{width:28px;height:28px}
+.act small{font-size:11px;color:var(--muted);font-weight:600}
+.act .badge{position:absolute;top:8px;right:10px;background:var(--brand);color:#fff;font-size:11px;font-weight:800;
+  min-width:22px;height:22px;border-radius:99px;display:grid;place-items:center;padding:0 6px}
+.act[disabled]{opacity:.55}
+.ico.water{background:linear-gradient(180deg,#E6F1FF,#CFE4FF)}
+.ico.fert{background:linear-gradient(180deg,#E5F8EE,#C9F0DB)}
+.ico.harv{background:linear-gradient(180deg,#FFF5D6,#FFE7A0)}
+.btn{border:0;border-radius:14px;padding:14px 18px;font-size:16px;font-weight:800;color:#fff;width:100%;
+  background:linear-gradient(180deg,var(--brand-2),var(--brand));box-shadow:0 6px 16px rgba(22,119,242,.35);transition:transform .08s}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn.sm{width:auto;padding:8px 14px;font-size:13px;border-radius:11px;box-shadow:none}
+.btn.gold{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#5A3A00;box-shadow:0 6px 16px rgba(247,181,0,.35)}
+.btn.ghost{background:#EEF5FF;color:var(--brand);box-shadow:none}
+.btn[disabled]{background:#E3EAF5;color:#9AA8C2;box-shadow:none}
+/* ---------- Lists ---------- */
+.item{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0;padding-top:2px}
+.item .av{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#fff;flex:none;font-size:15px}
+.item .tx{flex:1;min-width:0}
+.item .tx b{display:block;font-size:14px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .tx small{color:var(--muted);font-size:12px}
+.reward{font-size:12px;font-weight:800;color:var(--gold-dark);background:#FFF6DA;padding:3px 8px;border-radius:99px;white-space:nowrap}
+/* ---------- League ---------- */
+.league-hero{background:linear-gradient(135deg,var(--brand) 0%,var(--brand-dark) 100%);color:#fff;border-radius:22px;padding:18px;
+  margin-bottom:14px;position:relative;overflow:hidden;box-shadow:0 10px 26px rgba(11,87,201,.35)}
+.league-hero:after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.08)}
+.league-hero .t{font-size:12px;opacity:.85;font-weight:600}
+.league-hero .n{font-size:24px;font-weight:900;margin:2px 0 10px}
+.league-hero .meta{display:flex;gap:18px;font-size:12px;opacity:.95}
+.league-hero .meta b{display:block;font-size:18px}
+.tiers{display:flex;justify-content:space-between;margin:0 0 14px;padding:0 6px}
+.tier{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--muted)}
+.tier .gem{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;opacity:.45}
+.tier.on .gem{opacity:1;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--brand)}
+.tier.on{color:var(--navy)}
+.rank{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;font-size:14px}
+.rank .no{width:24px;text-align:center;font-weight:900;color:var(--muted)}
+.rank .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.rank .pt{font-weight:900;color:var(--navy)}
+.rank.me{background:#EAF3FF;outline:1.5px solid var(--brand)}
+.rank.up .no{color:var(--green)}
+.rank.down .no{color:var(--red)}
+.zone{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;padding:8px 10px 4px}
+.zone.up{color:var(--green)} .zone.down{color:var(--red)}
+.mini-av{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px;flex:none}
+.seg{display:flex;background:#E4EEFB;border-radius:12px;padding:4px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:transparent;padding:8px;border-radius:9px;font-weight:700;color:var(--muted);font-size:13px}
+.seg button.on{background:#fff;color:var(--brand);box-shadow:var(--shadow-2)}
+/* ---------- Streak ---------- */
+.streak{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:6px 0 14px}
+.day{background:#F1F6FD;border-radius:12px;padding:8px 2px;text-align:center;font-size:11px;font-weight:700;color:var(--muted)}
+.day .e{font-size:18px;display:block;margin:2px 0}
+.day.done{background:linear-gradient(180deg,#E6F1FF,#D2E5FF);color:var(--brand)}
+.day.today{outline:2px solid var(--brand)}
+.day.big{background:linear-gradient(180deg,#FFF5D6,#FFE69B);color:var(--gold-dark)}
+/* ---------- Game ---------- */
+.game-hero{border-radius:22px;overflow:hidden;position:relative;margin-bottom:14px;box-shadow:var(--shadow);
+  background:linear-gradient(160deg,#1E86FF 0%,#0B57C9 100%);color:#fff;padding:20px}
+.game-hero h2{margin:0;font-size:26px;font-weight:900}
+.game-hero p{margin:4px 0 14px;opacity:.9;font-size:13px}
+.game-hero .em{position:absolute;right:14px;top:10px;font-size:70px;opacity:.95;transform:rotate(8deg)}
+.chal{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.14);border-radius:14px;padding:10px 12px;margin-bottom:14px}
+.chal .ci{font-size:28px}
+.chal b{display:block;font-size:15px}
+.chal small{opacity:.85;font-size:12px}
+#gameWrap{position:fixed;inset:0;display:none;z-index:50;background:#DDEBFF}
+#gameWrap.on{display:block}
+#cv{display:block;width:100%;height:100%;touch-action:none}
+.hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;
+  padding:max(12px,env(safe-area-inset-top)) 14px 0;pointer-events:none}
+.hud .p{background:rgba(255,255,255,.9);border-radius:99px;padding:6px 12px;font-weight:800;color:var(--navy);font-size:14px;box-shadow:var(--shadow-2)}
+.hud .sc{font-size:26px;font-weight:900;color:var(--brand);text-shadow:0 2px 0 #fff}
+.hud .cb{font-size:12px;color:var(--leaf-dark);font-weight:800;text-align:center}
+.hud button{pointer-events:auto;border:0;width:38px;height:38px;border-radius:99px;background:rgba(255,255,255,.9);font-weight:900;color:var(--navy);box-shadow:var(--shadow-2)}
+/* ---------- Nav ---------- */
+.nav{position:absolute;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));background:#fff;border-radius:22px;
+  box-shadow:0 10px 30px rgba(16,72,160,.18);display:flex;padding:6px;z-index:5}
+.nav button{flex:1;border:0;background:transparent;padding:8px 2px;border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:11px;font-weight:700;color:#8A98B5;position:relative}
+.nav button svg{width:24px;height:24px}
+.nav button.on{color:var(--brand);background:#EEF5FF}
+.nav .dot{position:absolute;top:6px;right:calc(50% - 18px);width:8px;height:8px;border-radius:50%;background:var(--red);border:2px solid #fff}
+/* ---------- Overlay / toast / fx ---------- */
+.modal{position:fixed;inset:0;background:rgba(10,35,80,.45);display:none;align-items:center;justify-content:center;z-index:80;padding:24px;backdrop-filter:blur(3px)}
+.modal.on{display:flex}
+.sheet{background:#fff;border-radius:26px;padding:24px 20px 20px;width:100%;max-width:360px;text-align:center;animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
+.sheet .big{font-size:64px;line-height:1;margin-bottom:8px}
+.sheet h3{margin:0 0 4px;font-size:22px;color:var(--navy);font-weight:900}
+.sheet p{margin:0 0 16px;color:var(--muted);font-size:14px}
+.sheet .gift{display:flex;justify-content:center;gap:10px;margin-bottom:16px}
+.sheet .gift div{background:#F3F8FF;border-radius:14px;padding:10px 12px;font-weight:800;color:var(--navy);font-size:14px}
+.toast{position:fixed;left:50%;top:80px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;
+  font-size:13px;font-weight:600;z-index:90;display:none;box-shadow:var(--shadow);max-width:90%;text-align:center}
+.float{position:fixed;z-index:70;pointer-events:none;font-weight:900;font-size:16px;color:var(--leaf-dark);
+  text-shadow:0 1px 0 #fff;animation:up 1s ease-out forwards}
+@keyframes up{to{transform:translateY(-50px);opacity:0}}
+.fly{position:fixed;z-index:75;pointer-events:none;width:26px;height:26px;transition:transform .7s cubic-bezier(.5,-.3,.6,1),opacity .7s}
+.drop{position:absolute;width:10px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:linear-gradient(180deg,#8CC4FF,var(--brand));
+  animation:fall .9s ease-in forwards;z-index:3}
+@keyframes fall{from{transform:translateY(0);opacity:1}to{transform:translateY(170px);opacity:0}}
+.login{position:fixed;inset:0;z-index:100;background:linear-gradient(180deg,#DCEBFF,#F7FAFF);display:none;align-items:center;justify-content:center;padding:24px}
+.login.on{display:flex}
+.login .box{width:100%;max-width:380px;text-align:center}
+.login input{width:100%;padding:14px;border-radius:14px;border:1.5px solid var(--line);font-size:16px;margin-bottom:10px;font-family:inherit;outline:none;background:#fff;color:var(--ink)}
+.login input:focus{border-color:var(--brand)}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Header -->
+  <div class="top">
+    <div class="brand">
+      <svg viewBox="0 0 40 40"><path d="M20 4 L35 12 H5 Z" fill="#1677F2"/><rect x="5" y="13" width="30" height="3" rx="1" fill="#1677F2"/>
+        <rect x="9" y="18" width="4" height="12" rx="1" fill="#1677F2"/><rect x="18" y="18" width="4" height="12" rx="1" fill="#1677F2"/><rect x="27" y="18" width="4" height="12" rx="1" fill="#1677F2"/>
+        <rect x="5" y="32" width="30" height="3" rx="1" fill="#1677F2"/></svg>
+      <div>MEEY FINANCE<small id="hello">Xin chào!</small></div>
+    </div>
+    <div class="chips">
+      <div class="chip"><i class="ic-fire">🔥</i><span id="cStreak">0</span></div>
+      <div class="chip"><i class="ic-coin">₫</i><span id="cCoins">0</span></div>
+    </div>
+  </div>
+
+  <div class="views">
+    <!-- ===== CÂY ===== -->
+    <section class="view on" id="vTree">
+      <div class="scene" id="scene">
+        <div class="lvl"><b id="lvName">Hạt giống</b><span id="lvNo">Cấp 1/7</span></div>
+        <div class="slot"><b id="slotName">Nước buổi sáng</b><span id="slotInfo">—</span></div>
+        <svg id="tree" viewBox="0 0 360 380"></svg>
+        <div class="xpbar"><div class="row"><span>Phát triển</span><span id="xpText">0/50</span></div><div class="bar"><i id="xpBar"></i></div></div>
+      </div>
+      <div class="actions">
+        <button class="act" id="aWater"><span class="badge" id="bWater">0</span>
+          <span class="ico water"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 7.2 6 10.5A6 6 0 0 1 6 13.5C6 10.2 9 7 12 3z" fill="#1677F2"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></span>
+          Tưới cây<small>+10 phát triển</small></button>
+        <button class="act" id="aFert"><span class="badge" id="bFert" style="background:var(--leaf)">0</span>
+          <span class="ico fert"><svg viewBox="0 0 24 24"><path d="M12 21V11" stroke="#1E8C5C" stroke-width="2" stroke-linecap="round"/><path d="M12 12c0-4 3-7 7-7 0 4-3 7-7 7zM12 14c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5z" fill="#2FB37A"/></svg></span>
+          Bón phân<small>+40 phát triển</small></button>
+        <button class="act" id="aHarv"><span class="badge" id="bFruit" style="background:var(--gold);color:#5A3A00">0</span>
+          <span class="ico harv"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#F7B500"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#FFE08A" stroke-width="1.5"/><text x="12" y="15.5" text-anchor="middle" font-size="9" font-weight="900" fill="#7A4E00">₫</text></svg></span>
+          Hái lộc<small>Chạm quả trên cây</small></button>
+      </div>
+      <div class="card">
+        <div class="h">Bạn bè <span style="text-transform:none;letter-spacing:0;font-weight:600">Tưới hộ: +5 xu mỗi người</span></div>
+        <div id="friends"></div>
+      </div>
+    </section>
+
+    <!-- ===== HỨNG TIỀN ===== -->
+    <section class="view" id="vGame">
+      <div class="game-hero">
+        <div class="em">💰</div>
+        <h2>Hứng Tiền</h2>
+        <p>60 giây · Đổi điểm lấy nước & điểm giải đấu</p>
+        <div class="chal"><span class="ci" id="gIcon">⚡</span><div><b id="gName">-</b><small id="gDesc">-</small></div></div>
+        <button class="btn gold" id="btnPlay">▶ Chơi ngay</button>
+      </div>
+      <div class="card">
+        <div class="h">Thành tích hôm nay</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center">
+          <div><div class="title" id="gBest" style="font-size:20px">0</div><p class="sub">Kỷ lục</p></div>
+          <div><div class="title" id="gPlays" style="font-size:20px">0</div><p class="sub">Lượt chơi</p></div>
+          <div><div class="title" id="gEarn" style="font-size:20px">0</div><p class="sub">Nước đã nhận</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="h">Quy đổi phần thưởng</div>
+        <div class="item"><div class="av" style="background:var(--brand)">💧</div><div class="tx"><b>Mỗi 200 điểm</b><small>Nhận 1 giọt nước tưới cây</small></div></div>
+        <div class="item"><div class="av" style="background:var(--navy)">🏆</div><div class="tx"><b>Mỗi 20 điểm</b><small>Nhận 1 điểm giải đấu tuần</small></div></div>
+        <div class="item"><div class="av" style="background:var(--gold)">🪙</div><div class="tx"><b>Vật phẩm</b><small>🪙 +10 · 💵 +20 · 💰 +50 · 💣 mất mạng · 🧾 -20 · 🧲 hút tiền · ⚡ x2</small></div></div>
+      </div>
+    </section>
+
+    <!-- ===== GIẢI ĐẤU ===== -->
+    <section class="view" id="vLeague">
+      <div class="league-hero">
+        <div class="t">GIẢI ĐẤU TUẦN · NHÓM 30 NGƯỜI</div>
+        <div class="n" id="lgTier">Hạng Bạc</div>
+        <div class="meta"><div><b id="lgRank">#–</b>Thứ hạng</div><div><b id="lgPts">0</b>Điểm tuần</div><div><b id="lgEnd">–</b>Kết thúc</div></div>
+      </div>
+      <div class="tiers" id="tiers"></div>
+      <div class="card" style="padding:8px 8px 10px">
+        <div class="seg" style="margin:6px 6px 8px"><button class="on" data-lg="group">Nhóm của bạn</button><button data-lg="friends">Bạn bè</button></div>
+        <div id="lgList"></div>
+      </div>
+      <div class="card">
+        <div class="h">Cách kiếm điểm</div>
+        <div class="item"><div class="av" style="background:var(--brand)">💧</div><div class="tx"><b>Tưới cây / bón phân</b><small>+5 / +20 điểm</small></div></div>
+        <div class="item"><div class="av" style="background:var(--gold)">🪙</div><div class="tx"><b>Hái lộc</b><small>+3 điểm mỗi quả</small></div></div>
+        <div class="item"><div class="av" style="background:var(--navy)">🎮</div><div class="tx"><b>Hứng Tiền</b><small>1 điểm cho mỗi 20 điểm game</small></div></div>
+        <div class="item"><div class="av" style="background:var(--leaf)">🤝</div><div class="tx"><b>Tưới hộ bạn bè</b><small>+2 điểm mỗi người</small></div></div>
+      </div>
+    </section>
+
+    <!-- ===== NHIỆM VỤ ===== -->
+    <section class="view" id="vTask">
+      <div class="card">
+        <div class="h">Điểm danh 7 ngày <span id="stTxt" style="text-transform:none;letter-spacing:0;color:var(--brand)"></span></div>
+        <div class="streak" id="streak"></div>
+        <button class="btn" id="btnCheck">Điểm danh hôm nay</button>
+      </div>
+      <div class="card">
+        <div class="h">Nhiệm vụ trong ngày</div>
+        <div id="tasks"></div>
+      </div>
+      <div class="card">
+        <div class="h">Nhiệm vụ cùng Meey Finance</div>
+        <div id="bizTasks"></div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="nav">
+    <button class="on" data-v="vTree"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22v-8"/><path d="M12 14a6 6 0 1 0-6-6c0 1 .2 1.8.6 2.6A5 5 0 0 0 12 14zm0 0a5 5 0 0 0 5.4-3.4"/></svg>Cây</button>
+    <button data-v="vGame"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="12" rx="4"/><path d="M7 11v4M5 13h4"/><circle cx="16" cy="12" r="1" fill="currentColor"/><circle cx="18" cy="14" r="1" fill="currentColor"/></svg>Hứng Tiền</button>
+    <button data-v="vLeague"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a3 3 0 0 1-3 4M7 5H4a3 3 0 0 0 3 4"/></svg>Giải đấu</button>
+    <button data-v="vTask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M9 3v3M15 3v3M8 12l2.5 2.5L16 9"/></svg>Nhiệm vụ<span class="dot" id="taskDot"></span></button>
+  </nav>
+</div>
+
+<!-- Game -->
+<div id="gameWrap">
+  <canvas id="cv"></canvas>
+  <div class="hud">
+    <div class="p" id="hLives">❤️❤️❤️</div>
+    <div><div class="sc" id="hScore">0</div><div class="cb" id="hCombo"></div></div>
+    <div style="display:flex;gap:6px;align-items:center"><div class="p" id="hTime">60</div><button id="btnPause">❚❚</button></div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal"><div class="sheet">
+  <div class="big" id="mIcon">🎉</div><h3 id="mTitle"></h3><p id="mText"></p><div class="gift" id="mGift"></div>
+  <button class="btn" id="mBtn">Tuyệt vời</button>
+</div></div>
+
+<!-- Login -->
+<div class="login" id="login"><div class="box">
+  <svg viewBox="0 0 40 40" width="64" height="64"><path d="M20 4 L35 12 H5 Z" fill="#1677F2"/><rect x="5" y="13" width="30" height="3" rx="1" fill="#1677F2"/><rect x="9" y="18" width="4" height="12" rx="1" fill="#1677F2"/><rect x="18" y="18" width="4" height="12" rx="1" fill="#1677F2"/><rect x="27" y="18" width="4" height="12" rx="1" fill="#1677F2"/><rect x="5" y="32" width="30" height="3" rx="1" fill="#1677F2"/></svg>
+  <div class="title" style="font-size:28px">Cây Tài Lộc</div>
+  <p class="sub" style="margin-bottom:20px">Liên kết tài khoản Meey Finance để bắt đầu trồng cây</p>
+  <input id="inPhone" inputmode="tel" placeholder="Số điện thoại">
+  <input id="inName" placeholder="Tên hiển thị" maxlength="18">
+  <button class="btn" id="btnLogin">Liên kết & Nhận hạt giống</button>
+  <p class="sub" style="margin-top:12px;font-size:11px">Bản demo · Bản chính thức tự đăng nhập qua token từ app</p>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+"use strict";
+/* ================= Tiện ích ================= */
+const $ = id => document.getElementById(id);
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem("ctl_" + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("ctl_" + k, JSON.stringify(v)); } catch {} }
+};
+const hashStr = s => { let h = 1779033703 ^ s.length; for (let i = 0; i < s.length; i++) { h = Math.imul(h ^ s.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; } return h >>> 0; };
+const rng = seed => { let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+const fmt = n => Math.round(n).toLocaleString("vi-VN");
+const now = new Date();
+const pad = n => String(n).padStart(2, "0");
+const dKey = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const TODAY = dKey(now);
+const monday = (() => { const d = new Date(now); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d; })();
+const WEEK = dKey(monday);
+const daySeed = hashStr("ctl-" + TODAY);
+function toast(m) { const t = $("toast"); t.textContent = m; t.style.display = "block"; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = "none", 2200); }
+function vib(p) { try { navigator.vibrate && navigator.vibrate(p); } catch {} }
+function floatText(x, y, txt, color) { const e = document.createElement("div"); e.className = "float"; e.textContent = txt; e.style.left = (x - 20) + "px"; e.style.top = (y - 10) + "px"; if (color) e.style.color = color; document.body.appendChild(e); setTimeout(() => e.remove(), 1000); }
+
+/* ================= Cầu nối app (WebView / Telegram) ================= */
+const Bridge = {
+  post(type, data) {
+    const msg = JSON.stringify({ source: "caytailoc", type, data });
+    try { window.ReactNativeWebView && window.ReactNativeWebView.postMessage(msg); } catch {}
+    try { window.webkit && window.webkit.messageHandlers.meey && window.webkit.messageHandlers.meey.postMessage(msg); } catch {}
+    try { window.MeeyApp && window.MeeyApp.postMessage && window.MeeyApp.postMessage(msg); } catch {}
+    try { window.parent !== window && window.parent.postMessage(msg, "*"); } catch {}
+  },
+  autoUser() {
+    const q = new URLSearchParams(location.search);
+    if (q.get("token")) return { id: "meey_" + hashStr(q.get("token")), name: q.get("name") || "Khách Meey" };
+    try { const u = window.Telegram.WebApp.initDataUnsafe.user; if (u) { window.Telegram.WebApp.ready(); window.Telegram.WebApp.expand(); return { id: "tg_" + u.id, name: u.first_name }; } } catch {}
+    return null;
+  }
+};
+
+/* ================= Trạng thái ================= */
+const DEF = { coins: 0, water: 5, fert: 1, xp: 0, fruits: [0, 3, 5], lastFruit: Date.now(), streak: 0, lastCheck: "", weekKey: WEEK, weekPts: 0,
+  day: { key: TODAY, slots: [], watered: 0, harvested: 0, plays: 0, best: 0, earnWater: 0, friends: [], tasks: [] }, claimedMax: false };
+let user = LS.get("user", null) || Bridge.autoUser();
+let S = Object.assign({}, DEF, LS.get("state", {}));
+if (!S.day || S.day.key !== TODAY) S.day = Object.assign({}, DEF.day, { key: TODAY });
+if (S.weekKey !== WEEK) { S.weekKey = WEEK; S.weekPts = 0; }
+const save = () => LS.set("state", S);
+
+/* ================= Cấp cây ================= */
+const LEVELS = [
+  { xp: 0, name: "Hạt giống" }, { xp: 50, name: "Nảy mầm" }, { xp: 150, name: "Cây non" }, { xp: 300, name: "Cây nhỏ" },
+  { xp: 500, name: "Cây trưởng thành" }, { xp: 800, name: "Cây sai lộc" }, { xp: 1200, name: "Cây Tài Lộc nở hoa" }
+];
+const levelOf = xp => { let l = 0; LEVELS.forEach((L, i) => { if (xp >= L.xp) l = i; }); return l; };
+const MAX_FRUIT = lv => lv < 2 ? 0 : Math.min(8, lv + 1);
+const FRUIT_EVERY = 15 * 60 * 1000; // 15 phút / quả
+
+/* ================= Vẽ cây (SVG) ================= */
+// Tán lá: nhiều cụm tròn nhỏ chồng lớp trong 1 hình elip → tán cây mềm mại
+const CANOPY = (() => {
+  const r = rng(7), out = [];
+  for (let i = 0; i < 34; i++) {
+    const a = r() * Math.PI * 2, d = Math.sqrt(r()) * .82;
+    out.push([Math.cos(a) * d * 112, -178 + Math.sin(a) * d * 80, 24 + r() * 16]);
+  }
+  return out.sort((p, q) => p[1] - q[1]);
+})();
+const FOLIAGE = CANOPY;
+const ANCHORS = [[-70, -165], [62, -180], [-28, -128], [34, -122], [0, -225], [-92, -200], [88, -150], [-8, -175]];
+const SCALE = [0, 0, .45, .6, .74, .86, .94];
+function treeSVG(lv, fruits) {
+  const s = SCALE[lv];
+  let g = `<defs>
+    <linearGradient id="pot" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3B95FF"/><stop offset="1" stop-color="#0B57C9"/></linearGradient>
+    <linearGradient id="trunk" x1="0" x2="1"><stop offset="0" stop-color="#8A5A3C"/><stop offset="1" stop-color="#6B4129"/></linearGradient>
+    <radialGradient id="lf1" cx=".35" cy=".3"><stop offset="0" stop-color="#7EE0AE"/><stop offset=".6" stop-color="#2FB37A"/><stop offset="1" stop-color="#1E8C5C"/></radialGradient>
+    <radialGradient id="lf2" cx=".35" cy=".3"><stop offset="0" stop-color="#9BEAC0"/><stop offset=".6" stop-color="#43C489"/><stop offset="1" stop-color="#249968"/></radialGradient>
+    <radialGradient id="coin" cx=".35" cy=".3"><stop offset="0" stop-color="#FFF0B0"/><stop offset=".5" stop-color="#FFD25A"/><stop offset="1" stop-color="#E39E00"/></radialGradient>
+  </defs>`;
+  // mây
+  g += `<g class="cloud"><ellipse cx="40" cy="70" rx="34" ry="12" fill="#fff"/><ellipse cx="60" cy="62" rx="22" ry="14" fill="#fff"/></g>`;
+  g += `<g class="cloud" style="animation-duration:42s;animation-delay:-20s"><ellipse cx="0" cy="40" rx="26" ry="9" fill="#fff" opacity=".8"/><ellipse cx="16" cy="34" rx="16" ry="10" fill="#fff" opacity=".8"/></g>`;
+  // bóng đất
+  g += `<ellipse cx="180" cy="362" rx="110" ry="12" fill="#0B57C9" opacity=".10"/>`;
+  g += `<g class="sway">`;
+  if (lv === 0) {
+    g += `<ellipse cx="180" cy="298" rx="58" ry="12" fill="#7A5236"/><ellipse cx="180" cy="294" rx="50" ry="8" fill="#93664A"/>
+          <ellipse cx="180" cy="288" rx="11" ry="8" fill="#C9935F"/><path d="M180 281c2-6 6-9 10-10" stroke="#2FB37A" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  } else if (lv === 1) {
+    g += `<ellipse cx="180" cy="298" rx="58" ry="12" fill="#7A5236"/><ellipse cx="180" cy="294" rx="50" ry="8" fill="#93664A"/>
+          <path d="M180 295 V240" stroke="#2FB37A" stroke-width="5" stroke-linecap="round"/>
+          <path d="M180 252c-6-22-26-30-44-26 4 20 22 30 44 26z" fill="url(#lf1)"/><path d="M180 244c6-24 28-32 46-27-4 21-24 31-46 27z" fill="url(#lf2)"/>`;
+  } else {
+    const top = 300 - 150 * s, tw = 9 + 5 * s;
+    g += `<path d="M${180 - tw} 302 C${180 - tw + 2} ${top + 70} ${180 - 5} ${top + 30} ${180 - 4} ${top} L${180 + 4} ${top} C${180 + 5} ${top + 30} ${180 + tw - 2} ${top + 70} ${180 + tw} 302 Z" fill="url(#trunk)"/>`;
+    g += `<path d="M179 ${top + 55 * s} C160 ${top + 40 * s} 148 ${top + 20 * s} 136 ${top - 5 * s}" stroke="#7A4A30" stroke-width="${6 * s + 1}" fill="none" stroke-linecap="round"/>`;
+    g += `<path d="M181 ${top + 45 * s} C200 ${top + 30 * s} 214 ${top + 10 * s} 226 ${top - 12 * s}" stroke="#7A4A30" stroke-width="${6 * s + 1}" fill="none" stroke-linecap="round"/>`;
+    const P = (x, y) => [(180 + x * s).toFixed(1), (300 + y * s).toFixed(1)];
+    // lớp bóng (tối) → lớp chính → điểm sáng
+    CANOPY.forEach(([x, y, r]) => { const [cx, cy] = P(x, y + 7); g += `<circle cx="${cx}" cy="${cy}" r="${(r * s).toFixed(1)}" fill="#17784E"/>`; });
+    CANOPY.forEach(([x, y, r], i) => { const [cx, cy] = P(x, y); g += `<circle cx="${cx}" cy="${cy}" r="${(r * s).toFixed(1)}" fill="url(#${i % 3 ? "lf1" : "lf2"})"/>`; });
+    CANOPY.forEach(([x, y, r], i) => { if (i % 3 === 0 && y < -170) { const [cx, cy] = P(x - r * .3, y - r * .35); g += `<ellipse cx="${cx}" cy="${cy}" rx="${(r * .38 * s).toFixed(1)}" ry="${(r * .22 * s).toFixed(1)}" fill="#fff" opacity=".22"/>`; } });
+    // hoa mai vàng
+    if (lv >= 5) {
+      const fr = rng(42), n = lv === 6 ? 22 : 10;
+      for (let i = 0; i < n; i++) {
+        const [x, y, r] = FOLIAGE[Math.floor(fr() * FOLIAGE.length)];
+        const a = fr() * 6.28, d = fr() * r * .85;
+        const cx = 180 + (x + Math.cos(a) * d) * s, cy = 300 + (y + Math.sin(a) * d) * s;
+        g += `<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)})">${[0, 72, 144, 216, 288].map(t => `<ellipse rx="3.4" ry="5.2" cy="-4.5" transform="rotate(${t})" fill="#FFD54A"/>`).join("")}<circle r="2.4" fill="#F28C00"/></g>`;
+      }
+    }
+  }
+  g += `</g>`;
+  // chậu
+  g += `<path d="M110 300 H250 L236 362 H124 Z" fill="url(#pot)"/><rect x="104" y="292" width="152" height="16" rx="8" fill="#1677F2"/>
+        <rect x="104" y="292" width="152" height="6" rx="3" fill="#5AA8FF" opacity=".6"/>
+        <g transform="translate(160 316) scale(.55)" fill="#fff"><path d="M20 4 L35 12 H5 Z"/><rect x="5" y="13" width="30" height="3" rx="1"/><rect x="9" y="18" width="4" height="12" rx="1"/><rect x="18" y="18" width="4" height="12" rx="1"/><rect x="27" y="18" width="4" height="12" rx="1"/><rect x="5" y="32" width="30" height="3" rx="1"/></g>
+        <text x="180" y="352" text-anchor="middle" font-size="10" font-weight="900" fill="#fff" letter-spacing="1.5" font-family="Be Vietnam Pro,sans-serif">MEEY</text>`;
+  // quả lộc
+  g += `<g id="fruits">`;
+  fruits.forEach(i => {
+    const [x, y] = ANCHORS[i];
+    g += `<g class="fruit" data-i="${i}" transform="translate(${180 + x * s} ${300 + y * s})"><g>
+      <line x1="0" y1="-16" x2="0" y2="-11" stroke="#1E8C5C" stroke-width="2"/>
+      <circle r="12" fill="url(#coin)" stroke="#C98A00" stroke-width="1.2"/><circle r="8" fill="none" stroke="#FFF3C4" stroke-width="1.2"/>
+      <text y="4" text-anchor="middle" font-size="11" font-weight="900" fill="#8A5A00" font-family="sans-serif">₫</text></g></g>`;
+  });
+  return g + `</g>`;
+}
+
+/* ================= Khung giờ nhận nước ================= */
+const SLOTS = [{ n: "Nước buổi sáng", f: 6, t: 12 }, { n: "Nước buổi trưa", f: 12, t: 18 }, { n: "Nước buổi tối", f: 18, t: 24 }];
+function currentSlot() { const h = new Date().getHours(); return SLOTS.findIndex(s => h >= s.f && h < s.t); }
+
+/* ================= Render ================= */
+function grantFruits() {
+  const lv = levelOf(S.xp), max = MAX_FRUIT(lv);
+  const add = Math.floor((Date.now() - S.lastFruit) / FRUIT_EVERY);
+  if (add > 0) { S.lastFruit += add * FRUIT_EVERY; for (let k = 0; k < add && S.fruits.length < max; k++) { const free = [...Array(8).keys()].filter(i => !S.fruits.includes(i)); S.fruits.push(free[Math.floor(Math.random() * free.length)]); } }
+  S.fruits = S.fruits.filter(i => i < 8).slice(0, max);
+}
+function renderTree() {
+  grantFruits();
+  const lv = levelOf(S.xp), L = LEVELS[lv], N = LEVELS[lv + 1];
+  $("tree").innerHTML = treeSVG(lv, S.fruits);
+  $("lvName").textContent = L.name; $("lvNo").textContent = `Cấp ${lv + 1}/7`;
+  if (N) { $("xpText").textContent = `${S.xp - L.xp}/${N.xp - L.xp}`; $("xpBar").style.width = ((S.xp - L.xp) / (N.xp - L.xp) * 100) + "%"; }
+  else { $("xpText").textContent = "Tối đa"; $("xpBar").style.width = "100%"; }
+  $("bWater").textContent = S.water; $("bFert").textContent = S.fert; $("bFruit").textContent = S.fruits.length;
+  $("tree").querySelectorAll(".fruit").forEach(f => f.addEventListener("pointerdown", e => { e.stopPropagation(); harvest(+f.dataset.i, f); }));
+  const ci = currentSlot();
+  if (ci >= 0 && !S.day.slots.includes(ci)) {
+    $("slotName").textContent = SLOTS[ci].n; $("slotInfo").innerHTML = `<button class="btn sm" id="btnSlot" style="margin-top:4px">Nhận 💧5</button>`;
+    $("btnSlot").onclick = () => { S.day.slots.push(ci); S.water += 5; save(); toast("Đã nhận 5 giọt nước 💧"); renderAll(); };
+  } else {
+    const h = new Date().getHours(), next = SLOTS.find(s => s.f > h) || SLOTS[0];
+    $("slotName").textContent = next.n; $("slotInfo").textContent = `Mở lúc ${pad(next.f)}:00`;
+  }
+}
+function renderHeader() {
+  $("cCoins").textContent = fmt(S.coins); $("cStreak").textContent = S.streak;
+  $("hello").textContent = user ? "Xin chào, " + user.name : "Xin chào!";
+  $("taskDot").style.display = S.lastCheck === TODAY ? "none" : "block";
+}
+function renderAll() { renderHeader(); renderTree(); renderFriends(); save(); }
+
+/* ================= Hành động cây ================= */
+function addXP(n, pts) {
+  const before = levelOf(S.xp); S.xp += n; S.weekPts += pts || 0;
+  const after = levelOf(S.xp);
+  if (after > before) setTimeout(() => levelUp(after), 500);
+}
+function sceneRect() { return $("tree").getBoundingClientRect(); }
+function rainDrops() {
+  const sc = $("scene"), w = sc.clientWidth;
+  for (let i = 0; i < 9; i++) { const d = document.createElement("div"); d.className = "drop"; d.style.left = (w * .3 + Math.random() * w * .4) + "px"; d.style.top = (40 + Math.random() * 30) + "px"; d.style.animationDelay = (i * 0.06) + "s"; sc.appendChild(d); setTimeout(() => d.remove(), 1300); }
+}
+$("aWater").onclick = () => {
+  if (S.water <= 0) return toast("Hết nước! Chơi Hứng Tiền hoặc chờ khung giờ tiếp theo 💧");
+  S.water--; S.day.watered++; addXP(10, 5); rainDrops(); vib(15);
+  const r = sceneRect(); floatText(r.left + r.width / 2, r.top + r.height * .45, "+10 🌱");
+  setTimeout(renderAll, 350);
+};
+$("aFert").onclick = () => {
+  if (S.fert <= 0) return toast("Hết phân bón! Hoàn thành nhiệm vụ Meey để nhận thêm 🌿");
+  S.fert--; addXP(40, 20); vib(25);
+  const r = sceneRect(); floatText(r.left + r.width / 2, r.top + r.height * .45, "+40 🌿");
+  renderAll();
+};
+$("aHarv").onclick = () => {
+  if (!S.fruits.length) { const m = Math.ceil((FRUIT_EVERY - (Date.now() - S.lastFruit)) / 60000); return toast(levelOf(S.xp) < 2 ? "Cây đạt cấp 3 sẽ bắt đầu ra lộc 🌱" : `Quả lộc tiếp theo sau ${m} phút`); }
+  const f = $("tree").querySelector(".fruit"); harvest(+f.dataset.i, f);
+};
+function harvest(i, el) {
+  if (!S.fruits.includes(i)) return;
+  const lv = levelOf(S.xp), val = Math.round((10 + Math.random() * 30) * (1 + lv * .25));
+  S.fruits = S.fruits.filter(x => x !== i); S.coins += val; S.weekPts += 3; S.day.harvested++;
+  const r = el.getBoundingClientRect(), target = document.querySelector(".ic-coin").getBoundingClientRect();
+  const c = document.createElement("div"); c.className = "fly";
+  c.innerHTML = `<svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="12" r="11" fill="#F7B500" stroke="#C98A00"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="900" fill="#7A4E00">₫</text></svg>`;
+  c.style.left = (r.left + r.width / 2 - 13) + "px"; c.style.top = (r.top + r.height / 2 - 13) + "px"; document.body.appendChild(c);
+  requestAnimationFrame(() => { c.style.transform = `translate(${target.left - r.left - r.width / 2 + 13}px,${target.top - r.top - r.height / 2 + 13}px) scale(.7)`; c.style.opacity = ".3"; });
+  setTimeout(() => { c.remove(); renderHeader(); }, 720);
+  floatText(r.left, r.top, "+" + val + " xu", "#C98A00"); vib(20);
+  if (!S.fruits.length || S.fruits.length === MAX_FRUIT(lv) - 1) S.lastFruit = Math.max(S.lastFruit, Date.now() - FRUIT_EVERY + 60000);
+  save(); renderTree();
+}
+function levelUp(lv) {
+  const gift = { coins: 100 * lv, water: 3 + lv, fert: lv >= 3 ? 1 : 0 };
+  S.coins += gift.coins; S.water += gift.water; S.fert += gift.fert; save();
+  modal(lv === 6 ? "🌸" : "🌳", "Lên cấp " + (lv + 1) + "!", lv === 6 ? "Cây Tài Lộc đã nở hoa! Bạn nhận phần quà đặc biệt từ Meey Finance." : `Cây của bạn đã thành "${LEVELS[lv].name}"`,
+    [`🪙 ${gift.coins}`, `💧 ${gift.water}`].concat(gift.fert ? [`🌿 ${gift.fert}`] : []));
+  Bridge.post("level_up", { userId: user && user.id, level: lv + 1 });
+  renderAll();
+}
+function modal(icon, title, text, gifts, btn) {
+  $("mIcon").textContent = icon; $("mTitle").textContent = title; $("mText").textContent = text;
+  $("mGift").innerHTML = (gifts || []).map(g => `<div>${g}</div>`).join(""); $("mBtn").textContent = btn || "Tuyệt vời";
+  $("modal").classList.add("on"); vib([30, 40, 30]);
+}
+$("mBtn").onclick = () => $("modal").classList.remove("on");
+
+/* ================= Bạn bè ================= */
+const COLORS = ["#1677F2", "#2FB37A", "#F7B500", "#7B61FF", "#F0506E", "#0A2350", "#14B8C4", "#FF8A3D"];
+const NAMES = ["Minh Anh", "Tuấn Kiệt", "Thảo Vy", "Quốc Bảo", "Ngọc Hân", "Gia Huy", "Bảo Trâm", "Đức Thắng", "Khánh Linh", "Phương Nam", "Hải Yến", "Hoàng Long",
+  "Mai Chi", "Thanh Tùng", "Lan Anh", "Việt Hoàng", "Thu Trang", "Minh Khôi", "Ngọc Ánh", "Trung Kiên", "Hồng Nhung", "Đăng Khoa", "Thùy Linh", "Anh Tuấn",
+  "Bích Ngọc", "Quang Huy", "Yến Nhi", "Tiến Đạt", "Phương Thảo"];
+const FRIENDS = NAMES.slice(0, 6).map((n, i) => ({ id: i, name: n, lv: 2 + (hashStr(n) % 5), color: COLORS[i % COLORS.length] }));
+function renderFriends() {
+  $("friends").innerHTML = FRIENDS.map(f => {
+    const done = S.day.friends.includes(f.id);
+    return `<div class="item"><div class="av" style="background:${f.color}">${f.name[0]}</div><div class="tx"><b>${f.name}</b><small>${LEVELS[f.lv].name} · Cấp ${f.lv + 1}</small></div>
+      <button class="btn sm ${done ? "ghost" : ""}" data-f="${f.id}" ${done ? "disabled" : ""}>${done ? "Đã tưới ✓" : "💧 Tưới hộ"}</button></div>`;
+  }).join("");
+  $("friends").querySelectorAll("[data-f]").forEach(b => b.onclick = () => {
+    const id = +b.dataset.f; if (S.day.friends.includes(id)) return;
+    S.day.friends.push(id); S.coins += 5; S.weekPts += 2; save(); const r = b.getBoundingClientRect(); floatText(r.left, r.top, "+5 xu", "#C98A00"); renderHeader(); renderFriends();
+  });
+}
+
+/* ================= Giải đấu ================= */
+const TIERS = [{ n: "Đồng", c: "#C98A5A" }, { n: "Bạc", c: "#9AA8C2" }, { n: "Vàng", c: "#F7B500" }, { n: "Bạch Kim", c: "#14B8C4" }, { n: "Kim Cương", c: "#1677F2" }];
+const myTier = 1;
+function weekProgress() { return Math.min(1, (Date.now() - monday.getTime()) / (7 * 864e5)); }
+function leagueList(kind) {
+  const r = rng(hashStr("lg" + WEEK + (kind || ""))), p = weekProgress();
+  const src = kind === "friends" ? FRIENDS.map(f => f.name) : NAMES;
+  const list = src.map((n, i) => ({ name: n, pts: Math.round((150 + r() * 1100) * (0.15 + p * 0.85)), color: COLORS[i % COLORS.length] }));
+  list.push({ name: (user ? user.name : "Bạn") + " (bạn)", pts: S.weekPts, me: true, color: "#1677F2" });
+  return list.sort((a, b) => b.pts - a.pts);
+}
+let lgKind = "group";
+function renderLeague() {
+  const list = leagueList(lgKind === "friends" ? "friends" : ""), my = list.findIndex(e => e.me) + 1;
+  $("lgTier").textContent = "Hạng " + TIERS[myTier].n; $("lgPts").textContent = fmt(S.weekPts); $("lgRank").textContent = "#" + my;
+  const end = new Date(monday); end.setDate(end.getDate() + 7); const ms = end - Date.now();
+  $("lgEnd").textContent = Math.floor(ms / 864e5) + "n " + Math.floor(ms % 864e5 / 36e5) + "g";
+  $("tiers").innerHTML = TIERS.map((t, i) => `<div class="tier ${i === myTier ? "on" : ""}"><div class="gem" style="background:${t.c}"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 3h12l4 6-10 12L2 9z" fill="#fff" opacity=".9"/><path d="M2 9h20M9 3l3 18 3-18" stroke="${t.c}" stroke-width="1.2" fill="none"/></svg></div>${t.n}</div>`).join("");
+  let html = "";
+  list.forEach((e, i) => {
+    const n = i + 1, grp = lgKind === "group";
+    if (grp && n === 1) html += `<div class="zone up">▲ Khu thăng hạng</div>`;
+    if (grp && n === 6) html += `<div class="zone" style="color:var(--muted)">Khu an toàn</div>`;
+    if (grp && n === list.length - 4) html += `<div class="zone down">▼ Khu xuống hạng</div>`;
+    const cls = [e.me ? "me" : "", grp && n <= 5 ? "up" : "", grp && n > list.length - 5 ? "down" : ""].join(" ");
+    html += `<div class="rank ${cls}"><span class="no">${n <= 3 ? ["🥇", "🥈", "🥉"][n - 1] : n}</span><span class="mini-av" style="background:${e.color}">${e.name[0]}</span><span class="nm">${e.name}</span><span class="pt">${fmt(e.pts)}</span></div>`;
+  });
+  $("lgList").innerHTML = html;
+}
+document.querySelectorAll("[data-lg]").forEach(b => b.onclick = () => { lgKind = b.dataset.lg; document.querySelectorAll("[data-lg]").forEach(x => x.classList.toggle("on", x === b)); renderLeague(); });
+
+/* ================= Nhiệm vụ & điểm danh ================= */
+const STREAK_GIFTS = ["💧3", "🪙50", "💧5", "🌿1", "🪙100", "💧8", "🎁"];
+function renderTasks() {
+  const checked = S.lastCheck === TODAY;
+  const pos = checked ? ((S.streak - 1) % 7) : (S.streak % 7);
+  $("streak").innerHTML = STREAK_GIFTS.map((g, i) => {
+    const done = i < pos || (checked && i === pos), today = i === pos;
+    return `<div class="day ${done ? "done" : ""} ${today ? "today" : ""} ${i === 6 && !done ? "big" : ""}">N${i + 1}<span class="e">${done ? "✅" : g.slice(0, 2)}</span>${g.slice(2) || "Rương"}</div>`;
+  }).join("");
+  $("stTxt").textContent = S.streak ? `Chuỗi ${S.streak} ngày 🔥` : "";
+  $("btnCheck").disabled = checked; $("btnCheck").textContent = checked ? "Đã điểm danh hôm nay ✓" : "Điểm danh hôm nay";
+  const T = [
+    { id: "w3", t: "Tưới cây 3 lần", v: S.day.watered, n: 3, g: "🪙 30", fn: () => S.coins += 30 },
+    { id: "h3", t: "Hái 3 quả lộc", v: S.day.harvested, n: 3, g: "💧 3", fn: () => S.water += 3 },
+    { id: "p1", t: "Chơi Hứng Tiền 1 ván", v: S.day.plays, n: 1, g: "🌿 1", fn: () => S.fert += 1 },
+    { id: "f3", t: "Tưới hộ 3 bạn bè", v: S.day.friends.length, n: 3, g: "🪙 40", fn: () => S.coins += 40 }
+  ];
+  $("tasks").innerHTML = T.map(t => {
+    const done = S.day.tasks.includes(t.id), can = t.v >= t.n && !done;
+    return `<div class="item"><div class="tx"><b>${t.t}</b><small>${Math.min(t.v, t.n)}/${t.n}</small></div><span class="reward">${t.g}</span>
+      <button class="btn sm ${done ? "ghost" : ""}" data-t="${t.id}" ${can ? "" : "disabled"}>${done ? "✓" : "Nhận"}</button></div>`;
+  }).join("");
+  $("tasks").querySelectorAll("[data-t]").forEach(b => b.onclick = () => { const t = T.find(x => x.id === b.dataset.t); S.day.tasks.push(t.id); t.fn(); save(); toast("Đã nhận " + t.g); renderHeader(); renderTasks(); });
+  const B = [
+    { id: "b1", ic: "💳", t: "Thanh toán hóa đơn qua Meey", s: "Điện, nước, internet...", g: "🌿 2", fn: () => S.fert += 2 },
+    { id: "b2", ic: "📈", t: "Khám phá sản phẩm tài chính", s: "Xem 1 gói tích lũy/vay", g: "💧 5", fn: () => S.water += 5 },
+    { id: "b3", ic: "👥", t: "Mời bạn mới tham gia", s: "Bạn nhận hạt giống quý", g: "🌱 +80", fn: () => addXP(80, 30) }
+  ];
+  $("bizTasks").innerHTML = B.map(t => {
+    const done = S.day.tasks.includes(t.id);
+    return `<div class="item"><div class="av" style="background:#EAF3FF;font-size:20px">${t.ic}</div><div class="tx"><b>${t.t}</b><small>${t.s}</small></div><span class="reward">${t.g}</span>
+      <button class="btn sm ${done ? "ghost" : ""}" data-b="${t.id}" ${done ? "disabled" : ""}>${done ? "✓" : "Làm"}</button></div>`;
+  }).join("");
+  $("bizTasks").querySelectorAll("[data-b]").forEach(b => b.onclick = () => {
+    const t = B.find(x => x.id === b.dataset.b); Bridge.post("open_feature", { task: t.id });
+    S.day.tasks.push(t.id); t.fn(); save(); toast("Demo: đã hoàn thành · nhận " + t.g); renderHeader(); renderTasks();
+  });
+}
+$("btnCheck").onclick = () => {
+  if (S.lastCheck === TODAY) return;
+  const y = new Date(now); y.setDate(y.getDate() - 1);
+  S.streak = S.lastCheck === dKey(y) ? S.streak + 1 : 1; S.lastCheck = TODAY;
+  const i = (S.streak - 1) % 7, g = STREAK_GIFTS[i];
+  if (i === 6) { S.coins += 300; S.water += 10; S.fert += 3; modal("🎁", "Rương 7 ngày!", "Cảm ơn bạn đã đồng hành cùng Meey Finance", ["🪙 300", "💧 10", "🌿 3"]); }
+  else { const n = +g.slice(2); if (g.startsWith("💧")) S.water += n; else if (g.startsWith("🪙")) S.coins += n; else S.fert += n; toast(`Điểm danh ngày ${i + 1}: nhận ${g}`); }
+  save(); renderHeader(); renderTasks(); renderTree();
+};
+
+/* ================= Điều hướng ================= */
+function go(v) {
+  document.querySelectorAll(".view").forEach(x => x.classList.toggle("on", x.id === v));
+  document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  if (v === "vLeague") renderLeague(); if (v === "vTask") renderTasks(); if (v === "vGame") renderGameTab(); if (v === "vTree") renderTree();
+}
+document.querySelectorAll(".nav button").forEach(b => b.onclick = () => go(b.dataset.v));
+
+/* ================= HỨNG TIỀN (mini game) ================= */
+const CH = [
+  { icon: "🧧", name: "Mưa Lì Xì", desc: "Lì xì rơi gấp 3 lần", lixi: 3 },
+  { icon: "💰", name: "Săn Vàng", desc: "Túi vàng x3 điểm", gold: true },
+  { icon: "⚡", name: "Tốc Độ", desc: "Mọi thứ rơi nhanh gấp đôi", speed: 1.8 },
+  { icon: "💣", name: "Bãi Mìn", desc: "Chỉ 1 mạng, bom dày đặc", lives: 1, bomb: 2.2 },
+  { icon: "🔥", name: "Combo Master", desc: "Hệ số combo tối đa x5", comboX: true },
+  { icon: "🌪️", name: "Gió Lốc", desc: "Tiền bay ngang khó đoán", wind: true },
+  { icon: "🐘", name: "Khổng Lồ", desc: "Vật phẩm to, rơi rất nhanh", size: 1.7, speed: 1.4 }
+];
+const chal = CH[now.getDay()];
+function renderGameTab() {
+  $("gIcon").textContent = chal.icon; $("gName").textContent = "Thử thách: " + chal.name; $("gDesc").textContent = chal.desc + " · cùng một màn cho mọi người";
+  $("gBest").textContent = fmt(S.day.best); $("gPlays").textContent = S.day.plays; $("gEarn").textContent = S.day.earnWater;
+}
+const cv = $("cv"), ctx = cv.getContext("2d"); let W = 0, H = 0, G = null, raf = 0, lastT = 0;
+function resize() { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); if (G && !G.over) draw(); }
+addEventListener("resize", resize); resize();
+const IT = { coin: { e: "🪙", p: 10, w: 34, good: 1 }, bill: { e: "💵", p: 20, w: 26, good: 1 }, bag: { e: "💰", p: 50, w: 10, good: 1 }, lixi: { e: "🧧", p: 0, w: 8, good: 1, rnd: 1 },
+  bomb: { e: "💣", w: 12, bad: "bomb" }, fake: { e: "🧾", p: -20, w: 8, bad: "fake" }, magnet: { e: "🧲", w: 1.2, pw: "magnet" }, x2: { e: "⚡", w: 1.2, pw: "x2" }, shield: { e: "🛡️", w: 1, pw: "shield" } };
+const SZ = 40 * (chal.size || 1);
+function startGame() {
+  const w = {}; for (const k in IT) w[k] = IT[k].w; if (chal.lixi) w.lixi *= 3; if (chal.bomb) w.bomb *= chal.bomb; if (chal.gold) w.bag *= 2.5;
+  const lives = chal.lives || 3;
+  G = { r: rng(daySeed), w, t: 60, sc: 0, cb: 0, mcb: 0, lives, ml: lives, items: [], fx: [], sp: .6, el: 0, px: W / 2, tx: W / 2, mag: 0, x2: 0, sh: 0, shake: 0, pause: false, over: false };
+  $("gameWrap").classList.add("on"); lastT = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+}
+function pick() { let s = 0; for (const k in G.w) s += G.w[k]; let x = G.r() * s; for (const k in G.w) { x -= G.w[k]; if (x <= 0) return k; } return "coin"; }
+function bk() { const bw = Math.min(124, W * .28); return { x: G.px - bw / 2, y: H - 120, w: bw, h: 60 }; }
+const mult = () => Math.min(chal.comboX ? 5 : 3, 1 + Math.floor(G.cb / 5) * (chal.comboX ? 1 : .5));
+function fx(x, y, t, c) { G.fx.push({ x, y, t, c, l: 1 }); }
+function hit(it) {
+  const t = it.t;
+  if (t.pw) { if (t.pw === "magnet") G.mag = 6; if (t.pw === "x2") G.x2 = 7; if (t.pw === "shield") G.sh = 1; fx(it.x, it.y, { magnet: "Nam châm!", x2: "x2 điểm!", shield: "Khiên!" }[t.pw], "#1677F2"); return; }
+  if (t.bad === "bomb") { if (G.sh) { G.sh = 0; fx(it.x, it.y, "Khiên đỡ!", "#1FB478"); return; } G.lives--; G.cb = 0; G.shake = .35; vib([50, 30, 50]); fx(it.x, it.y, "-1 ❤️", "#F0506E"); if (G.lives <= 0) end(); return; }
+  if (t.bad === "fake") { G.sc = Math.max(0, G.sc - 20); G.cb = 0; fx(it.x, it.y, "-20", "#F0506E"); return; }
+  let p = t.rnd ? 10 + Math.floor(G.r() * 8) * 10 : t.p; if (chal.gold) p = it.k === "bag" ? p * 3 : it.k === "lixi" ? p : 0;
+  if (p > 0) { G.cb++; G.mcb = Math.max(G.mcb, G.cb); }
+  p = Math.round(p * mult() * (G.x2 > 0 ? 2 : 1)); G.sc += p; fx(it.x, it.y, "+" + p, p >= 50 ? "#C98A00" : "#0B57C9");
+}
+function update(dt) {
+  G.el += dt; G.t -= dt; if (G.t <= 0) { G.t = 0; return end(); }
+  G.mag = Math.max(0, G.mag - dt); G.x2 = Math.max(0, G.x2 - dt); G.shake = Math.max(0, G.shake - dt);
+  G.px += (G.tx - G.px) * Math.min(1, dt * 18); G.sp -= dt;
+  if (G.sp <= 0) { const k = pick(); G.items.push({ k, t: IT[k], x: 30 + G.r() * (W - 60), y: -SZ, vy: (150 + G.el * 4 + G.r() * 90) * (chal.speed || 1), vx: 0, a: G.r() * 6, ph: G.r() * 6 }); G.sp = Math.max(.22, .62 - G.el * .006) / Math.sqrt(chal.speed || 1); }
+  const b = bk(), bc = b.x + b.w / 2;
+  for (let i = G.items.length - 1; i >= 0; i--) {
+    const it = G.items[i];
+    if (chal.wind) it.vx = Math.sin(G.el * 1.3 + it.ph) * 140;
+    if (G.mag > 0 && it.t.good && it.y > H * .25) it.vx = (bc - it.x) * 4;
+    it.x = Math.max(16, Math.min(W - 16, it.x + it.vx * dt)); it.y += it.vy * dt; it.a += dt;
+    const h = SZ * .4;
+    if (it.y + h > b.y && it.y - h < b.y + b.h * .6 && it.x > b.x - h * .5 && it.x < b.x + b.w + h * .5) { G.items.splice(i, 1); hit(it); if (G.over) return; continue; }
+    if (it.y - SZ > H) { if (it.t.good) G.cb = 0; G.items.splice(i, 1); }
+  }
+  for (let i = G.fx.length - 1; i >= 0; i--) { const f = G.fx[i]; f.l -= dt * 1.3; f.y -= 50 * dt; if (f.l <= 0) G.fx.splice(i, 1); }
+}
+function draw() {
+  ctx.save(); if (G.shake > 0) ctx.translate((Math.random() - .5) * 14 * G.shake, (Math.random() - .5) * 14 * G.shake);
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#BFDBFF"); g.addColorStop(.6, "#E6F1FF"); g.addColorStop(1, "#F7FAFF");
+  ctx.fillStyle = g; ctx.fillRect(-20, -20, W + 40, H + 40);
+  ctx.fillStyle = "rgba(255,255,255,.8)";
+  for (let i = 0; i < 4; i++) { const cx = ((i * 137 + G.el * (8 + i * 4)) % (W + 160)) - 80, cy = 90 + i * 110; ctx.beginPath(); ctx.ellipse(cx, cy, 46, 15, 0, 0, 7); ctx.ellipse(cx + 22, cy - 10, 26, 16, 0, 0, 7); ctx.fill(); }
+  ctx.fillStyle = "#CFE3FF"; ctx.fillRect(0, H - 56, W, 56); ctx.fillStyle = "#B7D5FF"; ctx.fillRect(0, H - 56, W, 4);
+  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = `${SZ}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`;
+  for (const it of G.items) { ctx.save(); ctx.translate(it.x, it.y); ctx.rotate(Math.sin(it.a) * .35); ctx.fillText(it.t.e, 0, 0); ctx.restore(); }
+  const b = bk();
+  if (G.mag > 0) { ctx.strokeStyle = "rgba(22,119,242,.45)"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(b.x + b.w / 2, b.y + 20, 72 + Math.sin(G.el * 10) * 6, Math.PI, 0); ctx.stroke(); }
+  if (G.sh) { ctx.strokeStyle = "rgba(31,180,120,.85)"; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(b.x + b.w / 2, b.y + 28, b.w / 2 + 12, 46, 0, 0, 7); ctx.stroke(); }
+  // ví Meey
+  ctx.fillStyle = "rgba(11,87,201,.15)"; ctx.beginPath(); ctx.ellipse(b.x + b.w / 2, b.y + b.h + 6, b.w / 2, 7, 0, 0, 7); ctx.fill();
+  const bg = ctx.createLinearGradient(0, b.y, 0, b.y + b.h); bg.addColorStop(0, "#3B95FF"); bg.addColorStop(1, "#0B57C9");
+  ctx.fillStyle = bg; ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.lineTo(b.x + b.w, b.y); ctx.lineTo(b.x + b.w - 12, b.y + b.h); ctx.lineTo(b.x + 12, b.y + b.h); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = "#0A2350"; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(b.x - 5, b.y - 7, b.w + 10, 12, 6) : ctx.rect(b.x - 5, b.y - 7, b.w + 10, 12); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.font = "800 13px 'Be Vietnam Pro',system-ui"; ctx.fillText("MEEY", b.x + b.w / 2, b.y + 34);
+  ctx.fillStyle = "rgba(255,255,255,.35)"; ctx.fillRect(b.x + 16, b.y + 12, b.w - 32, 3);
+  for (const f of G.fx) { ctx.globalAlpha = Math.max(0, f.l); ctx.font = "900 22px 'Be Vietnam Pro',system-ui"; ctx.lineWidth = 4; ctx.strokeStyle = "#fff"; ctx.strokeText(f.t, f.x, f.y); ctx.fillStyle = f.c; ctx.fillText(f.t, f.x, f.y); }
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = "rgba(11,87,201,.12)"; ctx.fillRect(0, H - 6, W, 6); ctx.fillStyle = G.t < 10 ? "#F0506E" : "#1677F2"; ctx.fillRect(0, H - 6, W * G.t / 60, 6);
+  if (G.pause) { ctx.fillStyle = "rgba(10,35,80,.55)"; ctx.fillRect(0, 0, W, H); ctx.fillStyle = "#fff"; ctx.font = "900 32px 'Be Vietnam Pro',system-ui"; ctx.fillText("Tạm dừng", W / 2, H / 2 - 10); ctx.font = "600 15px 'Be Vietnam Pro',system-ui"; ctx.fillText("Chạm để tiếp tục", W / 2, H / 2 + 26); }
+  ctx.restore();
+}
+function hud() {
+  $("hScore").textContent = fmt(G.sc); $("hTime").textContent = "⏱ " + Math.ceil(G.t);
+  $("hLives").textContent = "❤️".repeat(Math.max(0, G.lives)) + "🤍".repeat(Math.max(0, G.ml - G.lives)) + (G.sh ? " 🛡️" : "");
+  const m = mult(); $("hCombo").textContent = (G.cb >= 3 ? `🔥 Combo ${G.cb}${m > 1 ? " · x" + m : ""}` : "") + (G.x2 > 0 ? "  ⚡x2" : "");
+}
+function loop(t) { const dt = Math.min(.05, (t - lastT) / 1000); lastT = t; if (!G.pause && !G.over) update(dt); if (!G.over) { draw(); hud(); raf = requestAnimationFrame(loop); } }
+function end() {
+  if (G.over) return; G.over = true; cancelAnimationFrame(raf);
+  const water = Math.floor(G.sc / 200) + 1, pts = Math.floor(G.sc / 20), rec = G.sc > S.day.best;
+  S.water += water; S.weekPts += pts; S.day.plays++; S.day.earnWater += water; S.day.best = Math.max(S.day.best, G.sc); save();
+  Bridge.post("game_over", { userId: user && user.id, score: G.sc, leaguePts: pts, date: TODAY });
+  setTimeout(() => { $("gameWrap").classList.remove("on"); modal(rec ? "🏆" : "💰", rec ? "Kỷ lục mới!" : "Hết lượt!", `Bạn đạt ${fmt(G.sc)} điểm · combo cao nhất ${G.mcb}`, [`💧 +${water}`, `🏆 +${pts} điểm tuần`], "Về tưới cây"); renderAll(); renderGameTab(); }, 400);
+}
+$("btnPlay").onclick = startGame;
+const setT = x => { if (G) G.tx = Math.max(40, Math.min(W - 40, x)); };
+cv.addEventListener("pointerdown", e => { if (G && G.pause) { G.pause = false; lastT = performance.now(); return; } setT(e.clientX); });
+cv.addEventListener("pointermove", e => { if (e.pointerType === "mouse" || e.buttons) setT(e.clientX); });
+$("btnPause").addEventListener("pointerdown", e => { e.stopPropagation(); if (G) { G.pause = !G.pause; lastT = performance.now(); } });
+addEventListener("keydown", e => { if (!G || G.over) return; if (e.key === "ArrowLeft") setT(G.tx - 60); if (e.key === "ArrowRight") setT(G.tx + 60); if (e.key === " ") G.pause = !G.pause; });
+document.addEventListener("visibilitychange", () => { if (document.hidden && G && !G.over) G.pause = true; });
+$("mBtn").addEventListener("click", () => { if ($("mBtn").textContent === "Về tưới cây") go("vTree"); });
+
+/* ================= Đăng nhập ================= */
+$("btnLogin").onclick = () => {
+  const p = $("inPhone").value.replace(/\D/g, ""), n = $("inName").value.trim();
+  if (p.length < 9) return toast("Vui lòng nhập số điện thoại hợp lệ"); if (!n) return toast("Vui lòng nhập tên hiển thị");
+  user = { id: "meey_" + hashStr(p), name: n }; LS.set("user", user); $("login").classList.remove("on"); start(true);
+};
+function start(isNew) {
+  LS.set("user", user); renderAll();
+  if (isNew && !LS.get("welcomed", false)) { LS.set("welcomed", true); modal("🌱", "Chào mừng " + user.name + "!", "Meey Finance tặng bạn hạt giống Tài Lộc. Tưới cây mỗi ngày để cây lớn và ra lộc nhé!", ["💧 5", "🌿 1"], "Bắt đầu trồng"); }
+  const q = new URLSearchParams(location.search);
+  if (q.get("xp")) { S.xp = +q.get("xp"); S.fruits = [0, 1, 2, 3, 5, 6].slice(0, MAX_FRUIT(levelOf(S.xp))); renderAll(); }
+  if (q.get("tab")) go(q.get("tab"));
+  if (q.get("play") === "1") startGame();
+}
+setInterval(() => { if (document.querySelector("#vTree.on") && !$("gameWrap").classList.contains("on")) renderTree(); }, 30000);
+if (user) start(!LS.get("welcomed", false)); else $("login").classList.add("on");
+})();
+</script>
+</body>
+</html>
