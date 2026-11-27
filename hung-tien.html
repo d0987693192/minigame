@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0f1630">
+<title>Hứng Tiền</title>
+<style>
+  :root{
+    --bg:#0f1630; --bg2:#1a2450; --card:#1f2b5c; --line:#2f3d78;
+    --text:#f3f5ff; --muted:#a9b2dd; --gold:#ffc83d; --gold2:#ff9f1c;
+    --green:#3ddc97; --red:#ff5c6c; --blue:#5aa9ff;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;
+    user-select:none;-webkit-user-select:none;touch-action:none}
+  .screen{position:fixed;inset:0;display:none;flex-direction:column;overflow-y:auto;
+    padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));
+    background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg));touch-action:pan-y}
+  .screen.on{display:flex}
+  .wrap{width:100%;max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+  h1{font-size:30px;margin:8px 0 0;text-align:center;letter-spacing:.5px}
+  h1 span{color:var(--gold)}
+  .sub{color:var(--muted);text-align:center;margin:0;font-size:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+  .card h3{margin:0 0 8px;font-size:15px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+  .btn{appearance:none;border:0;border-radius:14px;padding:14px 18px;font-size:17px;font-weight:700;
+    color:#2a1a00;background:linear-gradient(180deg,var(--gold),var(--gold2));cursor:pointer;width:100%;
+    box-shadow:0 6px 0 #b86b00;transition:transform .05s}
+  .btn:active{transform:translateY(3px);box-shadow:0 3px 0 #b86b00}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none}
+  input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#141d42;
+    color:var(--text);font-size:16px;outline:none}
+  input:focus{border-color:var(--gold)}
+  label{font-size:13px;color:var(--muted);display:block;margin:0 0 6px}
+  .row{display:flex;gap:10px;align-items:center}
+  .chal{display:flex;gap:12px;align-items:center}
+  .chal .ico{font-size:40px;width:56px;height:56px;display:grid;place-items:center;background:#141d42;border-radius:14px}
+  .chal b{font-size:18px;display:block}
+  .chal small{color:var(--muted)}
+  .tag{font-size:12px;padding:3px 8px;border-radius:999px;background:#2a376e;color:var(--gold)}
+  .mission{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px dashed var(--line);font-size:14px}
+  .mission:first-of-type{border-top:0}
+  .bar{height:6px;background:#141d42;border-radius:9px;overflow:hidden;margin-top:5px;width:150px}
+  .bar i{display:block;height:100%;background:var(--green)}
+  .lb{list-style:none;margin:0;padding:0}
+  .lb li{display:flex;align-items:center;gap:10px;padding:8px 6px;border-radius:10px;font-size:15px}
+  .lb li.me{background:#2a376e;outline:1px solid var(--gold)}
+  .lb .rk{width:28px;text-align:center;font-weight:800;color:var(--muted)}
+  .wrap>*,.row>*,.chal>*{min-width:0}
+  .lb .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lb .sc{font-weight:800;color:var(--gold)}
+  .tabs{display:flex;gap:6px;margin-bottom:8px}
+  .tabs button{flex:1;padding:8px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:600}
+  .tabs button.on{background:#2a376e;color:var(--text)}
+  .user{display:flex;align-items:center;justify-content:space-between;font-size:14px}
+  .avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--blue),#8a5cff);display:grid;place-items:center;font-weight:800}
+  .linked{color:var(--green);font-size:12px}
+  #game{position:fixed;inset:0;display:none;background:#0b1128}
+  #game.on{display:block}
+  canvas{display:block;width:100%;height:100%}
+  .hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;
+    padding:max(10px,env(safe-area-inset-top)) 14px 0;pointer-events:none;font-weight:800}
+  .hud .pill{background:rgba(0,0,0,.35);padding:6px 12px;border-radius:999px;font-size:16px}
+  .hud .score{font-size:26px;color:var(--gold);text-shadow:0 2px 0 #7a4b00}
+  .hud .center{text-align:center}
+  .hud .combo{font-size:13px;color:var(--green);margin-top:2px}
+  .pause{pointer-events:auto;border:0;background:rgba(0,0,0,.35);color:#fff;border-radius:999px;width:38px;height:38px;font-size:16px}
+  .big{font-size:56px;text-align:center;font-weight:900;color:var(--gold);margin:6px 0;text-shadow:0 4px 0 #7a4b00}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stat{background:#141d42;border-radius:12px;padding:10px;text-align:center}
+  .stat b{display:block;font-size:20px}
+  .stat small{color:var(--muted)}
+  .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#000c;padding:10px 16px;border-radius:12px;font-size:14px;display:none;z-index:9}
+  .legend{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font-size:12px;color:var(--muted)}
+  .legend div span{display:block;font-size:24px}
+</style>
+</head>
+<body>
+
+<!-- ============ MÀN HÌNH LIÊN KẾT TÀI KHOẢN ============ -->
+<section class="screen" id="sLink">
+  <div class="wrap">
+    <div style="font-size:70px;text-align:center;margin-top:20px">💰</div>
+    <h1>Hứng <span>Tiền</span></h1>
+    <p class="sub">Liên kết tài khoản LeenApp để thi đấu & nhận thưởng</p>
+    <div class="card">
+      <label>Số điện thoại tài khoản LeenApp</label>
+      <input id="inPhone" inputmode="tel" placeholder="09xx xxx xxx">
+      <div style="height:10px"></div>
+      <label>Tên hiển thị</label>
+      <input id="inName" placeholder="VD: Dũng" maxlength="18">
+      <div style="height:14px"></div>
+      <button class="btn" id="btnLink">🔗 Liên kết & Chơi</button>
+      <p class="sub" style="margin-top:10px;font-size:12px">Bản demo: đăng nhập giả lập. Bản thật sẽ tự liên kết qua token từ LeenApp.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MÀN HÌNH CHÍNH ============ -->
+<section class="screen" id="sHome">
+  <div class="wrap">
+    <div class="user">
+      <div class="row"><div class="avatar" id="uAvatar">D</div>
+        <div><b id="uName">Người chơi</b><div class="linked">● Đã liên kết LeenApp</div></div></div>
+      <button class="btn ghost" style="width:auto;padding:8px 12px;font-size:13px" id="btnLogout">Đổi TK</button>
+    </div>
+
+    <h1 style="margin:0">Hứng <span>Tiền</span></h1>
+
+    <div class="card">
+      <h3>Thử thách hôm nay <span class="tag" id="cDate"></span></h3>
+      <div class="chal">
+        <div class="ico" id="cIcon">⚡</div>
+        <div><b id="cName">-</b><small id="cDesc">-</small></div>
+      </div>
+      <div style="height:12px"></div>
+      <button class="btn" id="btnPlay">▶ CHƠI NGAY</button>
+      <p class="sub" style="margin-top:8px;font-size:12px">Mọi người chơi cùng một màn hôm nay — công bằng tuyệt đối</p>
+    </div>
+
+    <div class="card">
+      <h3>Nhiệm vụ ngày</h3>
+      <div id="missions"></div>
+    </div>
+
+    <div class="card">
+      <h3>Bảng xếp hạng</h3>
+      <div class="tabs"><button class="on" data-lb="day">Hôm nay</button><button data-lb="week">Tuần</button></div>
+      <ul class="lb" id="lb"></ul>
+    </div>
+
+    <div class="card">
+      <h3>Vật phẩm</h3>
+      <div class="legend">
+        <div><span>🪙</span>+10</div><div><span>💵</span>+20</div><div><span>🧧</span>+10~80</div><div><span>💰</span>+50</div>
+        <div><span>💣</span>-1 mạng</div><div><span>🧾</span>-20</div><div><span>🧲</span>Nam châm</div><div><span>⚡</span>x2 điểm</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MÀN HÌNH CHƠI ============ -->
+<div id="game">
+  <canvas id="cv"></canvas>
+  <div class="hud">
+    <div class="pill" id="hLives">❤️❤️❤️</div>
+    <div class="center"><div class="score" id="hScore">0</div><div class="combo" id="hCombo"></div></div>
+    <div class="row"><div class="pill" id="hTime">60</div><button class="pause" id="btnPause">❚❚</button></div>
+  </div>
+</div>
+
+<!-- ============ MÀN HÌNH KẾT QUẢ ============ -->
+<section class="screen" id="sResult">
+  <div class="wrap">
+    <h1 id="rTitle">Hết giờ!</h1>
+    <div class="big" id="rScore">0</div>
+    <p class="sub" id="rRank"></p>
+    <div class="stats">
+      <div class="stat"><b id="rCaught">0</b><small>Đã hứng</small></div>
+      <div class="stat"><b id="rCombo">0</b><small>Combo cao nhất</small></div>
+      <div class="stat"><b id="rBest">0</b><small>Kỷ lục hôm nay</small></div>
+      <div class="stat"><b id="rPts">0</b><small>Điểm LeenApp nhận</small></div>
+    </div>
+    <button class="btn" id="btnAgain">↻ Chơi lại</button>
+    <button class="btn ghost" id="btnChallenge">⚔️ Thách đấu bạn bè</button>
+    <button class="btn ghost" id="btnHome">🏠 Về trang chính</button>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+"use strict";
+
+/* ================= TIỆN ÍCH ================= */
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("ht_" + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("ht_" + k, JSON.stringify(v)); } catch {} }
+};
+function hashStr(s) { let h = 1779033703 ^ s.length; for (let i = 0; i < s.length; i++) { h = Math.imul(h ^ s.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; } return (h >>> 0); }
+function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = "none", 2200); }
+function vibrate(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch {} }
+
+const today = new Date();
+const dateKey = today.toISOString().slice(0, 10);
+const weekKey = (() => { const d = new Date(today); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.toISOString().slice(0, 10); })();
+const daySeed = hashStr("hungtien-" + dateKey);
+
+/* ================= CẦU NỐI LEENAPP / TELEGRAM =================
+   Bản thật: LeenApp mở WebView với URL ?token=<JWT>. Game gửi token lên backend
+   để xác thực và lấy thông tin user. Game báo điểm về app qua postMessage.     */
+const Bridge = {
+  post(type, data) {
+    const msg = JSON.stringify({ source: "hungtien", type, data });
+    try { window.ReactNativeWebView && window.ReactNativeWebView.postMessage(msg); } catch {}
+    try { window.webkit && window.webkit.messageHandlers.leenapp && window.webkit.messageHandlers.leenapp.postMessage(msg); } catch {}
+    try { window.LeenApp && window.LeenApp.postMessage && window.LeenApp.postMessage(msg); } catch {}
+    try { window.parent !== window && window.parent.postMessage(msg, "*"); } catch {}
+  },
+  autoUser() {
+    const q = new URLSearchParams(location.search);
+    if (q.get("token")) return { id: "leen_" + hashStr(q.get("token")), name: q.get("name") || "Khách LeenApp", via: "leenapp" };
+    try {
+      const tg = window.Telegram && window.Telegram.WebApp;
+      if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+        tg.ready(); tg.expand();
+        const u = tg.initDataUnsafe.user;
+        return { id: "tg_" + u.id, name: u.first_name || "Telegram", via: "telegram" };
+      }
+    } catch {}
+    return null;
+  }
+};
+
+/* ================= THỬ THÁCH HẰNG NGÀY ================= */
+const CHALLENGES = [
+  { id: "lixi",  icon: "🧧", name: "Mưa Lì Xì",     desc: "Lì xì rơi gấp 3 lần — may mắn ngập tràn!", lixi: 3 },
+  { id: "gold",  icon: "💰", name: "Săn Vàng",      desc: "Túi vàng x3 điểm, xu & tiền giấy không tính", goldOnly: true },
+  { id: "speed", icon: "⚡", name: "Tốc Độ x2",     desc: "Mọi thứ rơi nhanh gấp đôi", speed: 1.8 },
+  { id: "bomb",  icon: "💣", name: "Bãi Mìn",       desc: "Chỉ có 1 mạng, bom dày đặc", lives: 1, bomb: 2.2 },
+  { id: "combo", icon: "🔥", name: "Combo Master",  desc: "Hệ số combo tăng gấp đôi, tối đa x5", comboX: 2 },
+  { id: "wind",  icon: "🌪️", name: "Gió Lốc",       desc: "Gió thổi tiền bay ngang khó đoán", wind: true },
+  { id: "giant", icon: "🐘", name: "Tiền Khổng Lồ", desc: "Vật phẩm to gấp đôi nhưng rơi rất nhanh", size: 1.8, speed: 1.4 }
+];
+// Thứ tự theo ngày trong tuần: CN, T2..T7
+const challenge = CHALLENGES[[0, 1, 2, 3, 4, 5, 6][today.getDay()]];
+
+/* ================= NHIỆM VỤ NGÀY ================= */
+const MISSION_POOL = [
+  { k: "caught", t: "Hứng {n} vật phẩm", n: [40, 60, 80] },
+  { k: "combo",  t: "Đạt combo {n}",     n: [10, 15, 25] },
+  { k: "score",  t: "Đạt {n} điểm 1 ván", n: [800, 1200, 1800] },
+  { k: "lixi",   t: "Hứng {n} bao lì xì", n: [5, 8, 12] },
+  { k: "games",  t: "Chơi {n} ván",       n: [2, 3, 5] }
+];
+const mr = rng(daySeed + 7);
+const missions = MISSION_POOL.slice().sort(() => mr() - .5).slice(0, 3).map(m => {
+  const n = m.n[Math.floor(mr() * m.n.length)]; return { k: m.k, n, t: m.t.replace("{n}", n) };
+});
+
+/* ================= NGƯỜI CHƠI & BẢNG XẾP HẠNG (giả lập) ================= */
+let user = store.get("user", null) || Bridge.autoUser();
+const BOT_NAMES = ["Minh Anh", "Tuấn Kiệt", "Hoàng Long", "Thảo Vy", "Quốc Bảo", "Ngọc Hân", "Gia Huy", "Bảo Trâm", "Đức Thắng", "Khánh Linh", "Phương Nam", "Hải Yến"];
+function bots(seed, mult) {
+  const r = rng(seed);
+  return BOT_NAMES.map(n => ({ name: n, score: Math.round((300 + r() * 1700) * mult / 10) * 10, bot: true }));
+}
+function progress() {
+  const p = store.get("prog_" + dateKey, { best: 0, caught: 0, combo: 0, score: 0, lixi: 0, games: 0 });
+  return p;
+}
+function renderLB(kind) {
+  const p = progress();
+  let list = kind === "week" ? bots(hashStr("w" + weekKey), 4.5) : bots(daySeed, 1);
+  const mine = kind === "week" ? store.get("week_" + weekKey, 0) : p.best;
+  list.push({ name: user.name + " (bạn)", score: mine, me: true });
+  list.sort((a, b) => b.score - a.score);
+  const medals = ["🥇", "🥈", "🥉"];
+  $("lb").innerHTML = list.slice(0, 10).map((e, i) =>
+    `<li class="${e.me ? "me" : ""}"><span class="rk">${medals[i] || i + 1}</span><span class="nm">${e.name}</span><span class="sc">${e.score.toLocaleString("vi-VN")}</span></li>`).join("");
+  const myRank = list.findIndex(e => e.me) + 1;
+  if (myRank > 10) $("lb").innerHTML += `<li class="me"><span class="rk">${myRank}</span><span class="nm">${user.name} (bạn)</span><span class="sc">${mine.toLocaleString("vi-VN")}</span></li>`;
+  return myRank;
+}
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b)); renderLB(b.dataset.lb);
+});
+function renderMissions() {
+  const p = progress();
+  $("missions").innerHTML = missions.map(m => {
+    const v = Math.min(p[m.k] || 0, m.n), done = v >= m.n;
+    return `<div class="mission"><div>${done ? "✅" : "🎯"} ${m.t}<div class="bar"><i style="width:${v / m.n * 100}%"></i></div></div><b style="color:${done ? "var(--green)" : "var(--muted)"}">${done ? "+50 điểm" : v + "/" + m.n}</b></div>`;
+  }).join("");
+}
+
+/* ================= ĐIỀU HƯỚNG ================= */
+function show(id) { document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id)); $("game").classList.toggle("on", id === "game"); }
+function goHome() {
+  $("uName").textContent = user.name; $("uAvatar").textContent = user.name.trim()[0].toUpperCase();
+  $("cIcon").textContent = challenge.icon; $("cName").textContent = challenge.name; $("cDesc").textContent = challenge.desc;
+  $("cDate").textContent = today.toLocaleDateString("vi-VN", { weekday: "long", day: "2-digit", month: "2-digit" });
+  renderMissions(); renderLB("day");
+  document.querySelectorAll(".tabs button").forEach((x, i) => x.classList.toggle("on", i === 0));
+  show("sHome");
+}
+$("btnLink").onclick = () => {
+  const phone = $("inPhone").value.replace(/\D/g, ""), name = $("inName").value.trim();
+  if (phone.length < 9) return toast("Vui lòng nhập số điện thoại hợp lệ");
+  if (!name) return toast("Vui lòng nhập tên hiển thị");
+  user = { id: "leen_" + hashStr(phone), name, via: "demo" };
+  store.set("user", user); Bridge.post("linked", { userId: user.id }); toast("Liên kết thành công! 🎉"); goHome();
+};
+$("btnLogout").onclick = () => { store.set("user", null); user = null; show("sLink"); };
+$("btnPlay").onclick = $("btnAgain").onclick = () => startGame();
+$("btnHome").onclick = goHome;
+$("btnChallenge").onclick = async () => {
+  const text = `Mình vừa đạt ${lastScore} điểm thử thách "${challenge.name}" trong game Hứng Tiền! Dám vượt qua không? 💰`;
+  Bridge.post("share", { text, score: lastScore });
+  try { if (navigator.share) { await navigator.share({ text, url: location.href.split("?")[0] }); return; } } catch {}
+  try { await navigator.clipboard.writeText(text + " " + location.href.split("?")[0]); toast("Đã sao chép lời thách đấu!"); } catch { toast(text); }
+};
+
+/* ================= GAME ENGINE ================= */
+const cv = $("cv"), ctx = cv.getContext("2d");
+let W = 0, H = 0, DPR = 1;
+function resize() { DPR = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); }
+addEventListener("resize", () => { resize(); if (G && !G.over) draw(); }); resize();
+
+const TYPES = {
+  coin:  { e: "🪙", pts: 10, w: 34, good: true },
+  bill:  { e: "💵", pts: 20, w: 26, good: true },
+  bag:   { e: "💰", pts: 50, w: 10, good: true },
+  lixi:  { e: "🧧", pts: 0,  w: 8,  good: true, rand: true },
+  bomb:  { e: "💣", pts: 0,  w: 12, bad: "bomb" },
+  fake:  { e: "🧾", pts: -20, w: 8, bad: "fake" },
+  magnet:{ e: "🧲", w: 1.2, power: "magnet" },
+  x2:    { e: "⚡", w: 1.2, power: "x2" },
+  shield:{ e: "🛡️", w: 1, power: "shield" }
+};
+function weights() {
+  const w = {}; for (const k in TYPES) w[k] = TYPES[k].w;
+  if (challenge.lixi) w.lixi *= challenge.lixi;
+  if (challenge.bomb) w.bomb *= challenge.bomb;
+  if (challenge.goldOnly) { w.bag *= 2.5; }
+  return w;
+}
+
+let G = null, lastScore = 0, raf = 0, lastT = 0;
+const ITEM_SIZE = 40 * (challenge.size || 1);
+
+function startGame() {
+  const lives = challenge.lives || 3;
+  G = {
+    r: rng(daySeed), w: weights(), time: 60, score: 0, combo: 0, maxCombo: 0, caught: 0, lixi: 0,
+    lives, maxLives: lives, items: [], fx: [], spawnT: 0.6, elapsed: 0,
+    px: W / 2, tx: W / 2, magnet: 0, x2: 0, shield: 0, shake: 0, paused: false, over: false, windPhase: 0
+  };
+  show("game"); updateHUD(); lastT = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+  Bridge.post("game_start", { challenge: challenge.id, date: dateKey });
+}
+function pick() {
+  let sum = 0; for (const k in G.w) sum += G.w[k];
+  let x = G.r() * sum; for (const k in G.w) { x -= G.w[k]; if (x <= 0) return k; } return "coin";
+}
+function spawn() {
+  const type = pick(), t = TYPES[type];
+  const speed = (150 + G.elapsed * 4 + G.r() * 90) * (challenge.speed || 1);
+  G.items.push({ type, t, x: 30 + G.r() * (W - 60), y: -ITEM_SIZE, vy: speed, vx: 0, rot: (G.r() - .5) * 2, a: 0, ph: G.r() * 6.28 });
+}
+function basket() { const bw = Math.min(120, W * 0.26); return { x: G.px - bw / 2, y: H - 110, w: bw, h: 56 }; }
+function addFx(x, y, text, color) { G.fx.push({ x, y, text, color, life: 1 }); }
+function comboMult() {
+  const step = challenge.comboX ? 1 : 0.5, cap = challenge.comboX ? 5 : 3;
+  return Math.min(cap, 1 + Math.floor(G.combo / 5) * step);
+}
+function catchItem(it) {
+  const t = it.t;
+  if (t.power) {
+    if (t.power === "magnet") { G.magnet = 6; addFx(it.x, it.y, "NAM CHÂM!", "#5aa9ff"); }
+    if (t.power === "x2") { G.x2 = 7; addFx(it.x, it.y, "x2 ĐIỂM!", "#ffc83d"); }
+    if (t.power === "shield") { G.shield = 1; addFx(it.x, it.y, "KHIÊN!", "#3ddc97"); }
+    vibrate(20); return;
+  }
+  if (t.bad === "bomb") {
+    if (G.shield) { G.shield = 0; addFx(it.x, it.y, "Khiên đã đỡ!", "#3ddc97"); return; }
+    G.lives--; G.combo = 0; G.shake = 0.35; vibrate([60, 40, 60]); addFx(it.x, it.y, "BÙM! -1 ❤️", "#ff5c6c");
+    if (G.lives <= 0) endGame("Hết mạng!"); return;
+  }
+  if (t.bad === "fake") { G.score = Math.max(0, G.score + t.pts); G.combo = 0; vibrate(40); addFx(it.x, it.y, "Hóa đơn! -20", "#ff5c6c"); return; }
+  let pts = t.rand ? 10 + Math.floor(G.r() * 8) * 10 : t.pts;
+  if (challenge.goldOnly) pts = it.type === "bag" ? pts * 3 : it.type === "lixi" ? pts : 0;
+  if (it.type === "lixi") G.lixi++;
+  if (pts > 0) { G.combo++; G.maxCombo = Math.max(G.maxCombo, G.combo); }
+  pts = Math.round(pts * comboMult() * (G.x2 > 0 ? 2 : 1));
+  G.score += pts; G.caught++;
+  addFx(it.x, it.y, pts > 0 ? "+" + pts : "0", pts >= 50 ? "#ffc83d" : "#fff");
+}
+function update(dt) {
+  G.elapsed += dt; G.time -= dt;
+  if (G.time <= 0) { G.time = 0; return endGame("Hết giờ!"); }
+  G.magnet = Math.max(0, G.magnet - dt); G.x2 = Math.max(0, G.x2 - dt); G.shake = Math.max(0, G.shake - dt);
+  G.px += (G.tx - G.px) * Math.min(1, dt * 18);
+  G.spawnT -= dt;
+  if (G.spawnT <= 0) { spawn(); G.spawnT = Math.max(0.22, 0.62 - G.elapsed * 0.006) / (challenge.speed ? Math.sqrt(challenge.speed) : 1); }
+  G.windPhase += dt;
+  const b = basket(), bc = b.x + b.w / 2;
+  for (let i = G.items.length - 1; i >= 0; i--) {
+    const it = G.items[i];
+    if (challenge.wind) it.vx = Math.sin(G.windPhase * 1.3 + it.ph) * 140;
+    if (G.magnet > 0 && it.t.good && it.y > H * 0.25) it.vx += (bc - it.x) * 6 * dt * 10;
+    it.x += it.vx * dt; it.y += it.vy * dt; it.a += it.rot * dt;
+    it.x = Math.max(16, Math.min(W - 16, it.x));
+    if (G.magnet > 0 && it.t.good) it.vx *= 0.9;
+    const half = ITEM_SIZE * 0.4;
+    if (it.y + half > b.y && it.y - half < b.y + b.h * 0.6 && it.x > b.x - half * 0.5 && it.x < b.x + b.w + half * 0.5) {
+      G.items.splice(i, 1); catchItem(it); if (G.over) return; continue;
+    }
+    if (it.y - ITEM_SIZE > H) { if (it.t.good && !challenge.goldOnly) G.combo = 0; if (challenge.goldOnly && it.type === "bag") G.combo = 0; G.items.splice(i, 1); }
+  }
+  for (let i = G.fx.length - 1; i >= 0; i--) { const f = G.fx[i]; f.life -= dt * 1.3; f.y -= 50 * dt; if (f.life <= 0) G.fx.splice(i, 1); }
+}
+function draw() {
+  ctx.save();
+  if (G.shake > 0) ctx.translate((Math.random() - .5) * 14 * G.shake, (Math.random() - .5) * 14 * G.shake);
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#16204a"); g.addColorStop(1, "#0b1128");
+  ctx.fillStyle = g; ctx.fillRect(-20, -20, W + 40, H + 40);
+  // sao nền
+  ctx.fillStyle = "rgba(255,255,255,.25)";
+  for (let i = 0; i < 40; i++) { const sx = (hashStr("s" + i) % 1000) / 1000 * W, sy = ((hashStr("y" + i) % 1000) / 1000 * H + G.elapsed * (10 + i % 5 * 6)) % H; ctx.fillRect(sx, sy, 2, 2); }
+  // mặt đất
+  ctx.fillStyle = "#1f2b5c"; ctx.fillRect(0, H - 50, W, 50);
+  // vật phẩm
+  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = `${ITEM_SIZE}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`;
+  for (const it of G.items) { ctx.save(); ctx.translate(it.x, it.y); ctx.rotate(Math.sin(it.a) * .4); ctx.fillText(it.t.e, 0, 0); ctx.restore(); }
+  // giỏ
+  const b = basket();
+  if (G.magnet > 0) { ctx.strokeStyle = "rgba(90,169,255,.5)"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(b.x + b.w / 2, b.y + 20, 70 + Math.sin(G.elapsed * 10) * 6, Math.PI, 0); ctx.stroke(); }
+  if (G.shield) { ctx.strokeStyle = "rgba(61,220,151,.8)"; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(b.x + b.w / 2, b.y + 26, b.w / 2 + 12, 44, 0, 0, Math.PI * 2); ctx.stroke(); }
+  const bg = ctx.createLinearGradient(0, b.y, 0, b.y + b.h); bg.addColorStop(0, "#ffc83d"); bg.addColorStop(1, "#d97a00");
+  ctx.fillStyle = bg; ctx.beginPath();
+  ctx.moveTo(b.x, b.y); ctx.lineTo(b.x + b.w, b.y); ctx.lineTo(b.x + b.w - 12, b.y + b.h); ctx.lineTo(b.x + 12, b.y + b.h); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = "#7a4b00"; ctx.fillRect(b.x - 4, b.y - 6, b.w + 8, 10);
+  ctx.fillStyle = "rgba(255,255,255,.35)"; ctx.fillRect(b.x + 14, b.y + 12, b.w - 28, 4);
+  ctx.font = "bold 14px system-ui"; ctx.fillStyle = "#5a3500"; ctx.fillText("LEEN", b.x + b.w / 2, b.y + 34);
+  // chữ bay
+  for (const f of G.fx) { ctx.globalAlpha = Math.max(0, f.life); ctx.font = "900 22px system-ui"; ctx.fillStyle = f.color; ctx.strokeStyle = "rgba(0,0,0,.6)"; ctx.lineWidth = 4; ctx.strokeText(f.text, f.x, f.y); ctx.fillText(f.text, f.x, f.y); }
+  ctx.globalAlpha = 1;
+  // thanh thời gian
+  ctx.fillStyle = "rgba(255,255,255,.12)"; ctx.fillRect(0, H - 6, W, 6);
+  ctx.fillStyle = G.time < 10 ? "#ff5c6c" : "#3ddc97"; ctx.fillRect(0, H - 6, W * G.time / 60, 6);
+  if (G.paused) { ctx.fillStyle = "rgba(0,0,0,.6)"; ctx.fillRect(0, 0, W, H); ctx.fillStyle = "#fff"; ctx.font = "900 34px system-ui"; ctx.fillText("TẠM DỪNG", W / 2, H / 2 - 10); ctx.font = "16px system-ui"; ctx.fillText("Chạm để tiếp tục", W / 2, H / 2 + 28); }
+  ctx.restore();
+}
+function updateHUD() {
+  $("hScore").textContent = G.score.toLocaleString("vi-VN");
+  $("hTime").textContent = "⏱ " + Math.ceil(G.time);
+  $("hLives").textContent = "❤️".repeat(Math.max(0, G.lives)) + "🖤".repeat(Math.max(0, G.maxLives - G.lives)) + (G.shield ? " 🛡️" : "");
+  const m = comboMult();
+  $("hCombo").textContent = (G.combo >= 3 ? `🔥 Combo ${G.combo}` + (m > 1 ? ` · x${m}` : "") : "") + (G.x2 > 0 ? "  ⚡x2" : "");
+}
+function loop(t) {
+  const dt = Math.min(0.05, (t - lastT) / 1000); lastT = t;
+  if (!G.paused && !G.over) update(dt);
+  if (!G.over) { draw(); updateHUD(); raf = requestAnimationFrame(loop); }
+}
+function endGame(title) {
+  if (G.over) return; G.over = true; cancelAnimationFrame(raf);
+  lastScore = G.score;
+  const p = progress();
+  const isRecord = G.score > p.best;
+  p.best = Math.max(p.best, G.score); p.caught += G.caught; p.combo = Math.max(p.combo, G.maxCombo);
+  p.score = Math.max(p.score, G.score); p.lixi += G.lixi; p.games += 1;
+  store.set("prog_" + dateKey, p);
+  store.set("week_" + weekKey, store.get("week_" + weekKey, 0) + G.score);
+  const pts = Math.floor(G.score / 100);
+  $("rTitle").textContent = isRecord ? "🎉 Kỷ lục mới!" : title;
+  $("rScore").textContent = G.score.toLocaleString("vi-VN");
+  $("rCaught").textContent = G.caught; $("rCombo").textContent = G.maxCombo;
+  $("rBest").textContent = p.best.toLocaleString("vi-VN"); $("rPts").textContent = "+" + pts;
+  const rank = renderLB("day");
+  $("rRank").textContent = `Bạn đang xếp hạng #${rank} hôm nay · Thử thách: ${challenge.name}`;
+  Bridge.post("game_over", { userId: user.id, score: G.score, challenge: challenge.id, date: dateKey, maxCombo: G.maxCombo, rewardPoints: pts });
+  setTimeout(() => show("sResult"), 400);
+}
+
+/* ================= ĐIỀU KHIỂN ================= */
+function setTarget(x) { if (G) G.tx = Math.max(40, Math.min(W - 40, x)); }
+cv.addEventListener("pointerdown", e => { if (G && G.paused) { G.paused = false; lastT = performance.now(); return; } setTarget(e.clientX); });
+cv.addEventListener("pointermove", e => { if (e.pointerType === "mouse" || e.buttons || e.pressure > 0) setTarget(e.clientX); });
+addEventListener("keydown", e => {
+  if (!G || G.over) return;
+  if (e.key === "ArrowLeft" || e.key === "a") setTarget(G.tx - 60);
+  if (e.key === "ArrowRight" || e.key === "d") setTarget(G.tx + 60);
+  if (e.key === " " || e.key === "p") G.paused = !G.paused;
+});
+$("btnPause").addEventListener("pointerdown", e => { e.stopPropagation(); if (G) { G.paused = !G.paused; lastT = performance.now(); } });
+document.addEventListener("visibilitychange", () => { if (document.hidden && G && !G.over) G.paused = true; });
+
+/* ================= KHỞI ĐỘNG ================= */
+if (user) { store.set("user", user); goHome(); if (new URLSearchParams(location.search).get("play") === "1") startGame(); } else show("sLink");
+})();
+</script>
+</body>
+</html>
